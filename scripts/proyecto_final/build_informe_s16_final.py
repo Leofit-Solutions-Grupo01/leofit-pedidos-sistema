@@ -15,8 +15,8 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-TEMPLATE_PATH = os.path.join(BASE_DIR, "docs", "Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx")
-OUT_DOCX_TEMPLATE = os.path.join(BASE_DIR, "docs", "Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx")
+TEMPLATE_PATH = os.path.join(BASE_DIR, "docs", "04_REFERENCIA_CURSO_UTP", "silabo_y_plantillas_utp", "Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx")
+OUT_DOCX_TEMPLATE = os.path.join(BASE_DIR, "docs", "04_REFERENCIA_CURSO_UTP", "silabo_y_plantillas_utp", "Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx")
 OUT_DOCX_OFFICIAL = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx")
 OUT_MD_OFFICIAL = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "02_INFORME_CONTINUACION_S14_S16_LEOFIT.md")
 OUT_DOCX_UTP = os.path.join(BASE_DIR, "_SUBIR_A_UTP_CLASS", "02_INFORME_CONTINUACION_S14_S16_LEOFIT_GRUPO01.docx")

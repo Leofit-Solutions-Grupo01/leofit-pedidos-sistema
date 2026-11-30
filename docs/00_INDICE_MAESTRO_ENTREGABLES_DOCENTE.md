@@ -57,8 +57,10 @@ Colección de 25 diagramas técnicos formalizados bajo estándares internacional
 
 Material didáctico y guías institucionales proporcionadas por el docente Ing. Enrique Lee Huamani:
 
-- [`manuales_docente_enrique_lee/Guia_Libro_Semanas_14_15_Curso_Integrador_II_UTP.pdf`](04_REFERENCIA_CURSO_UTP/manuales_docente_enrique_lee/Guia_Libro_Semanas_14_15_Curso_Integrador_II_UTP.pdf): Guía de referencia de calidad de software y estándares de sustentación.
+- [`manuales_docente_enrique_lee/Guia_Libro_Semanas_14_15_Curso_Integrador_II_UTP.pdf`](04_REFERENCIA_CURSO_UTP/manuales_docente_enrique_lee/Guia_Libro_Semanas_14_15_Curso_Integrador_II_UTP.pdf): Guía de referencia de calidad de software y estándares de sustentación (Semanas 14-15).
+- [`manuales_docente_enrique_lee/Libro_Unidad_4_Integrador_II_UTP.pdf`](04_REFERENCIA_CURSO_UTP/manuales_docente_enrique_lee/Libro_Unidad_4_Integrador_II_UTP.pdf): Libro oficial de la Unidad 4: *Calidad de software en acción (Rendimiento, flexibilidad, mantenibilidad y confiabilidad)*.
 - [`manuales_docente_enrique_lee/PPT_Breve_Semanas_14_15_Curso_Integrador_II_UTP.pdf`](04_REFERENCIA_CURSO_UTP/manuales_docente_enrique_lee/PPT_Breve_Semanas_14_15_Curso_Integrador_II_UTP.pdf): Diapositivas guía para las Semanas 14 y 15.
+- [`silabo_y_plantillas_utp/Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx`](04_REFERENCIA_CURSO_UTP/silabo_y_plantillas_utp/Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx): Plantilla acumulativa oficial del docente para el Informe Final Semana 16.
 - [`silabo_y_plantillas_utp/Silabo_Curso_Integrador_II.pdf`](04_REFERENCIA_CURSO_UTP/silabo_y_plantillas_utp/Silabo_Curso_Integrador_II.pdf): Sílabo oficial del curso 100000S12F.
 
 ---
