@@ -449,15 +449,39 @@ def complete_informe_s16():
     )
     insert_chart_after_heading(
         "5.3 Mantenibilidad", "3",
-        "Cobertura de pruebas unitarias e integración por capa arquitectónica (194 pruebas)",
+        "Complejidad ciclomática de McCabe y cobertura por capa Clean Architecture (194 pruebas)",
         "fig06_cobertura_por_capa.png",
         "Nota. Cobertura global del 94.8% distribuida entre Backend Jest (125) y Frontend Vitest (69). Fuente: Elaboración propia."
     )
     insert_chart_after_heading(
         "5.5.3 Evidencia y análisis", "4",
-        "Perfil consolidado de calidad del sistema LeoFit bajo ISO/IEC 25010:2023",
+        "Monitoreo continuo 24 horas (/api/health — DIS-01): SLI observado 99.93% vs. meta SLO 99.90%",
+        "fig07_disponibilidad_monitoreo_s16.png",
+        "Nota. 1,439 de 1,440 sondas exitosas (1 microcorte a las 03:42 AM por parche Neon). Fuente: Elaboración propia."
+    )
+    insert_chart_after_heading(
+        "5.6.2 Pruebas controladas de tolerancia", "5",
+        "Pruebas controladas de tolerancia a fallos: FAL-01 (Circuit Breaker 420 ms) y FAL-02 (PWA Offline)",
+        "fig08_tolerancia_fallos_circuit_breaker_s16.png",
+        "Nota. Apertura automática en 420 ms con auto-recuperación en 5 s y sincronización idempotente IndexedDB. Fuente: Elaboración propia."
+    )
+    insert_chart_after_heading(
+        "5.7.3 Resultados RTO/RPO", "6",
+        "Resultados auditados del simulacro DRP REC-01: RTO (3.2 s / 12 s) y RPO (0 s PITR WAL)",
+        "fig09_drp_rto_rpo_simulacro_s16.png",
+        "Nota. Reducción superior al 98.6% frente a las metas contractuales (RTO <= 15 min, RPO <= 5 min). Fuente: Elaboración propia."
+    )
+    insert_chart_after_heading(
+        "5.8.2 Evidencias de monitoreo", "7",
+        "Perfil consolidado de calidad del sistema LeoFit bajo las 9 características ISO/IEC 25010:2023",
         "fig01_radar_iso25010_2023.png",
-        "Nota. Síntesis radial de las 9 características de calidad evaluadas al cierre de la Unidad 4. Fuente: Elaboración propia."
+        "Nota. Puntaje global sintético de 94.8/100 al cierre de la Unidad 4. Fuente: Elaboración propia."
+    )
+    insert_chart_after_heading(
+        "5.9.3 Validación posterior y monitoreo", "8",
+        "Validación comparativa Antes vs. Después tras ajustes finales y despliegue Release v2.4.0",
+        "fig10_comparativa_mejoras_v240_s18.png",
+        "Nota. Mejora verificada en latencia p95 (-17.2%), INC-01 (-64.2%), Lighthouse (96/100) y 194 pruebas QA. Fuente: Elaboración propia."
     )
 
     # Guardar documento completado en entregas oficiales y UTP+ Class (sin dañar la plantilla base)

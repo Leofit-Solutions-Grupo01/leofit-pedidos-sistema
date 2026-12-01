@@ -30,7 +30,11 @@ Todos los entregables oficiales exigidos por las rúbricas de la Universidad Tec
 3. [`graficos/fig03_bandas_latencia_tiempo_soak.png`](graficos/fig03_bandas_latencia_tiempo_soak.png): Bandas de latencia temporal en prueba soak de 30 minutos.
 4. [`graficos/fig04_saturacion_capacidad_throughput_cpu.png`](graficos/fig04_saturacion_capacidad_throughput_cpu.png): Curva de saturación throughput (TPS) vs. uso de CPU.
 5. [`graficos/fig05_treemap_complejidad_ciclomatica.png`](graficos/fig05_treemap_complejidad_ciclomatica.png): Treemap de complejidad ciclomática de McCabe por módulo.
-6. [`graficos/fig06_cobertura_por_capa.png`](graficos/fig06_cobertura_por_capa.png): Cobertura de pruebas unitarias e integración por capa arquitectónica.
+6. [`graficos/fig06_cobertura_por_capa.png`](graficos/fig06_cobertura_por_capa.png): Cobertura de pruebas unitarias e integración por capa arquitectónica (194 pruebas).
+7. [`graficos/fig07_disponibilidad_monitoreo_s16.png`](graficos/fig07_disponibilidad_monitoreo_s16.png): Serie temporal de monitoreo continuo 24 h (`/api/health` — Prueba `DIS-01`, SLI 99.93%).
+8. [`graficos/fig08_tolerancia_fallos_circuit_breaker_s16.png`](graficos/fig08_tolerancia_fallos_circuit_breaker_s16.png): Pruebas controladas de tolerancia a fallos (`FAL-01` Circuit Breaker 420 ms y `FAL-02` PWA Offline IndexedDB).
+9. [`graficos/fig09_drp_rto_rpo_simulacro_s16.png`](graficos/fig09_drp_rto_rpo_simulacro_s16.png): Resultados y cronología del simulacro DRP (`REC-01`: RTO 3.2 s / 12 s total, RPO 0 s PITR WAL).
+10. [`graficos/fig10_comparativa_mejoras_v240_s18.png`](graficos/fig10_comparativa_mejoras_v240_s18.png): Validación comparativa Antes vs. Después tras cierre de observaciones y despliegue Release `v2.4.0`.
 
 ---
 

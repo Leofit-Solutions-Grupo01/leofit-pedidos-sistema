@@ -87,7 +87,7 @@ Nota. Escalamiento lineal hasta 25 VU (45.6 TPS) y definición de umbral de auto
 
 La mantenibilidad se auditó cuantitativamente en sus cuatro subcaracterísticas: (1) Modularidad: Separación estricta de responsabilidades bajo Clean Architecture con dependencias unidireccionales (Dominio <- Aplicación <- Infraestructura). (2) Reusabilidad: Empleo de patrones de diseño OOP (Factory, Repository, Middleware). Se reutilizan 3 componentes transversales en toda la API: autenticación RBAC (`requireRole`), control de idempotencia (`Idempotency-Key` RFC 8785) y generador vectorial de comprobantes PDF. (3) Modificabilidad: Se ejecutó un cambio real de regla de negocio documentado en Git (caso CHG-01: descuento automático del 10% para compras textiles de 6 o más unidades). El cambio impactó únicamente 2 archivos (`order.service.ts` y su suite `orders.test.ts`), con un radio de impacto (blast radius) de 0 modificaciones en controladores y 0 en base de datos. (4) Testabilidad: Implementación de 194 pruebas automatizadas (125 en Backend con Jest/Supertest y 69 en Frontend con Vitest/RTL) con 100% de éxito en CI/CD. La complejidad ciclomática de McCabe se auditó con ESLint/Sonar, manteniéndose en un rango óptimo de 1 a 3 por método.
 
-Figura 3. Cobertura de pruebas unitarias e integración por capa arquitectónica (194 pruebas)
+Figura 3. Complejidad ciclomática de McCabe y cobertura por capa Clean Architecture (194 pruebas)
 
 Nota. Cobertura global del 94.8% distribuida entre Backend Jest (125) y Frontend Vitest (69). Fuente: Elaboración propia.
 
@@ -122,9 +122,9 @@ El cálculo del indicador SLI de disponibilidad se determinó mediante la relaci
 
 La evidencia de monitoreo se respalda en el archivo de registro `availability_log_s16.csv` y las métricas del panel de Render Cloud Platform. El resultado de 99.93% supera el umbral objetivo del 99.90%. El único fallo detectado ocurrió a las 03:42 AM (hora de bajo tráfico) debido al reinicio programado del nodo de base de datos de Neon por mantenimiento de parches de seguridad. La acción de mejora implementada consistió en configurar políticas de reconexión con backoff exponencial en el pool de PgBouncer (`max_reconnect_attempts: 5`), reduciendo el tiempo de reconexión a menos de 800 ms y evitando errores visibles hacia los clientes de la PWA.
 
-Figura 4. Perfil consolidado de calidad del sistema LeoFit bajo ISO/IEC 25010:2023
+Figura 4. Monitoreo continuo 24 horas (/api/health — DIS-01): SLI observado 99.93% vs. meta SLO 99.90%
 
-Nota. Síntesis radial de las 9 características de calidad evaluadas al cierre de la Unidad 4. Fuente: Elaboración propia.
+Nota. 1,439 de 1,440 sondas exitosas (1 microcorte a las 03:42 AM por parche Neon). Fuente: Elaboración propia.
 
 
 > **NUEVO  /  SEMANA 16 · SESIÓN 31**
@@ -141,6 +141,10 @@ La arquitectura de LeoFit identifica dos dependencias críticas: (1) El motor de
 ## 5.6.2 Pruebas controladas de tolerancia
 
 Se diseñaron dos pruebas controladas de tolerancia a fallos en ambiente de pruebas (Staging) autorizado por el Product Owner, utilizando datos sintéticos: (1) Prueba FAL-01 (Caída de base de datos): Se interrumpió forzadamente el servicio de PostgreSQL mientras se enviaban 30 solicitudes concurrentes de pedidos. El Circuit Breaker abrió el circuito a los 420 ms, retornando un error controlado HTTP 503 con cabecera `Retry-After: 5` y mensaje amigable en español. Al restablecer la base de datos, el circuito transitó a estado Half-Open y se normalizó automáticamente a los 5 segundos sin intervención manual ni reinicio del servidor. (2) Prueba FAL-02 (Pérdida de conectividad cliente): Se activó el Modo Avión en el dispositivo cliente durante el llenado de un pedido; la PWA detectó el evento `offline`, almacenó la comanda en IndexedDB con estado `PENDIENTE_SYNC` y sincronizó automáticamente la orden contra el backend al restablecerse la conexión, confirmando la venta sin duplicidad de inventario.
+
+Figura 5. Pruebas controladas de tolerancia a fallos: FAL-01 (Circuit Breaker 420 ms) y FAL-02 (PWA Offline)
+
+Nota. Apertura automática en 420 ms con auto-recuperación en 5 s y sincronización idempotente IndexedDB. Fuente: Elaboración propia.
 
 
 ## 5.6.3 Resultados de alta disponibilidad
@@ -168,6 +172,10 @@ El simulacro de restauración REC-01 se ejecutó el 2026-11-25 en un ambiente Po
 
 La cronología del simulacro registró: último punto recuperable a las 14:00:00, inicio de incidente a las 14:05:00, finalización de restauración técnica a las 14:05:03 (RTO técnico = 3.2 segundos) y validación funcional del flujo de pedidos a las 14:05:12 (RTO total = 12 segundos). El RTO observado de 12 segundos cumple de manera sobresaliente la meta de 15 minutos. El RPO observado mediante la recuperación continua de Neon WAL fue de 0 segundos (cero transacciones confirmadas perdidas), cumpliendo la meta contractual de <= 5 minutos. Se confirmó la consistencia ACID al 100% mediante scripts SQL de conteo y verificación de integridad.
 
+Figura 6. Resultados auditados del simulacro DRP REC-01: RTO (3.2 s / 12 s) y RPO (0 s PITR WAL)
+
+Nota. Reducción superior al 98.6% frente a las metas contractuales (RTO <= 15 min, RPO <= 5 min). Fuente: Elaboración propia.
+
 
 > **NUEVO  /  SEMANA 16**
 
@@ -181,6 +189,10 @@ La cronología del simulacro registró: último punto recuperable a las 14:00:00
 ## 5.8.2 Evidencias de monitoreo
 
 Las evidencias de telemetría y monitoreo de la Semana 16 se respaldan en los tableros analíticos de Render Cloud y Neon Platform. Se monitorizaron continuamente las cuatro Señales Doradas de SRE (Site Reliability Engineering): latencia, tráfico, tasa de errores y saturación. El registro de sondas HTTP evidencia tiempos de respuesta de salud en un rango de 95 a 140 ms. Los logs y capturas de pantalla han sido organizados en el repositorio en `docs/02_CALIDAD_Y_AUDITORIA/05_operaciones_respaldo_drp/` y enlazados directamente en la matriz de evidencias del anexo técnico.
+
+Figura 7. Perfil consolidado de calidad del sistema LeoFit bajo las 9 características ISO/IEC 25010:2023
+
+Nota. Puntaje global sintético de 94.8/100 al cierre de la Unidad 4. Fuente: Elaboración propia.
 
 
 ## 5.8.3 Registro de incidentes y acciones
@@ -206,6 +218,10 @@ La matriz de trazabilidad de confiabilidad (Tabla 21) vincula los requisitos no 
 ## 5.9.3 Validación posterior y monitoreo
 
 Durante las Semanas 17 y 18 se consolidó la versión final Release `v2.4.0` en el commit `68c8dea`. Se cerraron formalmente las observaciones de auditoría pendientes: OBS-01 (Idempotencia en pagos implementada con cabecera `Idempotency-Key` y hash RFC 8785), OBS-02 (Optimización de imágenes en formato WebP con compresión de assets en CDN, elevando el puntaje Lighthouse a 96/100) y OBS-03 (Mapeo estricto de códigos de excepción de comprobantes electrónicos SUNAT). Las pruebas repetidas de rendimiento confirmaron una reducción de latencia p95 de 580 ms a 480 ms (-17.2%) y un incremento de cobertura unitaria a 94.8% en 194 pruebas automatizadas con 0 fallos.
+
+Figura 8. Validación comparativa Antes vs. Después tras ajustes finales y despliegue Release v2.4.0
+
+Nota. Mejora verificada en latencia p95 (-17.2%), INC-01 (-64.2%), Lighthouse (96/100) y 194 pruebas QA. Fuente: Elaboración propia.
 
 
 > **CIERRE  /  CAPÍTULO 6**

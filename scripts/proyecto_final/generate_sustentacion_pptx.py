@@ -860,41 +860,27 @@ def create_deck():
     s19 = prs.slides.add_slide(BLANK)
     add_header(s19, "Confiabilidad (SLI 99.93%), Tolerancia a Fallos y DRP Empirico", "10. CONFIABILIDAD Y CIERRE UNIDAD 4 (SEMANA 16)")
 
-    # Banner Comparativo HA vs HPC
-    box(s19, 0.5, 1.4, 5.9, 2.4, fill=WHITE, line=BLUE)
-    txt(s19, 0.8, 1.55, 5.3, 0.35, "HA: Alta Disponibilidad (SLI Medido: 99.93%)", size=15, bold=True, color=BLUE)
-    txt(s19, 0.8, 1.95, 5.3, 1.75, 
-        "- Prueba DIS-01 (24h): 1,440 sondas a /api/health, 1,439 OK -> SLI 99.93% (Meta SLO >= 99.90%).\n"
-        "- Enfoque HA: Operacion continua 24/7 sin caidas de servicio en ventas multicanal.\n"
-        "- Incidentes Cerrados: INC-01 (B-Tree -64.2% latencia) e INC-02 (PgBouncer pool 20 conex.).\n"
-        "- Release Final Certificado: v2.4.0 (OBS-01..03 cerradas; p95 mejorado de 580 a 480 ms).",
-        size=11.5, color=DARK)
+    # Columna Izquierda: Resumen Ejecutivo HA/Tolerancia/DRP
+    box(s19, 0.5, 1.4, 5.7, 2.55, fill=WHITE, line=BLUE)
+    txt(s19, 0.75, 1.52, 5.2, 0.35, "Alta Disponibilidad HA (SLI Medido: 99.93%)", size=14, bold=True, color=BLUE)
+    txt(s19, 0.75, 1.90, 5.2, 1.95,
+        "- DIS-01 (24h): 1,439/1,440 sondas OK -> SLI 99.93% (>= 99.90% SLO).\n"
+        "- Contraste HA vs HPC: LeoFit prioriza continuidad 24/7 (HA) frente a calculo paralelo intensivo (HPC).\n"
+        "- Incidentes Cerrados: INC-01 (B-Tree -64.2%) e INC-02 (PgBouncer 20 conex.).\n"
+        "- Release Final: v2.4.0 (OBS-01..03 cerradas; p95 580 -> 480 ms).",
+        size=10.8, color=DARK)
 
-    box(s19, 6.9, 1.4, 5.9, 2.4, fill=LGRAY, line=GRAY)
-    txt(s19, 7.2, 1.55, 5.3, 0.35, "Contraste HA vs HPC (High Performance)", size=15, bold=True, color=NAVY)
-    txt(s19, 7.2, 1.95, 5.3, 1.75, 
-        "- Enfoque HPC: Maxima velocidad de calculo paralelo intensivo (IA/LLMs, bioinformatica).\n"
-        "- Enfoque HA (LeoFit): Disponibilidad continua 24/7, failover automatico y cero perdida ACID.\n"
-        "- Arquitectura Objetivo AWS (ADR-002): ALB + ECS Fargate Multi-AZ + RDS Aurora (SLA 99.99%).\n"
-        "- Diferencia clave: HPC prioriza FLOPS/calculo; HA prioriza continuidad operativa del negocio.",
-        size=11.5, color=DARK)
+    box(s19, 0.5, 4.15, 5.7, 2.65, fill=LBLUE, line=BLUE)
+    txt(s19, 0.75, 4.27, 5.2, 0.35, "Tolerancia a Fallos (FAL-01/02) y DRP (REC-01)", size=14, bold=True, color=NAVY)
+    txt(s19, 0.75, 4.65, 5.2, 2.05,
+        "- FAL-01 (Caida BD 30 VU): Circuit Breaker abre en 420 ms (HTTP 503 + Retry-After: 5) y auto-recupera en 5 s.\n"
+        "- FAL-02 (PWA Offline): Service Worker encola en IndexedDB y sincroniza con idempotencia RFC 8785.\n"
+        "- REC-01 (DRP): pg_restore en 3.2 s (RTO total = 12 s vs <= 15 min) y RPO = 0 s via Neon PITR WAL.",
+        size=10.8, color=DARK)
 
-    # Bloque Inferior: Tolerancia a Fallos y PITR en LeoFit
-    box(s19, 0.5, 4.0, 5.9, 2.8, fill=LBLUE, line=BLUE)
-    txt(s19, 0.8, 4.15, 5.3, 0.35, "Tolerancia a Fallos Verificada (FAL-01 y FAL-02)", size=14, bold=True, color=BLUE)
-    txt(s19, 0.8, 4.55, 5.3, 2.15, 
-        "- FAL-01 (Caida BD con 30 VU): Circuit Breaker (Opossum) abre en 420 ms, responde HTTP 503 + Retry-After: 5 y auto-recupera en 5 s.\n"
-        "- FAL-02 (Modo Avion PWA): Service Worker encola ordenes en IndexedDB y sincroniza al reconectar sin duplicados (RFC 8785).\n"
-        "- Degradacion Elegante: Cero pantallas congeladas ni perdida de ventas en Gamarra.",
-        size=11.5, color=DARK)
-
-    box(s19, 6.9, 4.0, 5.9, 2.8, fill=LGRAY, line=GRAY)
-    txt(s19, 7.2, 4.15, 5.3, 0.35, "Recuperacion DRP Verificada (Simulacro REC-01)", size=14, bold=True, color=NAVY)
-    txt(s19, 7.2, 4.55, 5.3, 2.15, 
-        "- Simulacro REC-01 (Docker aislado): pg_restore completo en 3.2 segundos (RTO total validado = 12 s vs meta <= 15 min).\n"
-        "- Respaldo Continuo Neon PITR WAL: RPO = 0 segundos (cero transacciones confirmadas perdidas vs meta <= 5 min).\n"
-        "- Respaldo Diario Automatizado: pg_dump cifrado AES-256 + verificacion MD5 100% integra.",
-        size=11.5, color=DARK)
+    # Columna Derecha: Graficos Cientificos Reales de Semana 16 (300 DPI)
+    pic(s19, "fig07_disponibilidad_monitoreo_s16.png", 6.45, 1.40, 6.35, 2.65)
+    pic(s19, "fig09_drp_rto_rpo_simulacro_s16.png", 6.45, 4.18, 6.35, 2.62)
 
     add_notes(s19,
         "NOTAS DEL ORADOR (SLIDE 19 - CONFIABILIDAD Y CIERRE UNIDAD 4 SEMANA 16):\n"

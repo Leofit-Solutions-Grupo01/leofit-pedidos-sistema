@@ -68,6 +68,29 @@ def find_heading(doc, prefix):
     return None
 
 
+def remove_range_between(doc, start_prefix, end_prefix):
+    """Elimina de forma segura párrafos y tablas entre dos headings para re-generación idempotente."""
+    body = doc.element.body
+    start_el = None
+    end_el = None
+    for p in doc.paragraphs:
+        st = p.style.name if p.style else ""
+        t = p.text.strip()
+        if start_el is None and st.startswith("Heading") and t.startswith(start_prefix):
+            start_el = p._p
+        elif start_el is not None and st.startswith("Heading") and t.startswith(end_prefix):
+            end_el = p._p
+            break
+    if start_el is None or end_el is None:
+        return False
+    children = list(body)
+    s_idx = children.index(start_el)
+    e_idx = children.index(end_el)
+    for el in children[s_idx:e_idx]:
+        body.remove(el)
+    return True
+
+
 def main():
     print(f"Cargando informe maestro: {OUT_DOCX_OFFICIAL}")
     doc = docx.Document(OUT_DOCX_OFFICIAL)
@@ -138,9 +161,9 @@ def main():
         insert_p_before(chap12_p, "Nota. Resultados obtenidos tras la ejecución automatizada de las suites Jest y Vitest. Fuente: Elaboración propia.")
 
     # 4. INTEGRACIÓN UNIDAD 4 — SEMANAS 14 Y 15 (Secciones 14.3, 14.4 y 14.5 antes de PARTE V)
+    remove_range_between(doc, "14.3", "PARTE V:")
     parte5_p = find_heading(doc, "PARTE V:")
-    has_143 = find_heading(doc, "14.3") is not None
-    if not has_143 and parte5_p is not None:
+    if parte5_p is not None:
         print("Integrando Secciones 14.3, 14.4 y 14.5 (Unidad 4: Semanas 14 y 15 + 6 Gráficos 300 DPI)...")
 
         # --- 14.3 Eficiencia de Desempeño (Semana 14) ---
@@ -239,10 +262,10 @@ def main():
         )
 
     # 5. INTEGRACIÓN UNIDAD 4 — SEMANAS 16, 17 Y 18 (Secciones 16.4, 16.5 y 16.6 antes del Capítulo 17)
+    remove_range_between(doc, "16.4", "17. Gestión Integral de Riesgos")
     chap17_p = find_heading(doc, "17. Gestión Integral de Riesgos")
-    has_164 = find_heading(doc, "16.4") is not None
-    if not has_164 and chap17_p is not None:
-        print("Integrando Secciones 16.4, 16.5 y 16.6 (Unidad 4: Semana 16 Confiabilidad/DRP + S17-S18 Cierre)...")
+    if chap17_p is not None:
+        print("Integrando Secciones 16.4, 16.5 y 16.6 (Unidad 4: Semana 16 Confiabilidad/DRP + S17-S18 + 4 Gráficos 300 DPI)...")
 
         # --- 16.4 Confiabilidad, Disponibilidad SLI/SLO y Tolerancia a Fallos ---
         insert_p_before(chap17_p, "16.4  Evaluación de Confiabilidad, Disponibilidad (SLI/SLO) y Tolerancia a Fallos (Semana 16)", style="Heading 3")
@@ -262,6 +285,13 @@ def main():
         ])
         insert_p_before(chap17_p, "Nota. Registro respaldado por availability_log_s16.csv sobre el endpoint /api/health. Fuente: Elaboración propia.")
 
+        insert_figure_before(
+            chap17_p, "Figura 25A",
+            "Serie temporal de monitoreo continuo 24 horas (/api/health — Prueba DIS-01): SLI 99.93%",
+            "fig07_disponibilidad_monitoreo_s16.png",
+            "Nota. 1,439 sondas exitosas de 1,440 ejecutadas (1 microcorte a las 03:42 AM por parche Neon). Fuente: Elaboración propia."
+        )
+
         insert_p_before(
             chap17_p,
             "Para acreditar la Tolerancia a Fallos (Fault Tolerance), se ejecutaron dos pruebas controladas en entorno Staging autorizado: (1) FAL-01 (Interrupción de base de datos bajo 30 peticiones concurrentes): el patrón Circuit Breaker (Opossum, umbral 50%, ventana 10 s, reset 5 s) abrió el circuito en 420 ms, devolviendo HTTP 503 con cabecera Retry-After: 5 y mensaje claro sin colgar hilos; al restaurarse PostgreSQL, el circuito transitó a Half-Open y se normalizó automáticamente en 5 segundos; y (2) FAL-02 (Pérdida total de red en tienda física): activando Modo Avión durante un pedido, el Service Worker de la PWA encoló la orden en IndexedDB (PENDIENTE_SYNC) y la sincronizó automáticamente al retornar la señal con idempotencia garantizada y cero duplicados."
@@ -273,6 +303,13 @@ def main():
             ["FAL-02", "Activación Modo Avión en cliente PWA al registrar pedido", "Persistencia local IndexedDB y sincronización al reconectar", "Orden encolada en IndexedDB y sincronizada sin duplicidad", "CUMPLE (EV-05)"]
         ])
         insert_p_before(chap17_p, "Nota. Pruebas ejecutadas en Staging autorizado sin afectación a datos productivos reales. Fuente: Elaboración propia.")
+
+        insert_figure_before(
+            chap17_p, "Figura 25B",
+            "Pruebas controladas de tolerancia a fallos: FAL-01 (Circuit Breaker 420 ms) y FAL-02 (PWA Offline)",
+            "fig08_tolerancia_fallos_circuit_breaker_s16.png",
+            "Nota. Apertura del circuito en 420 ms, auto-recuperación en 5 s y sincronización idempotente IndexedDB. Fuente: Elaboración propia."
+        )
 
         # --- 16.5 Capacidad de Recuperación DRP (REC-01), Monitoreo SRE e Incidentes ---
         insert_p_before(chap17_p, "16.5  Simulacro Formal de Recuperación DRP (REC-01), Monitoreo SRE e Incidentes (Semana 16)", style="Heading 3")
@@ -290,6 +327,13 @@ def main():
             ["RPO (Pérdida de datos)", "Meta <= 5 minutos", "0 segundos (0 registros perdidos)", "CUMPLE HOLGADAMENTE"]
         ])
         insert_p_before(chap17_p, "Nota. Simulacro documentado en docs/02_CALIDAD_Y_AUDITORIA/05_operaciones_respaldo_drp/BACKUP_RESTORE_DRILL.md. Fuente: Elaboración propia.")
+
+        insert_figure_before(
+            chap17_p, "Figura 25C",
+            "Resultados y cronología del simulacro DRP REC-01: RTO (3.2 s / 12 s) y RPO (0 s PITR WAL)",
+            "fig09_drp_rto_rpo_simulacro_s16.png",
+            "Nota. Comparativa entre metas contractuales SLA (15 min RTO / 5 min RPO) y valores empíricos observados. Fuente: Elaboración propia."
+        )
 
         insert_p_before(
             chap17_p,
@@ -328,6 +372,13 @@ def main():
             ["Suite QA CI/CD", "190 pruebas automatizadas (APF3)", "194 pruebas aprobadas (125 Jest + 69 Vitest, 94.8% cov.)", "CERTIFICADA (EV-08)"]
         ])
         insert_p_before(chap17_p, "Nota. Versión desplegada con respaldo previo Neon (leofit_db_pre_deploy_v240) y plan de reversión en 1 clic. Fuente: Elaboración propia.")
+
+        insert_figure_before(
+            chap17_p, "Figura 25D",
+            "Validación comparativa Antes vs. Después tras cierre de observaciones y despliegue Release v2.4.0",
+            "fig10_comparativa_mejoras_v240_s18.png",
+            "Nota. Reducción de latencia p95 (-17.2%) e INC-01 (-64.2%), Lighthouse 96/100 y 194 pruebas aprobadas. Fuente: Elaboración propia."
+        )
 
         insert_p_before(chap17_p, "Tabla 22G. Catálogo maestro de evidencias técnicas de la Unidad 4 (EV-01 a EV-08)")
         insert_tbl_before(doc, chap17_p, [

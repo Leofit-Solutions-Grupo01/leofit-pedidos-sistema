@@ -658,31 +658,18 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ### Sustentacion Semana 18
 
-### HA: Alta Disponibilidad (SLI Medido: 99.93%)
+### Alta Disponibilidad HA (SLI Medido: 99.93%)
 
-- Prueba DIS-01 (24h): 1,440 sondas a /api/health, 1,439 OK -> SLI 99.93% (Meta SLO >= 99.90%).
-- Enfoque HA: Operacion continua 24/7 sin caidas de servicio en ventas multicanal.
-- Incidentes Cerrados: INC-01 (B-Tree -64.2% latencia) e INC-02 (PgBouncer pool 20 conex.).
-- Release Final Certificado: v2.4.0 (OBS-01..03 cerradas; p95 mejorado de 580 a 480 ms).
+- DIS-01 (24h): 1,439/1,440 sondas OK -> SLI 99.93% (>= 99.90% SLO).
+- Contraste HA vs HPC: LeoFit prioriza continuidad 24/7 (HA) frente a calculo paralelo intensivo (HPC).
+- Incidentes Cerrados: INC-01 (B-Tree -64.2%) e INC-02 (PgBouncer 20 conex.).
+- Release Final: v2.4.0 (OBS-01..03 cerradas; p95 580 -> 480 ms).
 
-### Contraste HA vs HPC (High Performance)
+### Tolerancia a Fallos (FAL-01/02) y DRP (REC-01)
 
-- Enfoque HPC: Maxima velocidad de calculo paralelo intensivo (IA/LLMs, bioinformatica).
-- Enfoque HA (LeoFit): Disponibilidad continua 24/7, failover automatico y cero perdida ACID.
-- Arquitectura Objetivo AWS (ADR-002): ALB + ECS Fargate Multi-AZ + RDS Aurora (SLA 99.99%).
-- Diferencia clave: HPC prioriza FLOPS/calculo; HA prioriza continuidad operativa del negocio.
-
-### Tolerancia a Fallos Verificada (FAL-01 y FAL-02)
-
-- FAL-01 (Caida BD con 30 VU): Circuit Breaker (Opossum) abre en 420 ms, responde HTTP 503 + Retry-After: 5 y auto-recupera en 5 s.
-- FAL-02 (Modo Avion PWA): Service Worker encola ordenes en IndexedDB y sincroniza al reconectar sin duplicados (RFC 8785).
-- Degradacion Elegante: Cero pantallas congeladas ni perdida de ventas en Gamarra.
-
-### Recuperacion DRP Verificada (Simulacro REC-01)
-
-- Simulacro REC-01 (Docker aislado): pg_restore completo en 3.2 segundos (RTO total validado = 12 s vs meta <= 15 min).
-- Respaldo Continuo Neon PITR WAL: RPO = 0 segundos (cero transacciones confirmadas perdidas vs meta <= 5 min).
-- Respaldo Diario Automatizado: pg_dump cifrado AES-256 + verificacion MD5 100% integra.
+- FAL-01 (Caida BD 30 VU): Circuit Breaker abre en 420 ms (HTTP 503 + Retry-After: 5) y auto-recupera en 5 s.
+- FAL-02 (PWA Offline): Service Worker encola en IndexedDB y sincroniza con idempotencia RFC 8785.
+- REC-01 (DRP): pg_restore en 3.2 s (RTO total = 12 s vs <= 15 min) y RPO = 0 s via Neon PITR WAL.
 
 > **Notas del Orador:**  
 > NOTAS DEL ORADOR (SLIDE 19 - CONFIABILIDAD Y CIERRE UNIDAD 4 SEMANA 16):  
