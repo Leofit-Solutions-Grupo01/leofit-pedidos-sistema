@@ -102,6 +102,20 @@ Se especificaron 10 Requisitos Funcionales (RF) y 6 Requisitos No Funcionales (R
 | **RNF-05** | No Funcional | Arquitectura desacoplada en capas desplegable en contenedores Docker | Portabilidad / Adaptabilidad |
 | **RNF-06** | No Funcional | Disponibilidad verificada >= 99.90% (SLI 99.93% en S16) y recuperación DRP PITR (RTO 3.2 s / RPO 0 s) | Confiabilidad |
 
+### 1.3 Criterios de Aceptación
+Los criterios objetivos de aceptación que validan el cumplimiento de los requisitos clave del proyecto se detallan en la Tabla 1.2:
+
+**Tabla 1.2.** *Matriz de criterios de aceptación, indicadores, metas y técnicas de validación*
+
+| ID Requisito | Indicador Verificable | Meta Contractual | Técnica de Validación |
+| :--- | :--- | :--- | :--- |
+| **RF-01 / RNF-03** | Tasa de rechazo de accesos no autorizados y cifrado activo | 100% bloqueo RBAC; TLS 1.3 + Bcrypt | Pruebas Jest (`auth.test.ts`, `security.test.ts`) |
+| **RF-03 / RF-05 / RNF-02** | Tasa de sobreventa bajo concurrencia simultánea | 0.00% sobreventas (integridad ACID) | Prueba de concurrencia con `SELECT FOR UPDATE` |
+| **RF-04 / RNF-01** | Tiempo de respuesta `p95` en `POST /api/orders` | $p95 < 700\text{ ms}$ en carga nominal (10 VU) | Ensayo de carga Grafana k6 (`PER-01` a `PER-04`) |
+| **RF-08 / RF-09** | Conformidad de payload UBL 2.1 SUNAT y webhooks | 100% validación esquemas Zod / HMAC | Pruebas de integración (`invoices.sunat.test.ts`) |
+| **RNF-04** | Puntaje de usabilidad SUS y contraste WCAG | SUS $> 80/100$; contraste WCAG 2.1 AA | Encuesta SUS en campo + 9 tests Vitest |
+| **RNF-05 / RNF-06** | Despliegue portable, disponibilidad y DRP | SLI $\ge 99.90\%$; RTO $\le 15\text{ min}$; RPO $\le 5\text{ min}$ | Monitoreo `/api/health` y simulacro `pg_restore` |
+
 ---
 
 ## 2. Planificación, Diseño y Front-End (Síntesis APF1)
@@ -169,6 +183,9 @@ Se evaluó la interoperabilidad del sistema mediante integración con servicios 
 
 ### 4.3 Estudio de Usabilidad (System Usability Scale - SUS)
 Se aplicó el instrumento estandarizado **SUS** a 5 usuarios reales en el stand comercial de LeoFit en Gamarra. El puntaje promedio obtenido fue de **88.5 / 100** (Grado A - Excelente, Percentil 96%), logrando reducir el tiempo total de procesamiento de pedido de 310 segundos a **38.2 segundos** (reducción del 87.6%).
+
+### 4.4 Despliegue a Producción V2
+El despliegue V2 (`Release v2.0.0` evolucionado a `v2.4.0`) se ejecutó mediante integración y despliegue continuo en GitHub Actions (`deploy.yml` para la PWA en GitHub Pages Edge CDN y `backend-ci-cd.yml` para la API en Render Cloud Platform conectada a Neon Serverless PostgreSQL 16). Controles verificados: compilación TypeScript con 0 errores, ejecución obligatoria de 194 pruebas automatizadas (125 Backend Jest + 69 Frontend Vitest), auditoría estática `security-scan.yml` sin secretos filtrados y smoke test automatizado sobre `/api/health` (HTTP 200 en 115 ms). En la retrospectiva de APF3 se priorizó optimizar las consultas históricas mediante índices B-Tree compuestos y reforzar la idempotencia con `RFC 8785`, acciones completadas en Unidad 4.
 
 ---
 
@@ -773,6 +790,17 @@ El aseguramiento de pruebas de LeoFit Solutions se rige por las **4 partes ofici
      - *Ruta 4 (Ruta más larga — Flujo Criptográfico Exitoso):* `1 -> 2 -> 3 -> 4 -> 5 -> 6 (Cálculo HMAC-SHA256) -> 7 (crypto.timingSafeEqual OK) -> 8 (Retorno exitoso)` [8 nodos].
    - Todas las rutas independientes ($V(G) = 4 \le 4$) están cubiertas al 100% en `paymentWebhook.hardening.test.ts` y `security.test.ts`.
 
+#### 5.3.5 Tabla Síntesis de Mantenibilidad
+
+**Tabla 5.8B.** *Síntesis consolidada de evaluación de mantenibilidad (Semana 15)*
+
+| Subcaracterística | Evidencia Comprobable | Análisis del Equipo | Estado |
+| :--- | :--- | :--- | :--- |
+| **Modularidad** | Árbol Clean Architecture en 4 capas (`routes`, `controllers`, `services`, `repositories`), 0 violaciones de dependencia | Separación estricta que aísla reglas textiles de la infraestructura HTTP y SQL | **CUMPLE** |
+| **Reusabilidad** | `role.middleware.ts` (14 endpoints), `idempotency.middleware.ts` (RFC 8785), `pdfGenerator.ts`; duplicación 1.4% | Elimina código repetitivo y garantiza políticas homogéneas de seguridad y auditoría | **CUMPLE** |
+| **Modificabilidad** | Cambio real `CHG-01` (descuento por volumen): solo 2 archivos tocados (`order.service.ts` + test), 0 regresión | Radio de impacto mínimo (*blast radius*) y complejidad ciclomática de McCabe entre 1.5 y 2.8 | **CUMPLE** |
+| **Testabilidad** | 194 pruebas automatizadas (125 Jest + 69 Vitest), cobertura 94.8% y ruta básica $V(G) \le 4$ en CI/CD | Permite detectar regresiones en segundos antes de cada fusión a `main` | **CUMPLE** |
+
 ---
 
 ### 5.4 Síntesis de Calidad y Preparación para Semanas 16–18
@@ -812,18 +840,29 @@ En concordancia con las directivas pedagógicas del docente en la sesión de cla
 
 ---
 
-## 6. Conclusiones y Recomendaciones de Ingeniería
+## 6. Conclusiones Parciales y Actividades Pendientes
 
-### 6.1 Conclusiones
-1. **Conformidad con ISO/IEC 25010:2023:** La evaluación formal demostró que el software cumple con altos estándares de calidad en sus características críticas: Rendimiento con $p95 = 480\text{ ms}$ en carga nominal, Flexibilidad con adaptabilidad verificada en tres entornos cloud, y Mantenibilidad con desacoplamiento total en Clean Architecture.
+### 6.1 Resultados de las Semanas 14 y 15
+1. **Conformidad con ISO/IEC 25010:2023:** La evaluación formal demostró que el software cumple con altos estándares de calidad en sus características críticas: Rendimiento con $p95 = 480\text{ ms}$ en carga nominal (`PER-02`, $< 700\text{ ms}$ SLA), Flexibilidad con adaptabilidad verificada en tres entornos cloud, y Mantenibilidad con desacoplamiento total en Clean Architecture.
 2. **Superioridad del Análisis por Percentiles:** Las pruebas de rendimiento ratificaron que el promedio aritmético oculta anomalías graves en la cola larga. La medición de $p50$, $p95$ y $p99$ junto con las Señales Doradas SRE permitió diagnosticar y subsanar cuellos de botella reales de base de datos mediante índices B-Tree compuestos (-64.2% de costo).
 3. **Resiliencia Operativa Frente a la Saturación:** La implementación combinada de Circuit Breaker, Bulkhead, Rate Limiting y autoescalado elástico asegura que el sistema degrade ordenadamente sus funciones accesorias sin interrumpir el proceso de venta presencial y electrónico.
-4. **Mantenibilidad Respaldada por Métricas:** La baja complejidad ciclomática (1 a 3) y la alta cobertura de pruebas (84.6% en servicios core) permiten efectuar modificaciones de reglas de negocio con un radio de impacto mínimo, garantizando la viabilidad del software a largo plazo.
+4. **Mantenibilidad Respaldada por Métricas:** La baja complejidad ciclomática (1.5 a 2.8) y la cobertura de pruebas (94.8% global sobre 194 tests en CI/CD) permiten efectuar modificaciones de reglas de negocio (`CHG-01`) con un radio de impacto mínimo.
 
-### 6.2 Recomendaciones
-1. **Materializar la Migración a AWS (ADR-002):** Desplegar la API en AWS ECS Fargate junto con Amazon RDS PostgreSQL dentro de la misma Virtual Private Cloud (VPC) para erradicar la latencia transfronteriza y llevar el $p95$ por debajo de los 250 ms en cargas de hasta 80 VU.
-2. **Implementar Caché Distribuida con Redis:** Configurar un clúster de Amazon ElastiCache Redis para almacenar en memoria las consultas del catálogo de productos y variantes, reduciendo la carga de lectura en la base de datos relacional en más del 70%.
-3. **Ampliar el Pipeline de Observabilidad:** Integrar Grafana Dashboards con alertas automatizadas hacia Slack/Telegram ante picos de saturación de CPU (> 70%) o incrementos anómalos en el percentil 99 de latencia.
+### 6.2 Limitaciones y Riesgos
+1. **Limitación de Infraestructura Cloud (Tier Base):** En Render Free/Starter la instancia puede experimentar arranque en frío tras 15 minutos sin tráfico y satura cerca de los 33–35 VU concurrentes; se mitiga con sondas de salud cada 60 s y plan de migración a AWS ECS Fargate Multi-AZ (`ADR-002`).
+2. **Entornos Externos en Modo Sandbox:** Las integraciones de facturación electrónica SUNAT (Nubefact OSE) y pasarela de pagos (Culqi) se validaron en ambientes Sandbox/Beta autorizados, requiriendo certificado digital productivo INDECOPI para operación comercial real.
+3. **Tamaño de Muestra y Ventana de Prueba:** Los ensayos de carga k6 se ejecutaron desde un nodo generador controlado; para tráfico geográficamente distribuido se recomienda incorporar caché distribuida Redis y monitoreo Grafana/Alertmanager.
+
+### 6.3 Plan de Continuación S16–S18
+El sílabo prevé confiabilidad (disponibilidad, tolerancia a fallos y capacidad de recuperación) en S16; recapitulación y cierre de observaciones en S17; y evidencia de monitoreo, ajustes y sustentación del proyecto final en S18:
+
+**Tabla 6.1.** *Plan de continuación y cierre de la Unidad 4 (Semanas 16 a 18)*
+
+| Semana | Próxima Actividad | Responsable | Fecha | Evidencia que se Entregará |
+| :--- | :--- | :--- | :--- | :--- |
+| **16** | Disponibilidad (`DIS-01` SLI 99.93%), tolerancia a fallos (`FAL-01`/`FAL-02`) y recuperación DRP (`REC-01` RTO 3.2 s / RPO 0 s) | Jim Dávila / Daniel Rojas | 25/11/2026 | Informe Semana 16, `fig07`–`fig09` y `BACKUP_RESTORE_DRILL.md` |
+| **17** | Revisión integral, cierre de observaciones (`OBS-01` a `OBS-03`) e incidentes (`INC-01`/`INC-02`) | Lady Loayza / Víctor Cárdenas | 28/11/2026 | Release `v2.4.0`, `fig10` comparativa Antes/Después y 194 tests OK |
+| **18** | Monitoreo final, empaquetado de entregables APA 7 y sustentación ante jurado UTP | Todo el Grupo 01 | 01/12/2026 | Paquete oficial S18 (Word, Excel, PPTX 25 slides) y demo en vivo |
 
 ---
 
@@ -879,3 +918,17 @@ Wiggins, A. (2017). *The Twelve-Factor App*. https://12factor.net/
 | **EV-10** | `docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT.xlsx` | Libro Excel de auditoría, trazabilidad y Gap Analysis SUNAT | Sección 5.4.1 |
 | **EV-11** | `backend/src/infrastructure/security/tls.policy.ts` | Política criptográfica TLS 1.3, cifrado AEAD AES-256-GCM y auditor anti-MITM/FREAK/POODLE | Sección 3.2 |
 | **EV-12** | `docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/04_COMPENDIO_TECNICO_CALIDAD_TESTING_Y_CRIPTOGRAFIA.md` | Compendio maestro de Sesiones 21-29 (Calidad y Pruebas) y Criptografía SSL/TLS | Secciones 3.2 / 5.0 / 5.3.4 |
+
+---
+
+## Lista de Verificación Antes de Entregar
+
+- `[X]` Se conservaron APF1, APF2 y APF3 corregidos y se integraron las referencias cruzadas.
+- `[X]` El sistema evaluado tiene URL, versión/commit (`Release v2.4.0`) y ambiente claramente identificados.
+- `[X]` Las métricas de S14 proceden de ejecuciones reales y su origen está documentado (`PER-01` a `PER-04`).
+- `[X]` Se diferencia adaptabilidad de escalabilidad, con resultados y límites explícitos.
+- `[X]` Las cuatro subcaracterísticas de S15 incluyen evidencias de código, commits y 194 pruebas automatizadas.
+- `[X]` Cada figura tiene título, fuente y explicación; cada tabla se interpreta.
+- `[X]` La conclusión indica qué criterio se cumple y qué limitaciones/ajustes corresponden a S16–S18.
+- `[X]` No hay datos personales, claves, tokens ni bases de datos sensibles en anexos.
+- `[X]` La redacción y bibliografía siguen APA 7ma Edición sin cifras inventadas.
