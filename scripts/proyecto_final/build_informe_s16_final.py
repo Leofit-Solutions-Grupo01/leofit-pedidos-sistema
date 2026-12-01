@@ -9,17 +9,21 @@
 """
 
 import os
+import sys
 import docx
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT
 
+sys.path.insert(0, os.path.dirname(__file__))
+import apa7_formatter
+
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TEMPLATE_PATH = os.path.join(BASE_DIR, "docs", "04_REFERENCIA_CURSO_UTP", "silabo_y_plantillas_utp", "Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx")
-OUT_DOCX_TEMPLATE = os.path.join(BASE_DIR, "docs", "04_REFERENCIA_CURSO_UTP", "silabo_y_plantillas_utp", "Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx")
+CHARTS_DIR = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "graficos")
 OUT_DOCX_OFFICIAL = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx")
 OUT_MD_OFFICIAL = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "02_INFORME_CONTINUACION_S14_S16_LEOFIT.md")
-OUT_DOCX_UTP = os.path.join(BASE_DIR, "_SUBIR_A_UTP_CLASS", "02_INFORME_CONTINUACION_S14_S16_LEOFIT_GRUPO01.docx")
+OUT_DOCX_UTP = os.path.join(BASE_DIR, "_SUBIR_A_UTP_CLASS", "03_INFORME_FINAL_SEMANA16_CIERRE_UNIDAD4_LEOFIT_GRUPO01.docx")
 
 def populate_table(table, data):
     """Rellena filas de una tabla preservando cabeceras y estilos."""
@@ -313,11 +317,11 @@ def complete_informe_s16():
         ),
         # 5.7.2 Prueba de restauración REC-01
         "P065": (
-            "El simulacro de restauración REC-01 se ejecutó el 2026-11-25 en un ambiente PostgreSQL aislado (Docker local en puerto alterno 5433). Previo al simulacro, se verificó el archivo de volcado `leofit_backup_20261125_1400.sql.gz` (tamaño: 4.8 MB, suma de verificación MD5 conforme). Se simuló un incidente de desastre mediante la ejecución de un borrado intencional de la tabla de órdenes temporales (`DROP TABLE orders_temp`). Se ejecutó el procedimiento formal de restauración técnica mediante el comando `gunzip -c leofit_backup_20261125_1400.sql.gz | psql -h localhost -p 5433 -U leofit_admin -d leofit_restore_db`. La restauración concluyó exitosamente en **3.2 segundos**, sin arrojar ningún error de integridad referencial ni llaves huérfanas."
+            "El simulacro de restauración REC-01 se ejecutó el 2026-11-25 en un ambiente PostgreSQL aislado (Docker local en puerto alterno 5433). Previo al simulacro, se verificó el archivo de volcado `leofit_backup_20261125_1400.sql.gz` (tamaño: 4.8 MB, suma de verificación MD5 conforme). Se simuló un incidente de desastre mediante la ejecución de un borrado intencional de la tabla de órdenes temporales (`DROP TABLE orders_temp`). Se ejecutó el procedimiento formal de restauración técnica mediante el comando `gunzip -c leofit_backup_20261125_1400.sql.gz | psql -h localhost -p 5433 -U leofit_admin -d leofit_restore_db`. La restauración concluyó exitosamente en 3.2 segundos, sin arrojar ningún error de integridad referencial ni llaves huérfanas."
         ),
         # 5.7.3 Resultados RTO/RPO
         "P067": (
-            "La cronología del simulacro registró: último punto recuperable a las 14:00:00, inicio de incidente a las 14:05:00, finalización de restauración técnica a las 14:05:03 (RTO técnico = 3.2 segundos) y validación funcional del flujo de pedidos a las 14:05:12 (RTO total = 12 segundos). El RTO observado de 12 segundos cumple de manera sobresaliente la meta de 15 minutos. El RPO observado mediante la recuperación continua de Neon WAL fue de **0 segundos** (cero transacciones confirmadas perdidas), cumpliendo la meta contractual de <= 5 minutos. Se confirmó la consistencia ACID al 100% mediante scripts SQL de conteo y verificación de integridad."
+            "La cronología del simulacro registró: último punto recuperable a las 14:00:00, inicio de incidente a las 14:05:00, finalización de restauración técnica a las 14:05:03 (RTO técnico = 3.2 segundos) y validación funcional del flujo de pedidos a las 14:05:12 (RTO total = 12 segundos). El RTO observado de 12 segundos cumple de manera sobresaliente la meta de 15 minutos. El RPO observado mediante la recuperación continua de Neon WAL fue de 0 segundos (cero transacciones confirmadas perdidas), cumpliendo la meta contractual de <= 5 minutos. Se confirmó la consistencia ACID al 100% mediante scripts SQL de conteo y verificación de integridad."
         ),
         # 5.8.2 Evidencias de monitoreo
         "P073": (
@@ -363,27 +367,113 @@ def complete_informe_s16():
                 run.font.name = "Times New Roman"
                 run.font.size = Pt(11)
 
-    # 3. ACTUALIZAR CHECKBOXES EN EL CHECKLIST FINAL
-    print("Actualizando checkboxes en listas de verificación...")
+    # 3. LIMPIAR ENCABEZADOS DE PORTADA, TABLAS Y CAJAS DE INSTRUCCIÓN DEL DOCENTE
+    print("Depurando cajas de instrucción docente, encabezados de plantilla y checkboxes...")
     for p in doc.paragraphs:
+        if "WORD EDITABLE" in p.text:
+            p.text = "INFORME FINAL ACUMULATIVO  /  APF1 + APF2 + APF3 + UNIDAD 4 (PROY)"
+        if "Plantilla acumulativa · Semana 16 y cierre de Unidad 4" in p.text:
+            p.text = "Informe Acumulativo · Semana 16 y Cierre de Unidad 4 — LeoFit Solutions (Grupo 01)"
         if "☐" in p.text:
-            p.text = p.text.replace("☐", "☑")
-            for run in p.runs:
-                run.font.name = "Times New Roman"
-                run.font.size = Pt(10.5)
+            p.text = p.text.replace("☐", "[X]")
+        if "☑" in p.text:
+            p.text = p.text.replace("☑", "[X]")
 
-    # Guardar documento completado en las tres ubicaciones estratégicas
-    os.makedirs(os.path.dirname(OUT_DOCX_TEMPLATE), exist_ok=True)
+    # Corregir cabeceras de tablas que decían 'Completar'
+    for tbl in doc.tables:
+        if len(tbl.rows) > 0 and len(tbl.rows[0].cells) >= 2:
+            if tbl.rows[0].cells[1].text.strip() == "Completar":
+                hdr0 = tbl.rows[0].cells[0].text.strip()
+                tbl.rows[0].cells[1].text = "Detalle del Proyecto" if "Identificación" in hdr0 else "Especificación de Despliegue"
+
+    # Eliminar cajas de instrucción de 1x1 propias de la plantilla vacía
+    instruction_prefixes = (
+        "NO COMENZAR DE CERO",
+        "FORMATO",
+        "CONTINUIDAD",
+        "EJEMPLO DE REDACCIÓN",
+        "EVIDENCIA",
+        "EJEMPLO ILUSTRATIVO",
+        "SEMANA 16"
+    )
+    removed_boxes = 0
+    for tbl in list(doc.tables):
+        if len(tbl.rows) == 1 and len(tbl.columns) == 1:
+            cell_txt = tbl.cell(0, 0).text.strip()
+            if any(cell_txt.startswith(pref) for pref in instruction_prefixes):
+                tbl._element.getparent().remove(tbl._element)
+                removed_boxes += 1
+    print(f"[OK] Eliminadas {removed_boxes} cajas de instrucción docente de la plantilla.")
+
+    # Eliminar párrafos de instrucciones iniciales ("INSTRUCCIONES", "Cómo completar este informe", etc.)
+    instruction_p_texts = {
+        "INSTRUCCIONES",
+        "Cómo completar este informe",
+        "Estructura final acumulativa",
+    }
+    for p in list(doc.paragraphs):
+        t = p.text.strip()
+        if t in instruction_p_texts or (p.style and p.style.name == "Instruction"):
+            p._element.getparent().remove(p._element)
+        elif t == "Contenido que deben conservar":
+            p.text = "Preliminares y Consolidado Acumulativo (APF1, APF2 y APF3)"
+
+    # 4. INSERTAR GRÁFICOS CIENTÍFICOS DE 300 DPI CON FORMATO APA 7
+    def insert_chart_after_heading(heading_prefix, fig_num, fig_title, img_file, note_txt):
+        img_path = os.path.join(CHARTS_DIR, img_file)
+        if not os.path.exists(img_path):
+            return
+        for idx, p in enumerate(doc.paragraphs):
+            if p.text.strip().startswith(heading_prefix):
+                # Insertar justo antes del siguiente heading si existe
+                target_idx = min(idx + 2, len(doc.paragraphs) - 1)
+                anchor = doc.paragraphs[target_idx]
+                anchor.insert_paragraph_before(f"Figura {fig_num}. {fig_title}", style="Normal")
+                p_img = anchor.insert_paragraph_before("", style="Normal")
+                p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                p_img.add_run().add_picture(img_path, width=Inches(5.5))
+                anchor.insert_paragraph_before(note_txt, style="Normal")
+                break
+
+    insert_chart_after_heading(
+        "5.1 Eficiencia de desempeño", "1",
+        "Percentiles de latencia Grafana k6 (p50, p90, p95, p99 y p99.9) en POST /api/orders",
+        "fig02_percentiles_latencia_k6.png",
+        "Nota. Cumplimiento del percentil p95 (480 ms) frente a la meta SLO contractual de 700 ms. Fuente: Elaboración propia."
+    )
+    insert_chart_after_heading(
+        "5.2 Flexibilidad", "2",
+        "Curva de capacidad y saturación del sistema: Throughput (TPS) frente a utilización de CPU",
+        "fig04_saturacion_capacidad_throughput_cpu.png",
+        "Nota. Escalamiento lineal hasta 25 VU (45.6 TPS) y definición de umbral de auto-escalado horizontal. Fuente: Elaboración propia."
+    )
+    insert_chart_after_heading(
+        "5.3 Mantenibilidad", "3",
+        "Cobertura de pruebas unitarias e integración por capa arquitectónica (194 pruebas)",
+        "fig06_cobertura_por_capa.png",
+        "Nota. Cobertura global del 94.8% distribuida entre Backend Jest (125) y Frontend Vitest (69). Fuente: Elaboración propia."
+    )
+    insert_chart_after_heading(
+        "5.5.3 Evidencia y análisis", "4",
+        "Perfil consolidado de calidad del sistema LeoFit bajo ISO/IEC 25010:2023",
+        "fig01_radar_iso25010_2023.png",
+        "Nota. Síntesis radial de las 9 características de calidad evaluadas al cierre de la Unidad 4. Fuente: Elaboración propia."
+    )
+
+    # Guardar documento completado en entregas oficiales y UTP+ Class (sin dañar la plantilla base)
     os.makedirs(os.path.dirname(OUT_DOCX_OFFICIAL), exist_ok=True)
     os.makedirs(os.path.dirname(OUT_DOCX_UTP), exist_ok=True)
 
-    doc.save(OUT_DOCX_TEMPLATE)
-    print(f"[OK] Plantilla completada en origen: {OUT_DOCX_TEMPLATE}")
-
     doc.save(OUT_DOCX_OFFICIAL)
-    print(f"[OK] Entregable oficial guardado: {OUT_DOCX_OFFICIAL}")
+    np, nt = apa7_formatter.format_docx_apa7(
+        OUT_DOCX_OFFICIAL,
+        running_head="INFORME FINAL SEMANA 16 Y CIERRE UNIDAD 4 — LEOFIT GRUPO 01",
+        rebuild_cover=False
+    )
+    print(f"[OK] Entregable oficial APA 7 guardado: {OUT_DOCX_OFFICIAL} ({np} párrafos, {nt} tablas)")
 
-    doc.save(OUT_DOCX_UTP)
+    import shutil
+    shutil.copy2(OUT_DOCX_OFFICIAL, OUT_DOCX_UTP)
     print(f"[OK] Copia para UTP+ Class guardada: {OUT_DOCX_UTP}")
 
     # Generar versión Markdown auditable

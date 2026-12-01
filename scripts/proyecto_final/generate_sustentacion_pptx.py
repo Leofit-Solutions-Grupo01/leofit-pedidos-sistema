@@ -176,7 +176,7 @@ def create_deck():
         "METRICAS Y PARAMETROS DEL PROYECTO:\n"
         "- Empresa Beneficiaria: LeoFit Confecciones S.A.C.\n"
         "- Docente Asesor: Ing. Enrique Lee Huamani Uriarte\n"
-        "- Bateria QA: 190 Pruebas Automatizadas (100% OK)\n"
+        "- Bateria QA: 194 Pruebas Automatizadas (125 BE + 69 FE, 100% OK)\n"
         "- Base de Datos: PostgreSQL 16 (BCNF / ACID / Lima)\n"
         "- Despliegue: Render Docker API + GitHub Pages CDN\n- ISO 25010: Rendimiento (p95 280ms), Mantenibilidad y HA", 
         size=12, color=LGRAY)
@@ -187,7 +187,7 @@ def create_deck():
         "Hoy el Grupo 01 tiene el agrado de presentar la sustentacion final del proyecto LeoFit Solutions, un sistema de gestion "
         "de pedidos, facturacion electronica y despacho multicanal desarrollado para la empresa LeoFit Confecciones y Diseños Deportivos S.A.C. "
         "Esta presentacion sintetiza el rigor de ingenieria, las decisiones de arquitectura (ADRs), el cumplimiento normativo SUNAT, "
-        "la integracion criptografica con pasarelas de pago y las 190 pruebas automatizadas que certifican la calidad del software.")
+        "la integracion criptografica con pasarelas de pago y las 194 pruebas automatizadas que certifican la calidad del software.")
 
     # =========================================================================
     # SLIDE 2: CONTEXTO Y PROBLEMÁTICA
@@ -855,54 +855,54 @@ def create_deck():
         "Esto se traduce en que realizar un cambio de negocio real, como la regla de descuento por volumen textil CHG-01, solo toco 2 archivos: el servicio de pedidos y su prueba unitaria, con cero impacto en controladores o base de datos.")
 
     # =========================================================================
-    # SLIDE 19: CONFIABILIDAD: ALTA DISPONIBILIDAD (HA VS HPC) (SEMANA 16)
+    # SLIDE 19: CONFIABILIDAD, TOLERANCIA A FALLOS Y DRP (SEMANA 16)
     # =========================================================================
     s19 = prs.slides.add_slide(BLANK)
-    add_header(s19, "Calidad de Confiabilidad: Alta Disponibilidad (HA vs HPC) y Tolerancia a Fallos", "10. PROYECCION DE CONFIABILIDAD (SEMANA 16)")
+    add_header(s19, "Confiabilidad (SLI 99.93%), Tolerancia a Fallos y DRP Empirico", "10. CONFIABILIDAD Y CIERRE UNIDAD 4 (SEMANA 16)")
 
     # Banner Comparativo HA vs HPC
     box(s19, 0.5, 1.4, 5.9, 2.4, fill=WHITE, line=BLUE)
-    txt(s19, 0.8, 1.55, 5.3, 0.35, "HA: Alta Disponibilidad (High Availability)", size=15, bold=True, color=BLUE)
+    txt(s19, 0.8, 1.55, 5.3, 0.35, "HA: Alta Disponibilidad (SLI Medido: 99.93%)", size=15, bold=True, color=BLUE)
     txt(s19, 0.8, 1.95, 5.3, 1.75, 
-        "- Enfoque: Operacion continua 24/7 sin caidas de servicio.\n"
-        "- Casos de Aplicacion: Banca digital, pasarelas de pago, comercio electronico y LeoFit.\n"
-        "- Mecanismos Clave: Redundancia activa, clúster de nodos, balanceo de carga y failover automatico ante contingencias.\n"
-        "- Meta LeoFit: Uptime proyectado del 99.9% anual.",
+        "- Prueba DIS-01 (24h): 1,440 sondas a /api/health, 1,439 OK -> SLI 99.93% (Meta SLO >= 99.90%).\n"
+        "- Enfoque HA: Operacion continua 24/7 sin caidas de servicio en ventas multicanal.\n"
+        "- Incidentes Cerrados: INC-01 (B-Tree -64.2% latencia) e INC-02 (PgBouncer pool 20 conex.).\n"
+        "- Release Final Certificado: v2.4.0 (OBS-01..03 cerradas; p95 mejorado de 580 a 480 ms).",
         size=11.5, color=DARK)
 
     box(s19, 6.9, 1.4, 5.9, 2.4, fill=LGRAY, line=GRAY)
-    txt(s19, 7.2, 1.55, 5.3, 0.35, "HPC: Computacion de Alto Rendimiento", size=15, bold=True, color=NAVY)
+    txt(s19, 7.2, 1.55, 5.3, 0.35, "Contraste HA vs HPC (High Performance)", size=15, bold=True, color=NAVY)
     txt(s19, 7.2, 1.95, 5.3, 1.75, 
-        "- Enfoque: Maxima velocidad de procesamiento y calculo intensivo.\n"
-        "- Casos de Aplicacion: Entrenamiento de modelos IA (LLMs), bioinformatica, simulaciones sismicas.\n"
-        "- Arquitectura: Miles de GPUs/CPUs trabajando en paralelo sobre grandes volumenes (Petabytes).\n"
-        "- Diferencia: HPC prioriza calculo; HA prioriza tiempo activo 24/7.",
+        "- Enfoque HPC: Maxima velocidad de calculo paralelo intensivo (IA/LLMs, bioinformatica).\n"
+        "- Enfoque HA (LeoFit): Disponibilidad continua 24/7, failover automatico y cero perdida ACID.\n"
+        "- Arquitectura Objetivo AWS (ADR-002): ALB + ECS Fargate Multi-AZ + RDS Aurora (SLA 99.99%).\n"
+        "- Diferencia clave: HPC prioriza FLOPS/calculo; HA prioriza continuidad operativa del negocio.",
         size=11.5, color=DARK)
 
     # Bloque Inferior: Tolerancia a Fallos y PITR en LeoFit
     box(s19, 0.5, 4.0, 5.9, 2.8, fill=LBLUE, line=BLUE)
-    txt(s19, 0.8, 4.15, 5.3, 0.35, "Tolerancia a Fallos en LeoFit", size=14, bold=True, color=BLUE)
+    txt(s19, 0.8, 4.15, 5.3, 0.35, "Tolerancia a Fallos Verificada (FAL-01 y FAL-02)", size=14, bold=True, color=BLUE)
     txt(s19, 0.8, 4.55, 5.3, 2.15, 
-        "- PWA con Modo Offline: Service Workers almacenan cache estatico y catalogo textil para consultas sin conexion en Gamarra.\n"
-        "- Circuit Breakers y Reintentos: En colas de notificaciones WhatsApp y SUNAT ante indisponibilidad externa.\n"
-        "- Degradacion Elegante: Mensajes claros al usuario sin bloqueos de pantalla ni caidas fatales.",
+        "- FAL-01 (Caida BD con 30 VU): Circuit Breaker (Opossum) abre en 420 ms, responde HTTP 503 + Retry-After: 5 y auto-recupera en 5 s.\n"
+        "- FAL-02 (Modo Avion PWA): Service Worker encola ordenes en IndexedDB y sincroniza al reconectar sin duplicados (RFC 8785).\n"
+        "- Degradacion Elegante: Cero pantallas congeladas ni perdida de ventas en Gamarra.",
         size=11.5, color=DARK)
 
     box(s19, 6.9, 4.0, 5.9, 2.8, fill=LGRAY, line=GRAY)
-    txt(s19, 7.2, 4.15, 5.3, 0.35, "Respaldo y Recuperacion (PITR)", size=14, bold=True, color=NAVY)
+    txt(s19, 7.2, 4.15, 5.3, 0.35, "Recuperacion DRP Verificada (Simulacro REC-01)", size=14, bold=True, color=NAVY)
     txt(s19, 7.2, 4.55, 5.3, 2.15, 
-        "- Respaldo Continuo en Neon PostgreSQL: Registro ininterrumpido de Write-Ahead Logs (WAL) en almacenamiento duradero.\n"
-        "- Point-in-Time Restore (PITR): Restauracion exacta a cualquier segundo previo ante corrupcion o incidente humano.\n"
-        "- Metricas de Continuidad: RPO (Recovery Point Objective) < 5 min; RTO (Recovery Time Objective) < 15 min.",
+        "- Simulacro REC-01 (Docker aislado): pg_restore completo en 3.2 segundos (RTO total validado = 12 s vs meta <= 15 min).\n"
+        "- Respaldo Continuo Neon PITR WAL: RPO = 0 segundos (cero transacciones confirmadas perdidas vs meta <= 5 min).\n"
+        "- Respaldo Diario Automatizado: pg_dump cifrado AES-256 + verificacion MD5 100% integra.",
         size=11.5, color=DARK)
 
     add_notes(s19,
-        "NOTAS DEL ORADOR (SLIDE 19 - CONFIABILIDAD SEMANA 16):\n"
-        "Proyectando hacia la Semana 16, abordamos la calidad de confiabilidad segun ISO 25010. "
-        "El docente nos planteo una distincion clave: servidores HPC frente a servidores HA. Mientras que HPC resuelve calculo intensivo masivo para modelos de IA con GPUs, "
-        "sistemas de comercio y pedidos como LeoFit requieren arquitectura HA de Alta Disponibilidad 24/7, garantizando que el servicio nunca se detenga. "
-        "En LeoFit aplicamos tolerancia a fallos mediante la PWA con Service Workers que permite operar offline en las galerias de Gamarra, "
-        "y garantizamos recuperacion ante desastres con copias continuas Point-in-Time Restore en PostgreSQL, con un objetivo de punto de recuperacion menor a 5 minutos.")
+        "NOTAS DEL ORADOR (SLIDE 19 - CONFIABILIDAD Y CIERRE UNIDAD 4 SEMANA 16):\n"
+        "En la Semana 16 validamos empiricamente la confiabilidad bajo ISO/IEC 25010:2023. "
+        "Primero diferenciamos arquitectura HA de Alta Disponibilidad 24/7 frente a HPC de supercomputo: LeoFit requiere HA. "
+        "En la prueba DIS-01 ejecutamos 1,440 sondas durante 24 horas contra /api/health, logrando 1,439 respuestas exitosas, es decir un SLI real de 99.93% superando la meta SLO del 99.90%. "
+        "En tolerancia a fallos, FAL-01 demostro que nuestro Circuit Breaker corta en 420 ms ante caida de base de datos, y FAL-02 probo el encolamiento offline en IndexedDB de la PWA. "
+        "Finalmente, el simulacro DRP REC-01 restauro la base de datos en 3.2 segundos (RTO total de 12 segundos frente a 15 minutos de meta) con RPO de 0 segundos gracias a Neon PITR WAL, cerrando los incidentes INC-01 e INC-02 y liberando la version v2.4.0.")
 
     # =========================================================================
     # SLIDE 20: ESTÁNDAR ISO/IEC/IEEE 29119, CAJA NEGRA/BLANCA Y 194 PRUEBAS
@@ -1024,7 +1024,7 @@ def create_deck():
         "2. Maquetacion 100% AWS?         | Anexo ADR-002     | culqi.ts:57 / nubefact.service.ts:1   | LISTO\n"
         "3. Cumplimiento Normativo SUNAT? | Anexo DOC-SUNAT   | nubefact.service.ts:171 / 008_inv.ts  | LISTO\n"
         "4. Pagos reales o simulados?     | Anexo DOC-PAY     | culqi.ts:85 / paymentWebhook.ts:61    | LISTO\n"
-        "5. Arquitectura del Repositorio? | Anexo DOC-ARCH    | backend/src/ / 190 tests unitarios    | LISTO\n"
+        "5. Arquitectura del Repositorio? | Anexo DOC-ARCH    | backend/src/ / 194 tests unitarios    | LISTO\n"
         "\n"
         "SINTESIS DEFENSIBLE:\n"
         "- Cada afirmacion técnica del equipo está respaldada por una linea verificable en el repositorio.\n"
@@ -1059,7 +1059,7 @@ def create_deck():
     txt(s24, 7.2, 1.6, 5.3, 0.4, "Aportes Formativos de Ingenieria de Software", size=16, bold=True, color=NAVY)
     txt(s24, 7.2, 2.1, 5.3, 4.4, 
         "- Aplicacion Rigurosa de Estandares: Clean Architecture, ISO/IEC 25010, C4 Model y MADR para ADRs.\n"
-        "- Cultura DevSecOps: 190 pruebas automatizadas en CI/CD, sanitizacion PII y escaneo de vulnerabilidades.\n"
+        "- Cultura DevSecOps: 194 pruebas automatizadas en CI/CD, sanitizacion PII y escaneo de vulnerabilidades.\n"
         "- Enfoque Financiero Real: Demostracion de eficiencia de costos antes de sobre-arquitecturar en la nube.\n"
         "- Documentacion Defendible: Manuales tecnicos, diagramas compilados y matrices de trazabilidad auditables.",
         size=13, color=DARK)

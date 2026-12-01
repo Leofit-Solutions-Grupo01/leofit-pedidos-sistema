@@ -52,11 +52,11 @@ md_content = r"""# UNIVERSIDAD TECNOLÓGICA DEL PERÚ
 | **Empresa / Institución** | LeoFit Confecciones y Diseños Deportivos S.A.C. (Gamarra, La Victoria, Lima) |
 | **Sección / Docente** | Sección 35374 · Ing. Enrique Lee Huamani Uriarte |
 | **Integrantes** | Lady Loayza, Victor Cardenas, Harley Roman, Jim Davila, Daniel Rojas |
-| **Repositorio y Commit** | `github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema` · Commit `5976f7b` |
-| **Versión del sistema** | Versión 2.4.0 (Staging Cloud / Preparación Sustentación Final) |
+| **Repositorio y Commit** | `github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema` · Rama `main` · Release `v2.4.0` |
+| **Versión del sistema** | Release `v2.4.0` (Producción Cloud Staging / Cierre Unidad 4 y Sustentación Final) |
 | **Ambientes de validación** | Local Docker Compose, Cloud Staging (Render + Neon), AWS Arquitectura Objetivo |
-| **Fecha de corte de evidencia** | 20 de Noviembre de 2026 |
-| **Historial de entregables** | APF1: 10/05/2026 · APF2: 20/07/2026 · APF3: 24/09/2026 · S14-S15: 20/11/2026 · S18: 01/12/2026 |
+| **Fecha de corte de evidencia** | 30 de Noviembre de 2026 |
+| **Historial de entregables** | APF1: 10/05/2026 · APF2: 20/07/2026 · APF3: 24/09/2026 · S14-S15: 20/11/2026 · S16-S18: 30/11/2026 |
 
 ---
 
@@ -118,7 +118,7 @@ Se especificaron 10 Requisitos Funcionales (RF) y 6 Requisitos No Funcionales (R
 | **RNF-03** | No Funcional | Cifrado en reposo (AES-256) y tránsito (TLS 1.3), contraseñas Bcrypt | Seguridad |
 | **RNF-04** | No Funcional | Interfaz responsiva accesible (WCAG 2.1 AA/AAA) con puntaje SUS > 80 | Usabilidad |
 | **RNF-05** | No Funcional | Arquitectura desacoplada en capas desplegable en contenedores Docker | Portabilidad / Adaptabilidad |
-| **RNF-06** | No Funcional | Disponibilidad proyectada del 99.9% con recuperación PITR < 15 min | Confiabilidad |
+| **RNF-06** | No Funcional | Disponibilidad verificada >= 99.90% (SLI 99.93% en S16) y recuperación DRP PITR (RTO 3.2 s / RPO 0 s) | Confiabilidad |
 
 ---
 

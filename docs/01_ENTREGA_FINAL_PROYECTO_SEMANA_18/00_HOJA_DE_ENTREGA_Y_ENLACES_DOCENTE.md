@@ -18,7 +18,7 @@
 
 * **Empresa Beneficiaria:** **LeoFit Confecciones y Diseños Deportivos S.A.C.** (RUC: **`20608912345`**)  
 * **Ubicación Comercial:** Jr. Gamarra 1230, Galería El Rey de Gamarra, Stand 304, La Victoria, Lima, Perú.  
-* **Versión Oficial Evaluada:** Release `v2.0.0` (Rama `main` en GitHub).  
+* **Versión Oficial Evaluada:** Release `v2.4.0` (Rama `main` en GitHub — Cierre de Unidad 4 y Sustentación Final).  
 
 ---
 
@@ -44,8 +44,9 @@ Todos los documentos requeridos para la calificación de la entrega final y sust
 | N° | Entregable Oficial | Formato | Archivo en Repositorio | Descripción y Métricas Clave |
 | :-: | :--- | :---: | :--- | :--- |
 | **00** | **Hoja de Entrega y Enlaces** | DOCX / MD | [`00_HOJA_DE_ENTREGA_Y_ENLACES_DOCENTE.docx`](00_HOJA_DE_ENTREGA_Y_ENLACES_DOCENTE.docx) | Hoja formal de presentación académica, credenciales, enlaces cloud y matriz de integrantes. |
-| **01** | **Informe General Final del Proyecto** | DOCX | [`01_INFORME_FINAL_LEOFIT.docx`](01_INFORME_FINAL_LEOFIT.docx) | Informe técnico acumulativo completo (19 capítulos, 703 párrafos, 35 tablas, TOC dinámica, ISO/IEC 25010:2023, ISO 9126, percentiles k6 p50/p95/p99, Clean Architecture y Criptografía TLS 1.3 / AES-256-GCM). |
-| **02** | **Informe Continuación Semanas 14-15** | DOCX / MD | [`02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx`](02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx)<br>[`02_INFORME_CONTINUACION_S14_S15_LEOFIT.md`](02_INFORME_CONTINUACION_S14_S15_LEOFIT.md) | Informe acumulativo bajo la plantilla del docente (`Plantilla_Informe_Continuacion_S14_S15_UTP`) para la evaluación de Rendimiento, Flexibilidad y Mantenibilidad. |
+| **01** | **Informe General Final del Proyecto** | DOCX / PDF | [`01_INFORME_FINAL_LEOFIT.docx`](01_INFORME_FINAL_LEOFIT.docx)<br>[`01_INFORME_FINAL_LEOFIT.pdf`](01_INFORME_FINAL_LEOFIT.pdf) | Informe técnico acumulativo completo en APA 7ma Edición (19 capítulos, 6 gráficos 300 DPI). Consolida APF1+APF2+APF3, ISO 25010 S10-11 y toda la Unidad 4: S14 Rendimiento k6 (`p95=480 ms`) y Flexibilidad, S15 Mantenibilidad (`McCabe 1-3`, 194 tests, ISO 29119), S16 Confiabilidad (`SLI 99.93%`, Circuit Breaker `420 ms`, DRP `RTO 3.2 s / RPO 0 s`) y S17-S18 (`Release v2.4.0`). |
+| **02** | **Informe Continuación Semanas 14-15** | DOCX / PDF / MD | [`02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx`](02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx)<br>[`02_INFORME_CONTINUACION_S14_S15_LEOFIT.pdf`](02_INFORME_CONTINUACION_S14_S15_LEOFIT.pdf) | Plantilla editable para estudiantes (`APF1 + APF2 + APF3 + Unidad 4`) en APA 7: evaluación detallada de Rendimiento k6, Flexibilidad y Mantenibilidad (Semanas 14 y 15). |
+| **02B** | **Informe Final Semana 16 y Cierre Unidad 4** | DOCX / PDF / MD | [`02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx`](02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx)<br>[`02_INFORME_CONTINUACION_S14_S16_LEOFIT.pdf`](02_INFORME_CONTINUACION_S14_S16_LEOFIT.pdf) | Plantilla acumulativa oficial Semana 16 y cierre de Unidad 4 en APA 7: Confiabilidad `SLI 99.93%`, Tolerancia a Fallos (`FAL-01`/`FAL-02`), DRP (`REC-01` RTO 3.2 s / RPO 0 s), Incidentes (`INC-01`/`INC-02`) y Cierre `v2.4.0`. |
 | **03** | **Presentación Oficial Sustentación** | PPTX / HTML | [`03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.pptx`](03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.pptx)<br>[`03_VISOR_WEB_PRESENTACION_SUSTENTACION.html`](03_VISOR_WEB_PRESENTACION_SUSTENTACION.html) | Presentación ejecutiva de **25 diapositivas** en formato widescreen 16:9, diseño corporativo Navy/Cobalt/Terracotta WCAG AAA, gráficos científicos de 300 DPI y notas de orador integradas. |
 | **04** | **Plan de Auditoría y Trazabilidad** | XLSX | [`04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT.xlsx`](04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT.xlsx) | Libro de cálculo profesional con **7 pestañas**: Dashboard Ejecutivo, Métricas ISO 25010, Casos de Prueba Automatizados, Deuda Técnica Sonar, Matriz de Trazabilidad, Percentiles k6 y Cierre Formal. |
 | **04** | **Compendio Técnico de Calidad y Criptografía** | MD | [`04_COMPENDIO_TECNICO_CALIDAD_TESTING_Y_CRIPTOGRAFIA.md`](04_COMPENDIO_TECNICO_CALIDAD_TESTING_Y_CRIPTOGRAFIA.md) | Compendio integral que formaliza las Sesiones 21 a 29 (ISO 9126, ISO 25000, ISO 29119, métricas de Lafuente) y fundamentos criptográficos SSL/TLS (Polanía Tovar, 2024). |
@@ -70,7 +71,8 @@ Ubicados en [`anexos_tecnicos/`](anexos_tecnicos/):
 
 ### 5. Resumen de Verificación y Calidad
 
-* **Pruebas Automatizadas:** 190 pruebas pasando al 100% (Backend Jest + Frontend Vitest).
+* **Pruebas Automatizadas:** 194 pruebas pasando al 100% (125 Backend Jest + 69 Frontend Vitest, cobertura global 94.8%).
+* **Confiabilidad y Continuidad DRP (Semana 16):** Disponibilidad empírica `SLI = 99.93%` (`1,439/1,440` sondas), Circuit Breaker `420 ms`, `RTO = 3.2 s` (`12 s` total) y `RPO = 0 s` (Neon PITR WAL).
 * **Auditoría Criptográfica:** 5/5 pruebas de seguridad aprobadas en `tests/security.test.ts` (TLS 1.3, AES-256-GCM, ECDHE X25519, mitigación BEAST/CRIME/POODLE/FREAK).
 * **Compilación de Código:** Cero errores y cero warnings TypeScript en backend y frontend.
 * **Política Visual:** Cero emojis en todos los documentos académicos (.docx, .pptx, .xlsx).
