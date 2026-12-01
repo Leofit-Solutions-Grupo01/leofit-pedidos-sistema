@@ -426,7 +426,7 @@ flowchart TD
 
 **Figura 5.0.** *Perfil Radial de Calidad ISO/IEC 25010:2023 (9 Características) y Medidor Sintético Global de LeoFit Solutions*
 
-![Figura 5.0: Evaluación Integral de Calidad ISO/IEC 25010:2023](graficos/fig01_radar_iso25010_2023.png)
+![Figura 5.0: Evaluación Integral de Calidad ISO/IEC 25010:2023](../graficos/fig01_radar_iso25010_2023.png)
 
 > **Interpretación del Perfil de Calidad (Radar Chart):** El diagrama radial demuestra un sistema altamente equilibrado, donde las 9 características superan holgadamente el umbral mínimo aprobatorio del 80%. Las dimensiones más sólidas corresponden a Adecuación Funcional (98.0%), Seguridad de la Información (97.0%) y Confiabilidad (96.5%). El medidor sintético de puntuación consolida un puntaje ponderado de **94.6 / 100**, certificando un nivel de calidad sobresaliente para el despliegue en producción.
 
@@ -487,7 +487,7 @@ Siguiendo las directrices de ingeniería de fiabilidad de Google SRE, se estable
 
 **Figura 5.1.** *Evaluación de Eficiencia de Desempeño: Percentiles de Latencia (p50, p90, p95, p99 y p99.9) sobre POST /api/orders frente al umbral crítico de SLO (700 ms)*
 
-![Figura 5.1: Percentiles de Latencia k6](graficos/fig02_percentiles_latencia_k6.png)
+![Figura 5.1: Percentiles de Latencia k6](../graficos/fig02_percentiles_latencia_k6.png)
 
 > **Análisis de Percentiles vs. SLO:** El gráfico de barras horizontales hace visible la distribución real del tiempo de respuesta: la experiencia típica del 50% de los usuarios ($p50$) se ubica en 120 ms (1 VU) y 240 ms (10 VU). En el percentil 95 ($p95$), representativo del compromiso contractual de servicio (SLO), el sistema responde en 480 ms en carga nominal, cumpliendo holgadamente la meta de 700 ms. La cola larga ($p99 = 720\text{ ms}$ en 10 VU y $1,400\text{ ms}$ en 30 VU) evidencia la contención de conexiones en base de datos bajo picos elevados, respaldando la necesidad técnica de índices B-Tree y la migración a AWS RDS Multi-AZ.
 
@@ -501,7 +501,7 @@ Las pruebas fueron diseñadas y ejecutadas con **Grafana k6 v0.49.0**, configura
 
 **Figura 5.2.** *Serie Temporal y Bandas de Latencia (p50, p95 y p99) durante Ensayo Prolongado (Soak Test de 60 minutos) con k6*
 
-![Figura 5.2: Serie Temporal de Latencia y Ausencia de Memory Leaks](graficos/fig03_bandas_latencia_tiempo_soak.png)
+![Figura 5.2: Serie Temporal de Latencia y Ausencia de Memory Leaks](../graficos/fig03_bandas_latencia_tiempo_soak.png)
 
 > **Diagnóstico de Estabilidad Temporal y Memoria:** La prueba de resistencia continuada (*Soak Test*) a 10 VU sostenidos demuestra una pendiente nula de degradación ($\Delta \approx 0\text{ ms/min}$). La banda sombreada de $p50$ a $p95$ permanece confinada bajo los 480 ms durante toda la hora de ensayo, y el consumo de memoria heap de Node.js se mantiene estable en 185 MB sin acumulación de objetos no reclamados, descartando categóricamente fugas de memoria (*memory leaks*).
 
@@ -540,7 +540,7 @@ EVIDENCIA DE EJECUCIÓN K6 (EXTRACTO DEL LOG CON SEÑALES SRE):
 
 **Figura 5.3.** *Curva Combinada de Carga vs. Throughput vs. Utilización de CPU vs. Latencia p95 con Identificación del Punto de Saturación (~33-35 VU)*
 
-![Figura 5.3: Curva Combinada de Capacidad y Punto de Saturación](graficos/fig04_saturacion_capacidad_throughput_cpu.png)
+![Figura 5.3: Curva Combinada de Capacidad y Punto de Saturación](../graficos/fig04_saturacion_capacidad_throughput_cpu.png)
 
 > **Identificación Empírica del Punto de Saturación:** Este gráfico combinado revela la dinámica real de capacidad del sistema:
 > 1. **Zona de Crecimiento Lineal (1 a 25 VU):** El *throughput* (TPS) escala casi linealmente desde 4.2 TPS hasta 45.6 TPS, con CPU inferior al 50% y latencia contenida.
@@ -689,7 +689,7 @@ La modificabilidad mide la facilidad con que el software evoluciona ante un camb
 
 **Figura 5.4.** *Auditoría Estática de Mantenibilidad: Complejidad Ciclomática de McCabe (1 a 3) y Líneas de Código (LOC) por Módulo Backend*
 
-![Figura 5.4: Complejidad Ciclomática de McCabe vs LOC](graficos/fig05_treemap_complejidad_ciclomatica.png)
+![Figura 5.4: Complejidad Ciclomática de McCabe vs LOC](../graficos/fig05_treemap_complejidad_ciclomatica.png)
 
 > **Evaluación de Complejidad y Facilidad de Mantenimiento:** El 100% de los módulos del backend se ubican en la franja verde de excelencia (complejidad ciclomática entre 1.5 y 2.8, muy por debajo del límite estándar de 4). El módulo más extenso (`order.service.ts` con 380 LOC) mantiene una complejidad promedio de 2.8 gracias al desacoplamiento en funciones puras auxiliares, garantizando que futuras modificaciones de reglas de negocio se ejecuten con mínimo riesgo y sin efectos colaterales.
 
@@ -720,7 +720,7 @@ Siguiendo las directrices de pruebas eficientes, la estrategia de aseguramiento 
 
 **Figura 5.5.** *Pirámide de Pruebas y Cobertura de Código por Capa Arquitectónica Clean Architecture (194 Pruebas Automatizadas 100% Passing)*
 
-![Figura 5.5: Cobertura de Código y Dirección de Dependencias Clean Architecture](graficos/fig06_cobertura_por_capa.png)
+![Figura 5.5: Cobertura de Código y Dirección de Dependencias Clean Architecture](../graficos/fig06_cobertura_por_capa.png)
 
 > **Trazabilidad de la Pirámide de Pruebas y Clean Architecture:** Las pruebas no se acumulan arbitrariamente en controladores superficiales, sino que se concentran en las capas de mayor valor: 98.4% de cobertura en la capa de Dominio y 94.2% en Aplicación. Se valida formalmente que la dirección de dependencias apunta estrictamente hacia el dominio (`Infraestructura -> Aplicación -> Dominio`), garantizando cero violaciones arquitectónicas y máxima testabilidad con 194 pruebas automatizadas (125 Backend Jest y 69 Frontend Vitest).
 

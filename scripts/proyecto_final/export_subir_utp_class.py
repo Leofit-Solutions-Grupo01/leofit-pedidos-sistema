@@ -72,7 +72,7 @@ para subir a la plataforma UTP+ Class / Canvas (sin duplicados de PDF):
        - Semana 16: Confiabilidad (SLI 99.93%), Tolerancia a Fallos (Circuit
          Breaker 420 ms, PWA offline), DRP (RTO 3.2 s, RPO 0 s PITR WAL),
          Incidentes INC-01 / INC-02 y Cierre OBS-01..03 (Release v2.4.0).
-       - Incluye los 6 graficos cientificos de 300 DPI.
+       - Incluye los 10 graficos cientificos de 300 DPI (37 figuras en total).
 
 [02] 02_INFORME_CONTINUACION_S14_S15_LEOFIT_GRUPO01.docx  (Word - APA 7)
      * PLANTILLA EDITABLE PARA ESTUDIANTES: APF1 + APF2 + APF3 + Unidad 4
@@ -106,7 +106,7 @@ Prioridad institucional: Word > PDF > Excel > PowerPoint
   Subir los 5 entregables ([01] al [05]).
 
 Nota: Las versiones PDF de todos estos documentos se conservan actualizadas en
-docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/ para consulta del equipo y docente.
+docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/versiones_pdf/ para consulta del equipo y docente.
 ================================================================================
 """)
 print("\n[OK] Exportacion finalizada correctamente.")

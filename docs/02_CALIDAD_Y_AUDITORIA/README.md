@@ -18,7 +18,7 @@ Este directorio centraliza las evidencias técnicas, planes de prueba formales, 
 | [`03_auditoria_y_cierre_proyecto/`](03_auditoria_y_cierre_proyecto/) | **ISO 9000-3 / IEEE 1028** | Auditoría de código, inventario de activos, trazabilidad a requisitos y actas formales de cierre de sprint. |
 | [**`Calidad S14-S15 (Unidad 4)`**](../01_ENTREGA_FINAL_PROYECTO_SEMANA_18/02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx) | **ISO/IEC 25010:2023** | Evaluación de Calidad Unidad 4: Rendimiento k6 ($p50$, $p95$, $p99$), Flexibilidad (Circuit Breaker, escalabilidad) y Mantenibilidad (McCabe, testabilidad). Entregable consolidado en [**`02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx`**](../01_ENTREGA_FINAL_PROYECTO_SEMANA_18/02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx). |
 | [`05_operaciones_respaldo_drp/`](05_operaciones_respaldo_drp/) | **ISO 22301 / NIST SP 800-34** | Protocolo de Continuidad Operativa y simulación de Desastre (DRP): Procedimientos de respaldo automatizado (`pg_dump`), restauración en frío y validación de RPO (5 min) y RTO (15 min). |
-| [`METRICAS_SESION_28_UTP/`](METRICAS_SESION_28_UTP/) | **ISO/IEC 9126-2/3/4** | Formalización matemática de las fórmulas enseñadas en clase: Adecuación Funcional $X = 1 - (A/B)$, Suficiencia de Pruebas y Productividad en Uso. |
+| [`04_metricas_sesion_28_utp/`](04_metricas_sesion_28_utp/) | **ISO/IEC 9126-2/3/4** | Formalización matemática de las fórmulas enseñadas en clase: Adecuación Funcional $X = 1 - (A/B)$, Suficiencia de Pruebas y Productividad en Uso. |
 
 ---
 
