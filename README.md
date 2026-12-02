@@ -1,6 +1,6 @@
-# LeoFit Solutions — Sistema Web PWA de Gestión de Pedidos, Facturación y Control de Inventario Multicanal (`v2.4.0`)
+# LeoFit Solutions - Sistema Web PWA de Gestión de Pedidos, Facturación y Control de Inventario Multicanal (`v2.4.0`)
 
-## Universidad Tecnológica del Perú (UTP) — Curso Integrador II: Software (`100000S12F`)
+## Universidad Tecnológica del Perú (UTP) - Curso Integrador II: Software (`100000S12F`)
 
 **Docente Asesor:** Ing. Enrique Lee Huamani Uriarte | **Sección:** 35374 (Turno Noche) | **Grupo:** 01
 **Organización GitHub:** [`Leofit-Solutions-Grupo01`](https://github.com/Leofit-Solutions-Grupo01) | **Repositorio:** [`leofit-pedidos-sistema`](https://github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema)

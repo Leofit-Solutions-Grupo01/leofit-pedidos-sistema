@@ -1,13 +1,13 @@
-# Directorio Maestro de Documentación — LeoFit Solutions (`v2.4.0`)
-## Universidad Tecnológica del Perú (UTP) — Ciclo 2026-I
-### Curso Integrador II: Software (100000S12F) — Sección 35374 (Turno Noche)
+# Directorio Maestro de Documentación - LeoFit Solutions (`v2.4.0`)
+## Universidad Tecnológica del Perú (UTP) - Ciclo 2026-I
+### Curso Integrador II: Software (100000S12F) - Sección 35374 (Turno Noche)
 **Docente Asesor:** **Ing. Enrique Lee Huamani Uriarte**  
 **Equipo de Ingeniería (Grupo 01):**
-* **Lady Luz Loayza Rodríguez** (`U22221489`) — Scrum Master / DevSecOps Lead
-* **Víctor Leandro Cárdenas Fernández** (`U19217414`) — Product Owner / DBA
-* **Harley Anthony Roman Delgado** (`U21313032`) — Frontend Lead / UI-UX
-* **Jim Alessandro Dávila Morales** (`U18206081`) — QA Engineer Lead / Backend
-* **Daniel Enrique Rojas Sánchez** (`U21214627`) — Business Analyst / Cloud DevOps
+* **Lady Luz Loayza Rodríguez** (`U22221489`) - Scrum Master / DevSecOps Lead
+* **Víctor Leandro Cárdenas Fernández** (`U19217414`) - Product Owner / DBA
+* **Harley Anthony Roman Delgado** (`U21313032`) - Frontend Lead / UI-UX
+* **Jim Alessandro Dávila Morales** (`U18206081`) - QA Engineer Lead / Backend
+* **Daniel Enrique Rojas Sánchez** (`U21214627`) - Business Analyst / Cloud DevOps
 
 ---
 

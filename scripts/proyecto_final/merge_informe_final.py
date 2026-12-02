@@ -102,7 +102,7 @@ def main():
         if "206089*" in updated:
             updated = updated.replace("206089*", "20608912345")
         if "ENTREGABLE APF3" in updated:
-            updated = updated.replace("ENTREGABLE APF3", "PROYECTO FINAL — SUSTENTACIÓN OFICIAL")
+            updated = updated.replace("ENTREGABLE APF3", "PROYECTO FINAL - SUSTENTACIÓN OFICIAL")
         if "INFORME_FINAL_APF3_LEOFIT" in updated:
             updated = updated.replace("INFORME_FINAL_APF3_LEOFIT", "INFORME_FINAL_LEOFIT")
         if "Cluster gestionado en Render (leofit_db)" in updated:
@@ -160,7 +160,7 @@ def main():
         ])
         insert_p_before(chap12_p, "Nota. Resultados obtenidos tras la ejecución automatizada de las suites Jest y Vitest. Fuente: Elaboración propia.")
 
-    # 4. INTEGRACIÓN UNIDAD 4 — SEMANAS 14 Y 15 (Secciones 14.3, 14.4 y 14.5 antes de PARTE V)
+    # 4. INTEGRACIÓN UNIDAD 4 - SEMANAS 14 Y 15 (Secciones 14.3, 14.4 y 14.5 antes de PARTE V)
     remove_range_between(doc, "14.3", "PARTE V:")
     parte5_p = find_heading(doc, "PARTE V:")
     if parte5_p is not None:
@@ -174,7 +174,7 @@ def main():
         )
         insert_p_before(
             parte5_p,
-            "Superando los promedios aritméticos simples que ocultan picos de cola larga, se ejecutaron campañas de pruebas de carga (ramp-up, steady-state, spike y soak de 30 minutos) mediante Grafana k6 con 1, 10 y 30 usuarios virtuales (VU). Los resultados demuestran una mediana p50 de 120 ms (1 VU) y 240 ms (10 VU), un percentil p95 de 280 ms (1 VU) y 480 ms (10 VU) —cumpliendo holgadamente la meta contractual SLO de p95 < 700 ms— y 0.00% de errores HTTP en carga nominal. A 30 VU sostenidos se alcanzó el punto óptimo de capacidad de 45.6 transacciones por segundo (TPS) con 38.4% de CPU y 340 MB de RAM. En picos extremos (spike), la cola p99 alcanzó 1,820 ms debido al RTT transcontinental hacia Neon PostgreSQL, lo cual motivó la creación de índices compuestos B-Tree (-64.2% costo en EXPLAIN ANALYZE) y la especificación de migración a AWS RDS Multi-AZ (ADR-002)."
+            "Superando los promedios aritméticos simples que ocultan picos de cola larga, se ejecutaron campañas de pruebas de carga (ramp-up, steady-state, spike y soak de 30 minutos) mediante Grafana k6 con 1, 10 y 30 usuarios virtuales (VU). Los resultados demuestran una mediana p50 de 120 ms (1 VU) y 240 ms (10 VU), un percentil p95 de 280 ms (1 VU) y 480 ms (10 VU) (cumpliendo holgadamente la meta contractual SLO de p95 < 700 ms) y 0.00% de errores HTTP en carga nominal. A 30 VU sostenidos se alcanzó el punto óptimo de capacidad de 45.6 transacciones por segundo (TPS) con 38.4% de CPU y 340 MB de RAM. En picos extremos (spike), la cola p99 alcanzó 1,820 ms debido al RTT transcontinental hacia Neon PostgreSQL, lo cual motivó la creación de índices compuestos B-Tree (-64.2% costo en EXPLAIN ANALYZE) y la especificación de migración a AWS RDS Multi-AZ (ADR-002)."
         )
         insert_p_before(parte5_p, "Tabla 20A. Resultados empíricos de eficiencia de desempeño con Grafana k6 sobre POST /api/orders")
         insert_tbl_before(doc, parte5_p, [
@@ -229,7 +229,7 @@ def main():
         insert_p_before(parte5_p, "14.5  Evaluación de Mantenibilidad, Complejidad Ciclomática e ISO/IEC/IEEE 29119 (Semana 15)", style="Heading 3")
         insert_p_before(
             parte5_p,
-            "En la Semana 15 se auditó cuantitativamente la característica Mantenibilidad (Maintainability) en sus cuatro pilares operativos: (1) Modularidad: separación estricta en 4 capas bajo Clean Architecture (routes -> controllers -> services -> repositories) con inversión de dependencias; (2) Reusabilidad: componentes transversales sin duplicación de lógica —middleware RBAC requireRole reutilizado en 14 endpoints, middleware de idempotencia RFC 8785, validador Zod y servicio centralizado de PDF—; (3) Modificabilidad: verificada mediante el cambio real de regla de negocio CHG-01 (descuento progresivo por volumen textil), cuyo radio de impacto (blast radius) se limitó exactamente a 2 archivos (order.service.ts y orders.test.ts), con 0 cambios en controladores, rutas o esquema SQL; y (4) Testabilidad: baja complejidad ciclomática de McCabe (rango de 1 a 3 por función, muy por debajo del umbral crítico de 10) respaldada por una batería automatizada de 206 pruebas (126 Backend Jest + 80 Frontend Vitest + axe-core) alineada al proceso de pruebas de ISO/IEC/IEEE 29119 (Partes 1–4, pruebas de caja negra con particiones de equivalencia/valores límite y caja blanca con ruta básica)."
+            "En la Semana 15 se auditó cuantitativamente la característica Mantenibilidad (Maintainability) en sus cuatro pilares operativos: (1) Modularidad: separación estricta en 4 capas bajo Clean Architecture (routes -> controllers -> services -> repositories) con inversión de dependencias; (2) Reusabilidad: componentes transversales sin duplicación de lógica - middleware RBAC requireRole reutilizado en 14 endpoints, middleware de idempotencia RFC 8785, validador Zod y servicio centralizado de PDF -; (3) Modificabilidad: verificada mediante el cambio real de regla de negocio CHG-01 (descuento progresivo por volumen textil), cuyo radio de impacto (blast radius) se limitó exactamente a 2 archivos (order.service.ts y orders.test.ts), con 0 cambios en controladores, rutas o esquema SQL; y (4) Testabilidad: baja complejidad ciclomática de McCabe (rango de 1 a 3 por función, muy por debajo del umbral crítico de 10) respaldada por una batería automatizada de 206 pruebas (126 Backend Jest + 80 Frontend Vitest + axe-core) alineada al proceso de pruebas de ISO/IEC/IEEE 29119 (Partes 1–4, pruebas de caja negra con particiones de equivalencia/valores límite y caja blanca con ruta básica)."
         )
         insert_p_before(parte5_p, "Tabla 20C. Matriz síntesis de evaluación cuantitativa de mantenibilidad (Semana 15)")
         insert_tbl_before(doc, parte5_p, [
@@ -261,7 +261,7 @@ def main():
             "Nota. Síntesis radial de cumplimiento integral incluyendo Safety y Flexibility de la edición 2023. Fuente: Elaboración propia."
         )
 
-    # 5. INTEGRACIÓN UNIDAD 4 — SEMANAS 16, 17 Y 18 (Secciones 16.4, 16.5 y 16.6 antes del Capítulo 17)
+    # 5. INTEGRACIÓN UNIDAD 4 - SEMANAS 16, 17 Y 18 (Secciones 16.4, 16.5 y 16.6 antes del Capítulo 17)
     remove_range_between(doc, "16.4", "17. Gestión Integral de Riesgos")
     chap17_p = find_heading(doc, "17. Gestión Integral de Riesgos")
     if chap17_p is not None:
@@ -271,7 +271,7 @@ def main():
         insert_p_before(chap17_p, "16.4  Evaluación de Confiabilidad, Disponibilidad (SLI/SLO) y Tolerancia a Fallos (Semana 16)", style="Heading 3")
         insert_p_before(
             chap17_p,
-            "En la Semana 16 (Cierre de Unidad 4), se ejecutó la validación empírica de Confiabilidad (Reliability) bajo ISO/IEC 25010:2023, distinguiendo el perfil arquitectónico de LeoFit como un sistema de Alta Disponibilidad (HA — High Availability 24/7 orientada a continuidad transaccional) frente a esquemas de Computación de Alto Rendimiento (HPC — orientados a cálculo paralelo masivo). El alcance se concentró en el flujo de checkout transaccional POST /api/orders y la sonda de salud liveness/readiness GET /api/health."
+            "En la Semana 16 (Cierre de Unidad 4), se ejecutó la validación empírica de Confiabilidad (Reliability) bajo ISO/IEC 25010:2023, distinguiendo el perfil arquitectónico de LeoFit como un sistema de Alta Disponibilidad (HA - High Availability 24/7 orientada a continuidad transaccional) frente a esquemas de Computación de Alto Rendimiento (HPC - orientados a cálculo paralelo masivo). El alcance se concentró en el flujo de checkout transaccional POST /api/orders y la sonda de salud liveness/readiness GET /api/health."
         )
         insert_p_before(
             chap17_p,
@@ -287,7 +287,7 @@ def main():
 
         insert_figure_before(
             chap17_p, "Figura 25A",
-            "Serie temporal de monitoreo continuo 24 horas (/api/health — Prueba DIS-01): SLI 99.93%",
+            "Serie temporal de monitoreo continuo 24 horas (/api/health - Prueba DIS-01): SLI 99.93%",
             "fig07_disponibilidad_monitoreo_s16.png",
             "Nota. 1,439 sondas exitosas de 1,440 ejecutadas (1 microcorte a las 03:42 AM por parche Neon). Fuente: Elaboración propia."
         )
@@ -401,7 +401,7 @@ def main():
         print("Agregando Hito Unidad 4 (Semanas 14-18) en Capítulo 18.1...")
         insert_p_before(
             p_182,
-            "Hito Unidad 4 y Cierre Final (Noviembre 2026 — Semanas 14 a 18, Release v2.4.0): Se culminó la auditoría integral bajo ISO/IEC 25010:2023 e ISO/IEC/IEEE 29119, acreditando rendimiento k6 (p95 = 480 ms < 700 ms, 45.6 TPS), flexibilidad multi-entorno y escalabilidad stateless, mantenibilidad con complejidad ciclomática de McCabe entre 1 y 3 sobre 206 pruebas automatizadas (94.8% cobertura), confiabilidad con disponibilidad empírica SLI de 99.93% (DIS-01), tolerancia a fallos (Circuit Breaker 420 ms y PWA offline), recuperación DRP verificada (REC-01: RTO 3.2 s / RPO 0 s PITR WAL) y cierre de observaciones OBS-01 a OBS-03.",
+            "Hito Unidad 4 y Cierre Final (Noviembre 2026 - Semanas 14 a 18, Release v2.4.0): Se culminó la auditoría integral bajo ISO/IEC 25010:2023 e ISO/IEC/IEEE 29119, acreditando rendimiento k6 (p95 = 480 ms < 700 ms, 45.6 TPS), flexibilidad multi-entorno y escalabilidad stateless, mantenibilidad con complejidad ciclomática de McCabe entre 1 y 3 sobre 206 pruebas automatizadas (94.8% cobertura), confiabilidad con disponibilidad empírica SLI de 99.93% (DIS-01), tolerancia a fallos (Circuit Breaker 420 ms y PWA offline), recuperación DRP verificada (REC-01: RTO 3.2 s / RPO 0 s PITR WAL) y cierre de observaciones OBS-01 a OBS-03.",
             style="List Bullet"
         )
 
@@ -422,10 +422,10 @@ def main():
             "Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016). *Site reliability engineering: How Google runs production systems*. O'Reilly Media.",
             "Grafana Labs. (2024). *k6 documentation: Modern load testing for engineering teams*. https://grafana.com/docs/k6/latest/",
             "Institute of Electrical and Electronics Engineers. (1998). *IEEE recommended practice for software requirements specifications* (IEEE Std 830-1998). IEEE Computer Society.",
-            "International Organization for Standardization. (2001). *Software engineering — Product quality (Parts 1–4)* (ISO/IEC Standard No. 9126). ISO.",
-            "International Organization for Standardization. (2015). *Sistemas de gestión de la calidad — Requisitos* (ISO Standard No. 9001:2015). ISO.",
-            "International Organization for Standardization. (2021). *Software and systems engineering — Software testing (Parts 1–4)* (ISO/IEC/IEEE Standard No. 29119). ISO.",
-            "International Organization for Standardization. (2023). *Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model* (ISO/IEC Standard No. 25010:2023). ISO.",
+            "International Organization for Standardization. (2001). *Software engineering - Product quality (Parts 1–4)* (ISO/IEC Standard No. 9126). ISO.",
+            "International Organization for Standardization. (2015). *Sistemas de gestión de la calidad - Requisitos* (ISO Standard No. 9001:2015). ISO.",
+            "International Organization for Standardization. (2021). *Software and systems engineering - Software testing (Parts 1–4)* (ISO/IEC/IEEE Standard No. 29119). ISO.",
+            "International Organization for Standardization. (2023). *Systems and software engineering (Systems and software Quality Requirements and Evaluation (SQuaRE)) Product quality model* (ISO/IEC Standard No. 25010:2023). ISO.",
             "Lafuente, J. (2000). *Tiempos de respuesta y límites internacionales de espera en aplicaciones web (5s / 10s / 30s)*. Ediciones de Ingeniería Web.",
             "Martin, R. C. (2017). *Clean architecture: A craftsman's guide to software structure and design*. Prentice Hall.",
             "McCabe, T. J. (1976). A complexity measure. *IEEE Transactions on Software Engineering*, *SE-2*(4), 308–320. https://doi.org/10.1109/TSE.1976.233837",
@@ -436,7 +436,7 @@ def main():
             "PostgreSQL Global Development Group. (2025). *PostgreSQL 16 documentation: Concurrency control, row-level locking and PITR*. https://www.postgresql.org/docs/16/",
             "Pressman, R. S., & Maxim, B. R. (2021). *Ingeniería del software: Un enfoque práctico* (9.ª ed.). McGraw-Hill Education.",
             "Sommerville, I. (2019). *Ingeniería del software* (10.ª ed.). Pearson Educación.",
-            "Universidad Tecnológica del Perú. (2026). *Sílabo y Libro Unidad 4: Calidad de software en acción — Curso Integrador II: Software (100000S12F)*. Facultad de Ingeniería de Sistemas e Informática.",
+            "Universidad Tecnológica del Perú. (2026). *Sílabo y Libro Unidad 4: Calidad de software en acción - Curso Integrador II: Software (100000S12F)*. Facultad de Ingeniería de Sistemas e Informática.",
             "World Wide Web Consortium. (2023). *Web content accessibility guidelines (WCAG) 2.1*. https://www.w3.org/TR/WCAG21/"
         ]
         for ref in apa7_refs:
@@ -448,7 +448,7 @@ def main():
     # 8. Aplicar formato APA 7ma Edición completo
     np, nt = apa7_formatter.format_docx_apa7(
         OUT_DOCX_OFFICIAL,
-        running_head="INFORME TÉCNICO FINAL DE INGENIERÍA DE SOFTWARE — LEOFIT",
+        running_head="INFORME TÉCNICO FINAL DE INGENIERÍA DE SOFTWARE - LEOFIT",
         rebuild_cover=False
     )
     print(f"[APA 7 OK] 01_INFORME_FINAL_LEOFIT.docx ({np} párrafos, {nt} tablas)")

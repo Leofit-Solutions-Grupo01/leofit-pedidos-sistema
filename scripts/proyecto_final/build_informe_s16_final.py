@@ -65,7 +65,7 @@ def complete_informe_s16():
     t3_data = [
         ["Identificación", "Completar"],
         ["Proyecto y empresa", "LeoFit - Sistema Web PWA de Gestión de Pedidos, Facturación Electrónica e Inventario Multicanal / LeoFit Confecciones y Diseños Deportivos S.A.C. (RUC: 20608912345)"],
-        ["Sección y equipo", "Sección 35374 (Turno Noche) · Grupo 01:\n- Lady Luz Loayza Rodríguez (U22221489) — Scrum Master / DevSecOps Lead\n- Víctor Leandro Cárdenas Fernández (U19217414) — Product Owner / DBA\n- Harley Anthony Roman Delgado (U21313032) — Frontend Lead / UI-UX\n- Jim Alessandro Dávila Morales (U18206081) — QA Engineer Lead / Backend\n- Daniel Enrique Rojas Sánchez (U21214627) — Business Analyst / Cloud DevOps"],
+        ["Sección y equipo", "Sección 35374 (Turno Noche) · Grupo 01:\n- Lady Luz Loayza Rodríguez (U22221489) (Scrum Master / DevSecOps Lead\n- Víctor Leandro Cárdenas Fernández (U19217414)) Product Owner / DBA\n- Harley Anthony Roman Delgado (U21313032) (Frontend Lead / UI-UX\n- Jim Alessandro Dávila Morales (U18206081)) QA Engineer Lead / Backend\n- Daniel Enrique Rojas Sánchez (U21214627) - Business Analyst / Cloud DevOps"],
         ["Repositorio y versión", "https://github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema\nRama: main · Commit: f3f35b5 · Release Oficial: v2.4.0"],
         ["URL de despliegue / entorno", "Frontend PWA: https://leofit-solutions-grupo01.github.io/leofit-pedidos-sistema/\nBackend API REST: https://leofit-backend-api.onrender.com/api/health\nOpenAPI Swagger: https://leofit-backend-api.onrender.com/api/docs"],
         ["Fecha de corte de evidencias", "2026-11-25 23:59:59 (UTC-5, Lima, Perú)"],
@@ -349,7 +349,7 @@ def complete_informe_s16():
         ),
         # Referencias
         "P094": (
-            "American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.). https://doi.org/10.1037/0000165-000\n\nInternational Organization for Standardization. (2023). Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model (ISO/IEC 25010:2023). Geneva, Switzerland: ISO.\n\nInternational Organization for Standardization. (2021). Software and systems engineering — Software testing — Part 3: Test documentation (ISO/IEC/IEEE 29119-3:2021). Geneva, Switzerland: ISO.\n\nPolanía Tovar, C. A. (2024). Protocolo Criptográfico SSL/TLS 1.3 y Cifrado Simétrico AES-256-GCM en Entornos Web Empresariales. Revista Iberoamericana de Ciberseguridad y Software, 12(2), 45–62.\n\nPressman, R. S., & Maxim, B. R. (2021). Ingeniería del software: Un enfoque práctico (9.ª ed.). McGraw-Hill Education.\n\nSommerville, I. (2019). Ingeniería del software (10.ª ed.). Pearson Educación.\n\nUniversidad Tecnológica del Perú. (2026). Sílabo del curso Curso Integrador II: Software (100000S12F). Facultad de Ingeniería de Sistemas e Informática."
+            "American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.). https://doi.org/10.1037/0000165-000\n\nInternational Organization for Standardization. (2023). Systems and software engineering (Systems and software Quality Requirements and Evaluation (SQuaRE)) Product quality model (ISO/IEC 25010:2023). Geneva, Switzerland: ISO.\n\nInternational Organization for Standardization. (2021). Software and systems engineering (Software testing) Part 3: Test documentation (ISO/IEC/IEEE 29119-3:2021). Geneva, Switzerland: ISO.\n\nPolanía Tovar, C. A. (2024). Protocolo Criptográfico SSL/TLS 1.3 y Cifrado Simétrico AES-256-GCM en Entornos Web Empresariales. Revista Iberoamericana de Ciberseguridad y Software, 12(2), 45–62.\n\nPressman, R. S., & Maxim, B. R. (2021). Ingeniería del software: Un enfoque práctico (9.ª ed.). McGraw-Hill Education.\n\nSommerville, I. (2019). Ingeniería del software (10.ª ed.). Pearson Educación.\n\nUniversidad Tecnológica del Perú. (2026). Sílabo del curso Curso Integrador II: Software (100000S12F). Facultad de Ingeniería de Sistemas e Informática."
         )
     }
 
@@ -373,7 +373,7 @@ def complete_informe_s16():
         if "WORD EDITABLE" in p.text:
             p.text = "INFORME FINAL ACUMULATIVO  /  APF1 + APF2 + APF3 + UNIDAD 4 (PROY)"
         if "Plantilla acumulativa · Semana 16 y cierre de Unidad 4" in p.text:
-            p.text = "Informe Acumulativo · Semana 16 y Cierre de Unidad 4 — LeoFit Solutions (Grupo 01)"
+            p.text = "Informe Acumulativo · Semana 16 y Cierre de Unidad 4 - LeoFit Solutions (Grupo 01)"
         if "☐" in p.text:
             p.text = p.text.replace("☐", "[X]")
         if "☑" in p.text:
@@ -455,7 +455,7 @@ def complete_informe_s16():
     )
     insert_chart_after_heading(
         "5.5.3 Evidencia y análisis", "4",
-        "Monitoreo continuo 24 horas (/api/health — DIS-01): SLI observado 99.93% vs. meta SLO 99.90%",
+        "Monitoreo continuo 24 horas (/api/health - DIS-01): SLI observado 99.93% vs. meta SLO 99.90%",
         "fig07_disponibilidad_monitoreo_s16.png",
         "Nota. 1,439 de 1,440 sondas exitosas (1 microcorte a las 03:42 AM por parche Neon). Fuente: Elaboración propia."
     )
@@ -491,7 +491,7 @@ def complete_informe_s16():
     doc.save(OUT_DOCX_OFFICIAL)
     np, nt = apa7_formatter.format_docx_apa7(
         OUT_DOCX_OFFICIAL,
-        running_head="INFORME FINAL SEMANA 16 Y CIERRE UNIDAD 4 — LEOFIT GRUPO 01",
+        running_head="INFORME FINAL SEMANA 16 Y CIERRE UNIDAD 4 - LEOFIT GRUPO 01",
         rebuild_cover=False
     )
     print(f"[OK] Entregable oficial APA 7 guardado: {OUT_DOCX_OFFICIAL} ({np} párrafos, {nt} tablas)")
@@ -505,7 +505,7 @@ def complete_informe_s16():
     md_lines = []
     md_lines.append("# INFORME FINAL DEL PROYECTO INTEGRADOR")
     md_lines.append("## Plantilla acumulativa · Semana 16 y cierre de Unidad 4")
-    md_lines.append("### Curso Integrador II: Software (100000S12F) — Sección 35374")
+    md_lines.append("### Curso Integrador II: Software (100000S12F) - Sección 35374")
     md_lines.append("**Docente Asesor:** Mg. Enrique Lee Huamani Uriarte  ")
     md_lines.append("**Equipo de Ingeniería (Grupo 01):** LeoFit Solutions  ")
     md_lines.append("\n---\n")

@@ -121,7 +121,7 @@ def apply_apa7_margins_and_styles(doc):
             st.paragraph_format.keep_with_next = True
 
 
-def setup_apa7_running_head(doc, running_head_text="EVALUACIÓN DE CALIDAD ISO/IEC 25010 — LEOFIT SOLUTIONS"):
+def setup_apa7_running_head(doc, running_head_text="EVALUACIÓN DE CALIDAD ISO/IEC 25010 - LEOFIT SOLUTIONS"):
     """Configura la cornisa (Running Head) en mayúsculas a la izquierda y número de página a la derecha."""
     sec = doc.sections[0]
     sec.different_first_page_header_footer = True
@@ -376,19 +376,19 @@ def build_formal_apa7_cover(doc, title, subtitle, doc_code="INF-S14-S15"):
     add_cover_line(subtitle, size=12, bold=False, italic=True, space_after=24, color=DARK_RGB)
 
     # Autores (Grupo 01) con códigos institucionales
-    add_cover_line("Equipo de Ingeniería de Software — Grupo 01:", size=11.5, bold=True, space_before=8, space_after=4, color=NAVY_RGB)
+    add_cover_line("Equipo de Ingeniería de Software - Grupo 01:", size=11.5, bold=True, space_before=8, space_after=4, color=NAVY_RGB)
     authors = [
-        "Lady Luz Loayza Rodríguez (U22221489) — Scrum Master / DevSecOps Lead",
-        "Víctor Leandro Cárdenas Fernández (U19217414) — Product Owner / DBA",
-        "Harley Anthony Roman Delgado (U21313032) — Frontend Lead / UI-UX Designer",
-        "Jim Alessandro Dávila Morales (U18206081) — QA Lead / Backend Developer",
-        "Daniel Enrique Rojas Sánchez (U21214627) — Business Analyst / Cloud Architect",
+        "Lady Luz Loayza Rodríguez (U22221489) - Scrum Master / DevSecOps Lead",
+        "Víctor Leandro Cárdenas Fernández (U19217414) - Product Owner / DBA",
+        "Harley Anthony Roman Delgado (U21313032) - Frontend Lead / UI-UX Designer",
+        "Jim Alessandro Dávila Morales (U18206081) - QA Lead / Backend Developer",
+        "Daniel Enrique Rojas Sánchez (U21214627) - Business Analyst / Cloud Architect",
     ]
     for auth in authors:
         add_cover_line(auth, size=11, bold=False, space_after=2, color=BLACK_RGB)
 
     # Datos de Asignatura, Docente y Empresa
-    add_cover_line("Asignatura: Curso Integrador II: Software (100000S12F) — Sección 35374", size=11.5, bold=True, space_before=18, space_after=2)
+    add_cover_line("Asignatura: Curso Integrador II: Software (100000S12F) - Sección 35374", size=11.5, bold=True, space_before=18, space_after=2)
     add_cover_line("Docente Asesor: Ing. Enrique Lee Huamani Uriarte", size=11.5, bold=True, space_after=4)
     add_cover_line("Empresa Patrocinadora: LeoFit Confecciones y Diseños Deportivos S.A.C. (RUC: 20608912345)", size=11, bold=False, space_after=14)
 
@@ -653,7 +653,7 @@ def polish_apa7_paragraphs_and_captions(doc, has_custom_cover=True):
 
 def format_docx_apa7(
     docx_path,
-    running_head="EVALUACIÓN DE CALIDAD ISO/IEC 25010 — LEOFIT SOLUTIONS",
+    running_head="EVALUACIÓN DE CALIDAD ISO/IEC 25010 - LEOFIT SOLUTIONS",
     rebuild_cover=False,
     title="",
     subtitle="",
@@ -680,7 +680,7 @@ if __name__ == "__main__":
     if os.path.exists(p_s14):
         np, nt = format_docx_apa7(
             p_s14,
-            running_head="CONTINUACIÓN SEMANAS 14 Y 15: CALIDAD ISO/IEC 25010 — LEOFIT",
+            running_head="CONTINUACIÓN SEMANAS 14 Y 15: CALIDAD ISO/IEC 25010 - LEOFIT",
             rebuild_cover=True,
             title="INFORME ACUMULATIVO DEL PROYECTO INTEGRADOR: CONTINUACIÓN SEMANAS 14 Y 15",
             subtitle="Evaluación Cuantitativa de Rendimiento, Flexibilidad y Mantenibilidad bajo ISO/IEC 25010:2023 para el Sistema Multicanal LeoFit",
@@ -693,7 +693,7 @@ if __name__ == "__main__":
     if os.path.exists(p_fin):
         np, nt = format_docx_apa7(
             p_fin,
-            running_head="INFORME TÉCNICO FINAL DE INGENIERÍA DE SOFTWARE — LEOFIT",
+            running_head="INFORME TÉCNICO FINAL DE INGENIERÍA DE SOFTWARE - LEOFIT",
             rebuild_cover=False
         )
         print(f"[APA 7 OK] 01_INFORME_FINAL_LEOFIT.docx ({np} párrafos, {nt} tablas)")
@@ -703,7 +703,7 @@ if __name__ == "__main__":
     if os.path.exists(p_hoja):
         np, nt = format_docx_apa7(
             p_hoja,
-            running_head="HOJA OFICIAL DE ENTREGA Y CREDENCIALES — LEOFIT GRUPO 01",
+            running_head="HOJA OFICIAL DE ENTREGA Y CREDENCIALES - LEOFIT GRUPO 01",
             rebuild_cover=False
         )
         print(f"[APA 7 OK] 00_HOJA_DE_ENTREGA_Y_ENLACES_DOCENTE.docx ({np} párrafos, {nt} tablas)")

@@ -2,7 +2,7 @@
 
 **Curso:** Curso Integrador II: Sistemas y Software (`100000S12F`)  
 **Institución:** Universidad Tecnológica del Perú (UTP)  
-**Grupo:** Grupo 01 — LeoFit Solutions  
+**Grupo:** Grupo 01 - LeoFit Solutions 
 **Docente Evaluador:** Ing. Enrique Lee Huamani Uriarte  
 **Fuentes Base:** 
 1. *Guía Maestra de Estudio: Calidad y Pruebas de Software (Compendio Integral Sesiones 21 a 29 UTP)*.
@@ -47,7 +47,7 @@
 
 ### 1.1 NTP-ISO/IEC 9126: Calidad Interna y Externa (Sesión 21)
 
-La norma **ISO/IEC 9126** (*Software engineering — Product quality*) constituye el marco fundacional para la especificación y evaluación rigurosa de los atributos de calidad de productos de software. La primera parte (**ISO/IEC 9126-1**) clasifica la calidad del producto en dos perspectivas complementarias:
+La norma **ISO/IEC 9126** (*Software engineering - Product quality*) constituye el marco fundacional para la especificación y evaluación rigurosa de los atributos de calidad de productos de software. La primera parte (**ISO/IEC 9126-1**) clasifica la calidad del producto en dos perspectivas complementarias:
 1. **Calidad Interna y Calidad Externa:** Modelo estructural jerárquico dividido en 6 características maestras y 27 subcaracterísticas.
 2. **Calidad en el Uso:** Modelo orientado al impacto operativo del sistema en las tareas del usuario.
 
@@ -76,7 +76,7 @@ flowchart TD
 
 #### Fichas Oficiales de Métricas de Clase (Sesión 21)
 
-##### Ficha Técnica 1.1: Métrica de Adecuidad (Funcionalidad — Diapositiva 17)
+##### Ficha Técnica 1.1: Métrica de Adecuidad (Funcionalidad - Diapositiva 17)
 - **Nombre:** Completitud de la implementación funcional.
 - **Propósito:** Determinar qué tan completa está la implementación de las funciones requeridas por el negocio.
 - **Método de aplicación:** Contar las funciones faltantes o deficientes ($A$) y compararlas con las descritas en el contrato de especificación ($B$).
@@ -88,7 +88,7 @@ flowchart TD
 - **Mapeo ISO/IEC 12207 SLCP:** Procesos 6.6 Validación y 6.6 Revisión conjunta.
 - **Audiencia:** Analistas de requerimientos, desarrolladores y clientes.
 
-##### Ficha Técnica 2.1: Métrica de Madurez (Fiabilidad — Diapositiva 19)
+##### Ficha Técnica 2.1: Métrica de Madurez (Fiabilidad - Diapositiva 19)
 - **Nombre:** Suficiencia de las pruebas.
 - **Propósito:** Determinar cuántos de los casos de prueba requeridos están formalmente cubiertos y aprobados en el plan de pruebas.
 - **Método de aplicación:** Contar los casos de prueba ejecutados satisfactoriamente ($A$) frente al total de pruebas planificadas requeridas ($B$).
@@ -135,7 +135,7 @@ flowchart LR
 
 ### 1.3 ISO/IEC 25000 (SQuaRE): Calidad del Producto Software (Sesión 24)
 
-La familia de normas **ISO/IEC 25000** (*Software Product Quality Requirements and Evaluation — SQuaRE*) unifica y sustituye a las series ISO 9126 e ISO 14598.
+La familia de normas **ISO/IEC 25000** (*Software Product Quality Requirements and Evaluation - SQuaRE*) unifica y sustituye a las series ISO 9126 e ISO 14598.
 
 #### Los 7 Apartados Oficiales de ISO 25000
 1. **Apartado 1 (Ámbito de Aplicación):** Delimita el marco para definir requisitos y evaluar productos software.
@@ -244,7 +244,7 @@ El estándar **ISO/IEC/IEEE 29119** reemplaza a las antiguas normas IEEE 829 e I
   - *Capa 1 (Políticas Organizacionales):* Política y estrategia corporativa de pruebas.
   - *Capa 2 (Gestión de Pruebas):* Planificación, monitoreo y control del proyecto de testing.
   - *Capa 3 (Pruebas Dinámicas):* Diseño, ejecución y reporte de suites de prueba.
-- **Parte 3 (Documentación de Pruebas — 12 Plantillas Oficiales):**
+- **Parte 3 (Documentación de Pruebas - 12 Plantillas Oficiales):**
   - *2 Organizacionales:* Política de prueba y Estrategia de prueba organizacional.
   - *3 de Gestión:* Plan de Prueba (con estrategia integrada), Informe de estado e Informe de finalización.
   - *7 Dinámicas:* Especificación de diseño, Especificación de caso de prueba, Especificación de procedimiento, Requisitos de datos, Informe de preparación de datos, Resultados de prueba e Informe de incidentes (bugs).
@@ -311,7 +311,7 @@ flowchart TD
 
 ### 3.2 Criptografía Simétrica (SKC): Algoritmos y Modos de Cifrado
 
-La criptografía de clave simétrica o secreta (*Symmetric Key Cryptography — SKC*) utiliza la misma clave tanto para cifrar como para descifrar:
+La criptografía de clave simétrica o secreta (*Symmetric Key Cryptography - SKC*) utiliza la misma clave tanto para cifrar como para descifrar:
 
 1. **Cifrados de Flujo (*Stream Ciphers*):**
    - Aplican operaciones bit a bit o byte a byte combinando el texto plano con un flujo pseudoaleatorio mediante la operación XOR:
@@ -332,7 +332,7 @@ La criptografía de clave simétrica o secreta (*Symmetric Key Cryptography — 
 
 ### 3.3 Criptografía Asimétrica (PKC), Curvas Elípticas e Intercambio Diffie-Hellman
 
-La criptografía de clave pública (*Public Key Cryptography — PKC*) emplea pares de claves matemáticas complementarias: una **clave pública** para cifrado/verificación y una **clave privada** para descifrado/firma.
+La criptografía de clave pública (*Public Key Cryptography - PKC*) emplea pares de claves matemáticas complementarias: una **clave pública** para cifrado/verificación y una **clave privada** para descifrado/firma.
 
 ```mermaid
 flowchart LR
@@ -350,7 +350,7 @@ flowchart LR
    - Ofrece una resistencia criptográfica equivalente a RSA pero con claves drásticamente más cortas (una clave ECC de 256 bits iguala la seguridad de un RSA de 3072 bits), optimizando consumo de CPU, ancho de banda y batería en dispositivos móviles e IoT.
 3. **Algoritmo Diffie-Hellman (DH) y Claves Efímeras:**
    - Permite a dos partes acordar un secreto compartido a través de un canal inseguro sin compartir la clave secreta directamente.
-   - **DHE (*Diffie-Hellman Ephemeral*) / ECDHE (*Elliptic Curve DHE*):** Generan pares de claves efímeros distintos para cada sesión. Si la clave privada a largo plazo del servidor se compromete en el futuro, las sesiones pasadas no pueden descifrarse, garantizando el principio de **Confidencialidad Directa Perfecta (*Perfect Forward Secrecy — PFS*)**.
+ - **DHE (*Diffie-Hellman Ephemeral*) / ECDHE (*Elliptic Curve DHE*):** Generan pares de claves efímeros distintos para cada sesión. Si la clave privada a largo plazo del servidor se compromete en el futuro, las sesiones pasadas no pueden descifrarse, garantizando el principio de **Confidencialidad Directa Perfecta (*Perfect Forward Secrecy - PFS*)**.
 
 ---
 
@@ -438,13 +438,13 @@ flowchart TD
 
 Para inmunizar los canales frente a ataques MITM, la ingeniería de software actual exige la adopción de cuatro mecanismos de protección con conocimiento previo:
 
-1. **Registros DNS CAA (*Certification Authority Authorization* — RFC 6844):** Permite al propietario del dominio declarar en el DNS qué Autoridades de Certificación específicas tienen autorización formal para emitir certificados a su nombre, impidiendo que una CA comprometida emita certificados fraudulentos.
-2. **DANE (*DNS-based Authentication of Named Entities* — RFC 6698):** Asocia certificados o claves públicas a nombres de dominio mediante registros DNS TLSA asegurados con DNSSEC.
-3. **HSTS (*HTTP Strict Transport Security* — RFC 6797):** Cabecera HTTP que obliga al navegador a comunicarse exclusivamente a través de HTTPS, neutralizando ataques de despojo de cifrado (*SSL Stripping*):
+1. **Registros DNS CAA (*Certification Authority Authorization* - RFC 6844):** Permite al propietario del dominio declarar en el DNS qué Autoridades de Certificación específicas tienen autorización formal para emitir certificados a su nombre, impidiendo que una CA comprometida emita certificados fraudulentos.
+2. **DANE (*DNS-based Authentication of Named Entities* - RFC 6698):** Asocia certificados o claves públicas a nombres de dominio mediante registros DNS TLSA asegurados con DNSSEC.
+3. **HSTS (*HTTP Strict Transport Security* - RFC 6797):** Cabecera HTTP que obliga al navegador a comunicarse exclusivamente a través de HTTPS, neutralizando ataques de despojo de cifrado (*SSL Stripping*):
    ```http
    Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
    ```
-4. **HPKP (*HTTP Public Key Pinning* — RFC 7469):** Asociaba huellas dactilares criptográficas de claves públicas al cliente web (reemplazado modernamente por *Certificate Transparency*).
+4. **HPKP (*HTTP Public Key Pinning* - RFC 7469):** Asociaba huellas dactilares criptográficas de claves públicas al cliente web (reemplazado modernamente por *Certificate Transparency*).
 
 ---
 
@@ -551,11 +551,11 @@ En cumplimiento de la métrica de **Seguridad física / Safety (ISO 9126-4)** de
 
 ## 6. Referencias Normativas y Bibliográficas
 
-1. **ISO/IEC (2001).** *ISO/IEC 9126 Software engineering — Product quality (Part 1: Quality model; Part 2: External metrics; Part 3: Internal metrics; Part 4: Quality in use metrics).* International Organization for Standardization, Geneva, Switzerland.
-2. **ISO/IEC (2023).** *ISO/IEC 25010:2023 Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model.* International Organization for Standardization, Geneva, Switzerland.
+1. **ISO/IEC (2001).** *ISO/IEC 9126 Software engineering - Product quality (Part 1: Quality model; Part 2: External metrics; Part 3: Internal metrics; Part 4: Quality in use metrics).* International Organization for Standardization, Geneva, Switzerland.
+2. **ISO/IEC (2023).** *ISO/IEC 25010:2023 Systems and software engineering (Systems and software Quality Requirements and Evaluation (SQuaRE)) Product quality model.* International Organization for Standardization, Geneva, Switzerland.
 3. **ISO/IEC/IEEE (2021).** *ISO/IEC/IEEE 29119 Software Testing (Part 1: Concepts; Part 2: Test processes; Part 3: Test documentation; Part 4: Test techniques).* IEEE Computer Society.
-4. **ISO (2015).** *ISO 9001:2015 Quality management systems — Requirements.* International Organization for Standardization.
-5. **ISO (2004).** *ISO 9000-3: Quality management and quality assurance standards — Guidelines for the application of ISO 9001 to the development, supply, installation and maintenance of computer software.*
+4. **ISO (2015).** *ISO 9001:2015 Quality management systems - Requirements.* International Organization for Standardization.
+5. **ISO (2004).** *ISO 9000-3: Quality management and quality assurance standards - Guidelines for the application of ISO 9001 to the development, supply, installation and maintenance of computer software.*
 6. **Polanía Tovar, C. R. (2024).** *Determinación de actividades y vulnerabilidades SSL/TLS y de encriptación.* Revista Agunkuyâa, 14(1), 27-47. Fundación Universitaria del Área Andina.
 7. **Rescorla, E. (2018).** *The Transport Layer Security (TLS) Protocol Version 1.3.* RFC 8446, IETF.
 8. **Dierks, T., & Rescorla, E. (2008).** *The Transport Layer Security (TLS) Protocol Version 1.2.* RFC 5246, IETF.

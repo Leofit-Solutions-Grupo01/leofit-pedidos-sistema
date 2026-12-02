@@ -54,7 +54,7 @@ print(f"Extracted {len(slides_data)} slides from PPTX.")
 
 # 1. Generar Markdown
 md_lines = [
-    "# LeoFit Solutions — Presentación Oficial de Sustentación Final de Ingeniería",
+    "# LeoFit Solutions - Presentación Oficial de Sustentación Final de Ingeniería",
     "## Sistema de Gestión de Pedidos y Control de Inventario Multicanal (Ciclo 2026-I)",
     "**Asignatura:** Curso Integrador II: Software (100000S12F) · **Docente Asesor:** Ing. Enrique Lee Huamani Uriarte  ",
     "**Equipo de Ingeniería:** Grupo 01 (Lady Loayza, Victor Cardenas, Harley Roman, Jim Davila, Daniel Rojas)  ",
@@ -111,7 +111,7 @@ html_content = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LeoFit Solutions — Sustentación Final de Ingeniería (Semana 18)</title>
+  <title>LeoFit Solutions - Sustentación Final de Ingeniería (Semana 18)</title>
   <style>
     :root {
       --navy: #0F172A;

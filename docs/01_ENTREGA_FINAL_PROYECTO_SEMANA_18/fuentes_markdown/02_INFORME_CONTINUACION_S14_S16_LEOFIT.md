@@ -1,6 +1,6 @@
 # INFORME FINAL DEL PROYECTO INTEGRADOR
 ## Plantilla acumulativa · Semana 16 y cierre de Unidad 4
-### Curso Integrador II: Software (100000S12F) — Sección 35374
+### Curso Integrador II: Software (100000S12F) - Sección 35374
 **Docente Asesor:** Mg. Enrique Lee Huamani Uriarte  
 **Equipo de Ingeniería (Grupo 01):** LeoFit Solutions  
 
@@ -15,7 +15,7 @@
 Informe final del
 proyecto integrador
 
-Informe Acumulativo · Semana 16 y Cierre de Unidad 4 — LeoFit Solutions (Grupo 01)
+Informe Acumulativo · Semana 16 y Cierre de Unidad 4 - LeoFit Solutions (Grupo 01)
 
 
 > **INFORME FINAL ACUMULATIVO  /  APF1 + APF2 + APF3 + UNIDAD 4 (PROY)**
@@ -122,7 +122,7 @@ El cálculo del indicador SLI de disponibilidad se determinó mediante la relaci
 
 La evidencia de monitoreo se respalda en el archivo de registro `availability_log_s16.csv` y las métricas del panel de Render Cloud Platform. El resultado de 99.93% supera el umbral objetivo del 99.90%. El único fallo detectado ocurrió a las 03:42 AM (hora de bajo tráfico) debido al reinicio programado del nodo de base de datos de Neon por mantenimiento de parches de seguridad. La acción de mejora implementada consistió en configurar políticas de reconexión con backoff exponencial en el pool de PgBouncer (`max_reconnect_attempts: 5`), reduciendo el tiempo de reconexión a menos de 800 ms y evitando errores visibles hacia los clientes de la PWA.
 
-Figura 4. Monitoreo continuo 24 horas (/api/health — DIS-01): SLI observado 99.93% vs. meta SLO 99.90%
+Figura 4. Monitoreo continuo 24 horas (/api/health - DIS-01): SLI observado 99.93% vs. meta SLO 99.90%
 
 Nota. 1,439 de 1,440 sondas exitosas (1 microcorte a las 03:42 AM por parche Neon). Fuente: Elaboración propia.
 
@@ -252,9 +252,9 @@ Se priorizan tres líneas de acción para la evolución del sistema: (1) Migraci
 
 American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed.). https://doi.org/10.1037/0000165-000
 
-International Organization for Standardization. (2023). Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model (ISO/IEC 25010:2023). Geneva, Switzerland: ISO.
+International Organization for Standardization. (2023). Systems and software engineering (Systems and software Quality Requirements and Evaluation (SQuaRE)) Product quality model (ISO/IEC 25010:2023). Geneva, Switzerland: ISO.
 
-International Organization for Standardization. (2021). Software and systems engineering — Software testing — Part 3: Test documentation (ISO/IEC/IEEE 29119-3:2021). Geneva, Switzerland: ISO.
+International Organization for Standardization. (2021). Software and systems engineering (Software testing) Part 3: Test documentation (ISO/IEC/IEEE 29119-3:2021). Geneva, Switzerland: ISO.
 
 Polanía Tovar, C. A. (2024). Protocolo Criptográfico SSL/TLS 1.3 y Cifrado Simétrico AES-256-GCM en Entornos Web Empresariales. Revista Iberoamericana de Ciberseguridad y Software, 12(2), 45–62.
 

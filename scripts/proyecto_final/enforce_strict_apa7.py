@@ -4,7 +4,7 @@
 @description Aplica cumplimiento ESTRICTO de las Normas APA 7ma Edición (American Psychological Association, 2020)
              al Informe General Final (01_INFORME_FINAL_LEOFIT.docx):
              1. Papel Carta (8.5 x 11 in) y márgenes de 1 pulgada (2.54 cm) en todas las secciones.
-             2. Cornisa (Running Head) en MAYÚSCULAS <= 50 caracteres ('INFORME FINAL DE INGENIERÍA — LEOFIT', 36 chars)
+             2. Cornisa (Running Head) en MAYÚSCULAS <= 50 caracteres ('INFORME FINAL DE INGENIERÍA - LEOFIT', 36 chars)
                 a la izquierda y número de página arábigo arriba a la derecha en TODAS las secciones (eliminando cualquier
                 encabezado residual de APF3).
              3. Interlineado DOBLE (2.0) y 0 pt de espaciado extra antes/después en todo el cuerpo narrativo,
@@ -35,7 +35,7 @@ from docx.oxml.ns import nsdecls, qn
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TARGET_DOCX = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "01_INFORME_FINAL_LEOFIT.docx")
 
-RUNNING_HEAD = "INFORME FINAL DE INGENIERÍA — LEOFIT"  # 36 caracteres (<= 50 max APA 7)
+RUNNING_HEAD = "INFORME FINAL DE INGENIERÍA - LEOFIT" # 36 caracteres (<= 50 max APA 7)
 BLACK = RGBColor(0x00, 0x00, 0x00)
 BODY_FONT = "Times New Roman"
 CODE_FONT = "Consolas"

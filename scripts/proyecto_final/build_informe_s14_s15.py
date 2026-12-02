@@ -18,7 +18,7 @@ OUT_DOCX = os.path.join(OFFICIAL_FINAL_DIR, "02_INFORME_CONTINUACION_S14_S15_LEO
 
 md_content = r"""# UNIVERSIDAD TECNOLÓGICA DEL PERÚ
 ## FACULTAD DE INGENIERÍA DE SISTEMAS E INFORMÁTICA
-### CURSO INTEGRADOR II: SOFTWARE (100000S12F) — SECCIÓN 35374 · CICLO 2026-I
+### CURSO INTEGRADOR II: SOFTWARE (100000S12F) - SECCIÓN 35374 · CICLO 2026-I
 
 ---
 
@@ -29,11 +29,11 @@ md_content = r"""# UNIVERSIDAD TECNOLÓGICA DEL PERÚ
 **Empresa Patrocinadora:** LeoFit Confecciones y Diseños Deportivos S.A.C. (RUC: 20608912345)  
 **Docente Asesor:** Ing. Enrique Lee Huamani Uriarte  
 **Equipo de Ingeniería (Grupo 01):**  
-- Lady Luz Loayza Rodriguez (`U22221489`) — Scrum Master / DevSecOps Lead
-- Victor Leandro Cardenas Fernandez (`U19217414`) — Product Owner / Database Administrator
-- Harley Anthony Roman Delgado (`U21313032`) — Frontend Lead / UI-UX Designer
-- Jim Alessandro Davila Morales (`U18206081`) — QA Lead / Backend Developer
-- Daniel Enrique Rojas Sanchez (`U21214627`) — Business Analyst / Cloud Architect
+- Lady Luz Loayza Rodriguez (`U22221489`) - Scrum Master / DevSecOps Lead
+- Victor Leandro Cardenas Fernandez (`U19217414`) - Product Owner / Database Administrator
+- Harley Anthony Roman Delgado (`U21313032`) - Frontend Lead / UI-UX Designer
+- Jim Alessandro Davila Morales (`U18206081`) - QA Lead / Backend Developer
+- Daniel Enrique Rojas Sanchez (`U21214627`) - Business Analyst / Cloud Architect
 
 **Repositorio Oficial:** `https://github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema`  
 **Despliegue Frontend PWA:** `https://leofit-solutions-grupo01.github.io/leofit-pedidos-sistema/`  
@@ -48,7 +48,7 @@ md_content = r"""# UNIVERSIDAD TECNOLÓGICA DEL PERÚ
 
 | Campo | Valor Verificable del Proyecto |
 | :--- | :--- |
-| **Nombre del proyecto** | LeoFit Pedidos Sistema — Gestión Multicanal de Pedidos e Inventario Textil |
+| **Nombre del proyecto** | LeoFit Pedidos Sistema - Gestión Multicanal de Pedidos e Inventario Textil |
 | **Empresa / Institución** | LeoFit Confecciones y Diseños Deportivos S.A.C. (Gamarra, La Victoria, Lima) |
 | **Sección / Docente** | Sección 35374 · Ing. Enrique Lee Huamani Uriarte |
 | **Integrantes** | Lady Loayza, Victor Cardenas, Harley Roman, Jim Davila, Daniel Rojas |
@@ -64,7 +64,7 @@ md_content = r"""# UNIVERSIDAD TECNOLÓGICA DEL PERÚ
 
 El presente informe técnico acumulativo documenta la evaluación formal de calidad de software bajo el estándar internacional vigente **ISO/IEC 25010:2023** para el sistema **LeoFit Solutions**, correspondiente a la Unidad 4 (Semanas 14 y 15) y consolidando la trazabilidad de los avances previos APF1, APF2 y APF3. La solución tecnológica resuelve la problemática operativa de LeoFit Confecciones y Diseños Deportivos S.A.C., microempresa textil del Emporio Comercial de Gamarra que sufría pérdidas económicas por sobreventa de stock, registros manuales lentos (más de 5 minutos por pedido vía llamadas o WhatsApp) y demoras en la facturación y despacho interprovincial.
 
-En la **Semana 14**, se evaluó cuantitativamente la **Eficiencia de Desempeño (Performance Efficiency)** sobre la operación crítica `POST /api/orders` utilizando **Grafana k6** bajo las **Cuatro Señales Doradas de Google SRE** (Latencia, Tráfico, Errores y Saturación). Superando el uso de promedios simples, se midieron percentiles: mediana $p50$ de **120 ms**, percentil 95 ($p95$) de **280 ms** en línea base (1 VU) y **480 ms** en carga nominal (10 VU) con **0.0% de errores**, cumpliendo holgadamente el umbral contractual de SLA ($p95 < 700\text{ ms}$). En pruebas de estrés y spike (30 VU), se detectó latencia en la cola larga ($p99 = 1,820\text{ ms}$) causada por el RTT hacia la base de datos Neon (EE. UU.), lo que motivó la optimización de índices B-Tree en PostgreSQL (-64.2% costo `EXPLAIN ANALYZE`) y la justificación de migración a AWS RDS Multi-AZ (ADR-002). En **Flexibilidad (ISO/IEC 25010:2023 — Flexibility)**, se sustentaron formalmente la **Adaptabilidad** multi-entorno (Clean Architecture, Twelve-Factor App) y la **Escalabilidad** elástica con patrones de resiliencia avanzada: **Circuit Breaker**, **Bulkhead**, **Retry con Exponential Backoff y Jitter**, **Rate Limiting / Load Shedding** y **Observabilidad**.
+En la **Semana 14**, se evaluó cuantitativamente la **Eficiencia de Desempeño (Performance Efficiency)** sobre la operación crítica `POST /api/orders` utilizando **Grafana k6** bajo las **Cuatro Señales Doradas de Google SRE** (Latencia, Tráfico, Errores y Saturación). Superando el uso de promedios simples, se midieron percentiles: mediana $p50$ de **120 ms**, percentil 95 ($p95$) de **280 ms** en línea base (1 VU) y **480 ms** en carga nominal (10 VU) con **0.0% de errores**, cumpliendo holgadamente el umbral contractual de SLA ($p95 < 700\text{ ms}$). En pruebas de estrés y spike (30 VU), se detectó latencia en la cola larga ($p99 = 1,820\text{ ms}$) causada por el RTT hacia la base de datos Neon (EE. UU.), lo que motivó la optimización de índices B-Tree en PostgreSQL (-64.2% costo `EXPLAIN ANALYZE`) y la justificación de migración a AWS RDS Multi-AZ (ADR-002). En **Flexibilidad (ISO/IEC 25010:2023 - Flexibility)**, se sustentaron formalmente la **Adaptabilidad** multi-entorno (Clean Architecture, Twelve-Factor App) y la **Escalabilidad** elástica con patrones de resiliencia avanzada: **Circuit Breaker**, **Bulkhead**, **Retry con Exponential Backoff y Jitter**, **Rate Limiting / Load Shedding** y **Observabilidad**.
 
 En la **Semana 15**, se auditó la **Mantenibilidad (Maintainability)** bajo métricas objetivas: **Modularidad** con arquitectura limpia y dirección estricta de dependencias (Dominio <- Aplicación <- Infraestructura); **Reusabilidad** mediante middlewares transversales (RBAC `requireRole`, Idempotencia RFC 8785 y generador de PDF); **Modificabilidad** comprobada mediante el cambio real de regla de negocio CHG-01 en `order.service.ts` con un **radio de impacto (blast radius) mínimo** (2 archivos tocados, 0 en controladores, 0 en BD); y **Testabilidad** orientada a TDD con **complejidad ciclomática baja (1 a 3 por método)** y una batería automatizada de **206 pruebas (126 Backend Jest y 80 Frontend Vitest)** con 100% de éxito en CI/CD. El documento concluye con la proyección hacia la **Semana 16 (Confiabilidad y Alta Disponibilidad HA 24/7 vs HPC, Tolerancia a Fallos PWA y DRP RTO 3.2s / RPO 0s)** y la preparación para la sustentación final de la **Semana 18**.
 
@@ -82,7 +82,7 @@ Evaluar y evidenciar cuantitativamente la calidad de software del sistema de ges
 
 ### Objetivos Específicos
 1. **Medir con rigor cuantitativo el rendimiento mediante percentiles y señales SRE:** Evaluar la latencia ($p50$, $p95$, $p99$), el tráfico (RPS), la tasa de fallos y la saturación de recursos (CPU, RAM, conexiones) en la operación crítica `POST /api/orders` bajo ensayos de ramp-up, steady-state, spike y soak.
-2. **Sustentar la flexibilidad y resiliencia arquitectónica (ISO/IEC 25010:2023 — Flexibility):** Demostrar la adaptabilidad multi-entorno (Local Docker, Render Staging, AWS ECS) y la escalabilidad elástica aplicando patrones formales de resiliencia: Circuit Breaker, Bulkhead, Retry con Jitter, Rate Limiting y Auto-Scaling.
+2. **Sustentar la flexibilidad y resiliencia arquitectónica (ISO/IEC 25010:2023 - Flexibility):** Demostrar la adaptabilidad multi-entorno (Local Docker, Render Staging, AWS ECS) y la escalabilidad elástica aplicando patrones formales de resiliencia: Circuit Breaker, Bulkhead, Retry con Jitter, Rate Limiting y Auto-Scaling.
 3. **Auditar la mantenibilidad mediante métricas objetivas y dirección de dependencias:** Evidenciar la modularidad desacoplada en Clean Architecture (Dominio <- Aplicación <- Infraestructura), la reusabilidad transversal, la baja complejidad ciclomática (1 a 4) y la testabilidad automatizada con TDD (206 tests en CI/CD).
 4. **Consolidar la trazabilidad acumulativa hacia la sustentación final (Semanas 16–18):** Fundamentar la confiabilidad operativa (Alta Disponibilidad HA 24/7 con SLA 99.9% vs supercómputo HPC), la tolerancia a fallos offline PWA y los protocolos de recuperación ante desastres DRP.
 
@@ -223,9 +223,9 @@ La norma ISO/IEC 9126 se estructura de manera sistemática en cuatro partes comp
 1. **ISO/IEC 9126-1 (Modelo de Calidad):** Establece el modelo conceptual que clasifica la calidad del producto software en dos niveles:
    - *Calidad Interna y Externa:* Descompuesta en 6 características maestras (Funcionalidad, Fiabilidad, Usabilidad, Eficiencia, Mantenibilidad y Portabilidad) y 27 subcaracterísticas.
    - *Calidad en Uso:* Enfocada en el comportamiento y percepción del usuario final en su contexto operativo real.
-2. **ISO/IEC 9126-2 (Métricas Externas — Software en Ejecución Dinámica):** Define las métricas cuantitativas aplicables al software cuando se encuentra en funcionamiento (*runtime*). Permite evaluar el comportamiento dinámico del sistema en entornos de staging o producción: tiempos de respuesta en milisegundos, throughput (solicitudes por segundo), consumo de memoria RAM en ejecución y tasa de errores de red o base de datos.
-3. **ISO/IEC 9126-3 (Métricas Internas — Software sin Ejecución Estática):** Proporciona métricas cuantitativas que evalúan las propiedades intrínsecas de los artefactos de software (código fuente, diagramas, esquemas DDL) sin requerir su ejecución. Cuantifica aspectos de diseño como la complejidad ciclomática de McCabe, líneas de código (LOC), adherencia estricta de tipado, cohesión de clases y grado de acoplamiento eferente/aferente.
-4. **ISO/IEC 9126-4 (Atributos de Calidad en Uso — Software en Producción):** Evalúa el impacto real del software en el entorno operativo del negocio, midiendo el grado en que el sistema permite a usuarios específicos alcanzar objetivos comerciales con eficacia, productividad, seguridad física/operativa y satisfacción subjetiva.
+2. **ISO/IEC 9126-2 (Métricas Externas - Software en Ejecución Dinámica):** Define las métricas cuantitativas aplicables al software cuando se encuentra en funcionamiento (*runtime*). Permite evaluar el comportamiento dinámico del sistema en entornos de staging o producción: tiempos de respuesta en milisegundos, throughput (solicitudes por segundo), consumo de memoria RAM en ejecución y tasa de errores de red o base de datos.
+3. **ISO/IEC 9126-3 (Métricas Internas - Software sin Ejecución Estática):** Proporciona métricas cuantitativas que evalúan las propiedades intrínsecas de los artefactos de software (código fuente, diagramas, esquemas DDL) sin requerir su ejecución. Cuantifica aspectos de diseño como la complejidad ciclomática de McCabe, líneas de código (LOC), adherencia estricta de tipado, cohesión de clases y grado de acoplamiento eferente/aferente.
+4. **ISO/IEC 9126-4 (Atributos de Calidad en Uso - Software en Producción):** Evalúa el impacto real del software en el entorno operativo del negocio, midiendo el grado en que el sistema permite a usuarios específicos alcanzar objetivos comerciales con eficacia, productividad, seguridad física/operativa y satisfacción subjetiva.
 
 **Tabla 5.0.1.** *Matriz de aplicación de las cuatro partes de ISO/IEC 9126 en LeoFit Solutions*
 
@@ -299,12 +299,12 @@ Capacidad del software para mantener su nivel de rendimiento bajo condiciones es
 - **Reemplazabilidad:** Capacidad de sustituir servicios externos (ej. conmutación entre pasarelas o simulación de SUNAT) mediante contratos de interfaz TypeScript.
 - **Conformidad de portabilidad:** Adherencia a los estándares OCI (Open Container Initiative).
 
-##### 7. FICHAS TÉCNICAS OFICIALES DE MÉTRICAS ISO/IEC 9126 (SESIÓN 21 — DIAPOSITIVAS 17 Y 19)
+##### 7. FICHAS TÉCNICAS OFICIALES DE MÉTRICAS ISO/IEC 9126 (SESIÓN 21 - DIAPOSITIVAS 17 Y 19)
 En estricto cumplimiento del formato estandarizado exigido en la Sesión 21 del curso, se estructuran las dos fichas técnicas oficiales con todos sus campos normativos y su mapeo al ciclo de vida **ISO/IEC 12207 (SLCP)**:
 
 **Tabla 5.0.1-B.** *Fichas técnicas oficiales de Adecuidad (Funcionalidad) y Madurez (Fiabilidad) aplicadas en LeoFit Solutions*
 
-| Campo de la Ficha Oficial | Ficha Oficial 1.1: Métrica de Adecuidad (Funcionalidad — Diap. 17) | Ficha Oficial 2.1: Métrica de Madurez (Fiabilidad — Diap. 19) |
+| Campo de la Ficha Oficial | Ficha Oficial 1.1: Métrica de Adecuidad (Funcionalidad (Diap. 17) | Ficha Oficial 2.1: Métrica de Madurez (Fiabilidad) Diap. 19) |
 | :--- | :--- | :--- |
 | **Nombre de la Métrica** | Completitud de la implementación funcional | Suficiencia de las pruebas |
 | **Propósito** | Determinar qué tan completa está la implementación funcional frente a los requerimientos contratados. | Determinar cuántos de los casos de prueba requeridos están cubiertos y aprobados en el plan de pruebas. |
@@ -422,7 +422,7 @@ En la ingeniería de software profesional es imprescindible fundamentar cómo la
 | **Seguridad Funcional / Ausencia de Daño** | No contemplada de forma explícita | Implícita en Confiabilidad | **Safety** (Característica independiente de 1° nivel) | Se separa formalmente de Security: *Safety* previene pérdidas de inventario o quiebras comerciales por inconsistencias de stock (ACID). |
 | **Calidad de la Interacción Humana** | *Usability* (Usabilidad) | *Usability* (Usabilidad) | **Interaction Capability** | Pasa de evaluar facilidad de uso a la capacidad integral de interacción, estética, inclusión y accesibilidad (WCAG 2.1 AAA). |
 | **Tratamiento de la Portabilidad** | Característica independiente (*Portability*) | Característica independiente (*Portability*) | Absorbida dentro de **Flexibility** | Portability se integra con Adaptabilidad, Instalabilidad, Reemplazabilidad y Escalabilidad. |
-| **Estatus de la Escalabilidad** | Concepto difuso ligado a eficiencia | Subcaracterística emergente | **Scalability** formal dentro de **Flexibility** | Respalda normativamente la escalabilidad elástica y el auto-scaling cloud: **“ISO/IEC 25010:2023 — Flexibility — Adaptability / Scalability”**. |
+| **Estatus de la Escalabilidad** | Concepto difuso ligado a eficiencia | Subcaracterística emergente | **Scalability** formal dentro de **Flexibility** | Respalda normativamente la escalabilidad elástica y el auto-scaling cloud: **“ISO/IEC 25010:2023 (Flexibility) Adaptability / Scalability”**. |
 | **Compatibilidad** | Dispersa en Portabilidad (Coexistencia) | Característica independiente (*Compatibility*) | Característica independiente (*Compatibility*) | Formaliza la interoperabilidad y coexistencia en contenedores Docker y servicios cloud. |
 
 ```mermaid
@@ -467,14 +467,14 @@ flowchart TD
 
 ---
 
-#### 5.0.7 Gobernanza de Calidad del Proceso y Gestión Empresarial (ISO/IEC 25000, ISO 9000-3, ISO 9001:2015 y KmKey — Sesiones 23 a 26)
+#### 5.0.7 Gobernanza de Calidad del Proceso y Gestión Empresarial (ISO/IEC 25000, ISO 9000-3, ISO 9001:2015 y KmKey - Sesiones 23 a 26)
 
 Para que la calidad del *producto* (ISO 9126 / ISO 25010) sea sostenible, debe estar respaldada por la calidad del *proceso* de ingeniería y un Sistema de Gestión de Calidad (SGC) auditable:
 
-1. **Norma ISO/IEC 25000 (SQuaRE — Sesión 24): Los 7 Apartados y 6 Requisitos Documentales:**
+1. **Norma ISO/IEC 25000 (SQuaRE - Sesión 24): Los 7 Apartados y 6 Requisitos Documentales:**
    - Se estructura en **7 apartados oficiales**: (1) Ámbito de aplicación, (2) Conformidad con requisitos, (3) Normas para consulta, (4) Términos y definiciones, (5) Marco de Calidad (3 pilares: parámetros internos/externos, cumplimiento de categorías y evaluación periódica de continuidad), (6) Modelo de Calidad del Producto (las 8 características esenciales: Funcionalidad, Fiabilidad, Eficiencia del rendimiento, Operatividad, Seguridad, Compatibilidad, Facilidad de mantenimiento y Capacidad de transferencia), y (7) Calidad en Uso (grado de cumplimiento, simulacros en entorno real/simulado y satisfacción del usuario).
    - **Cumplimiento de los 6 Requisitos Documentales en LeoFit:** (1) Política y objetivos de calidad definidos (basados en *Integridad personal, Creatividad e Innovación, Productividad y Consciencia libre de errores*), (2) Definición de características del modelo con el cliente, (3) Simulacros de uso y estrés con k6 previos a producción, (4) Medición de satisfacción SUS (88.5/100), (5) Registro de modificaciones y revisiones (CHG-01 en Git), y (6) Registros históricos de evolución (ADRs y migraciones numeradas `001` a `015`).
-2. **Norma ISO 9000-3 (Modelo de Calidad para Desarrollo de Software — Sesión 23):**
+2. **Norma ISO 9000-3 (Modelo de Calidad para Desarrollo de Software - Sesión 23):**
    - Articula **3 engranajes**: *Calidad de Software $\leftrightarrow$ Procesos del Ciclo de Vida $\leftrightarrow$ Desarrollo de Sistemas de Información*.
    - Cumple las **3 Reglas Obligatorias del Alcance**: (1) Control de calidad aplicado a *todas* las fases (desarrollo, implementación y mantenimiento posterior), (2) Colaboración estricta entre cliente y proveedor, y (3) Sistema de calidad propio practicado por toda la organización.
    - Implementado siguiendo los **13 pasos oficiales agrupados en 4 fases lógicas**: *Fase 1 Preparación* (Pasos 1-4: información ISO 9000, equipo y estrategia, diagnóstico SGC, planificación), *Fase 2 Ejecución* (Pasos 5-8: documentación del sistema, asignación de roles, implementación, definición de objetivos), *Fase 3 Revisión Interna* (Paso 9: auditoría interna documentada en el libro Excel de 7 pestañas), y *Fase 4 Certificación* (Pasos 10-13: entidad certificadora, pre-auditoría, auditoría oficial y auditoría de mantenimiento).
@@ -483,7 +483,7 @@ Para que la calidad del *producto* (ISO 9126 / ISO 25010) sea sostenible, debe e
    - **Pensamiento Basado en Riesgo:** Evaluado cuantitativamente como $\text{Riesgo} = \text{Probabilidad} \times \text{Severidad}$, mitigando riesgos críticos de sobreventa, caída de base de datos y ataques MITM.
    - **Mapa de Procesos de Desarrollo de Software (Nivel 0 y 1):**
      - *Procesos Estratégicos (Piso Superior):* Planeación Estratégica y Gestión de Calidad.
-     - *Procesos Operativos (Piso Central — Áreas DS Desarrollo, GS-HD Help Desk, QA Calidad y AU Auditoría):* Ejecutados a través de las **4 Fases del Método RUP (*Rational Unified Process*)**: **1. Inicio** (objetivos y alcance APF1) $\to$ **2. Elaboración** (arquitectura C4, BCNF y ADRs) $\to$ **3. Construcción** (culminación del 100% de la funcionalidad y 206 tests) $\to$ **4. Transición** (pruebas k6, depuración y despliegue cloud).
+     - *Procesos Operativos (Piso Central - Áreas DS Desarrollo, GS-HD Help Desk, QA Calidad y AU Auditoría):* Ejecutados a través de las **4 Fases del Método RUP (*Rational Unified Process*)**: **1. Inicio** (objetivos y alcance APF1) $\to$ **2. Elaboración** (arquitectura C4, BCNF y ADRs) $\to$ **3. Construcción** (culminación del 100% de la funcionalidad y 206 tests) $\to$ **4. Transición** (pruebas k6, depuración y despliegue cloud).
      - *Procesos de Apoyo (Piso Inferior):* Gestión de Capital Humano, Gestión de Adquisiciones y Gestión Financiera.
 4. **Gobierno mediante Parámetros KmKey Quality & KmKey Project (Sesión 26):**
    - El proyecto controla los **14 parámetros del SGC** (*KmKey Quality*: gestión y organización documental, acciones preventivas, correctivas, de mejora y no conformidades, auditorías, objetivos, indicadores, revisiones, satisfacción, reclamaciones, riesgos y proveedores) junto con los **4 Ejes Específicos de Gestión de Proyectos** (*KmKey Project*: **1. Tiempo**, **2. Esfuerzo**, **3. Información** y **4. Economía**).
@@ -597,7 +597,7 @@ EVIDENCIA DE EJECUCIÓN K6 (EXTRACTO DEL LOG CON SEÑALES SRE):
 
 ---
 
-### 5.2 Semana 14 · Flexibilidad y Resiliencia (ISO/IEC 25010:2023 — Flexibility)
+### 5.2 Semana 14 · Flexibilidad y Resiliencia (ISO/IEC 25010:2023 - Flexibility)
 
 Bajo la ISO/IEC 25010:2023, la característica **Flexibility** absorbe a la antigua portabilidad y se define formalmente como:
 > *"Grado en que un producto o sistema puede adaptarse eficaz y eficientemente a contextos de uso, entornos operativos o demandas cambiantes"*.
@@ -656,7 +656,7 @@ En un sistema comercial que atiende transacciones de pago e inventario, la resil
 
 ---
 
-### 5.3 Semana 15 · Mantenibilidad (ISO/IEC 25010:2023 — Maintainability)
+### 5.3 Semana 15 · Mantenibilidad (ISO/IEC 25010:2023 - Maintainability)
 
 La mantenibilidad representa el grado de efectividad y eficiencia con el que los desarrolladores pueden modificar el software para corregirlo, adaptarlo o mejorarlo. Se evalúan sus cuatro subcaracterísticas: **Modularidad**, **Reusabilidad**, **Modificabilidad** y **Testabilidad**.
 
@@ -770,16 +770,16 @@ Siguiendo las directrices de pruebas eficientes, la estrategia de aseguramiento 
 
 ##### C. Estándar Internacional ISO/IEC/IEEE 29119 (Sesión 27): Las 4 Partes, 3 Capas y 12 Plantillas
 El aseguramiento de pruebas de LeoFit Solutions se rige por las **4 partes oficiales** del estándar **ISO/IEC/IEEE 29119**:
-1. **Parte 1 (29119-1 — Conceptos y Definiciones):** Define pruebas estáticas y dinámicas, base de prueba y estrategias basadas en riesgos.
-2. **Parte 2 (29119-2 — Modelo de Procesos de 3 Capas):**
+1. **Parte 1 (29119-1 - Conceptos y Definiciones):** Define pruebas estáticas y dinámicas, base de prueba y estrategias basadas en riesgos.
+2. **Parte 2 (29119-2 - Modelo de Procesos de 3 Capas):**
    - *Capa 1 (Especificaciones Organizacionales):* Política y Estrategia de prueba organizacional.
    - *Capa 2 (Gestión de Pruebas):* Planificación, monitoreo, control y cierre del testing.
    - *Capa 3 (Prueba Dinámica):* Diseño, preparación de datos, ejecución y reporte de incidentes.
-3. **Parte 3 (29119-3 — Documentación de Pruebas: 2 + 3 + 7 = 12 Plantillas Oficiales):**
+3. **Parte 3 (29119-3 - Documentación de Pruebas: 2 + 3 + 7 = 12 Plantillas Oficiales):**
    - *2 Organizacionales:* (a) Política de prueba, (b) Estrategia de prueba organizacional.
    - *3 de Gestión:* (a) Plan de prueba (`docs/02_CALIDAD_Y_AUDITORIA/01_plan_de_pruebas_iso29119/`), (b) Informe de estado, (c) Informe de finalización.
    - *7 Dinámicas:* (1) Especificación de diseño, (2) Especificación de caso de prueba, (3) Especificación de procedimiento, (4) Requisitos de datos de prueba, (5) Informe de preparación de datos, (6) Resultado de la prueba, (7) Informe de incidentes.
-4. **Parte 4 (29119-4 — Técnicas de Prueba):** Técnicas basadas en especificaciones (Caja Negra), basadas en estructura (Caja Blanca) y basadas en experiencia.
+4. **Parte 4 (29119-4 - Técnicas de Prueba):** Técnicas basadas en especificaciones (Caja Negra), basadas en estructura (Caja Blanca) y basadas en experiencia.
 
 ##### D. Métricas Relativas a la Prueba de Software en 4 Etapas (Sesión 28)
 
@@ -797,15 +797,15 @@ El aseguramiento de pruebas de LeoFit Solutions se rige por las **4 partes ofici
 2. **Pruebas de Caja Negra (Entradas $\to$ Salidas Esperadas):** Verifican los requerimientos funcionales sin inspeccionar la estructura interna, aplicando los patrones oficiales de clase (notificaciones transaccionales y límites de aprobación/stock):
    - *Caso CN-1.1 (Registro de Pedido):* Entrada: Registrar pedido de venta válido $\to$ Salida: Estado `CONFIRMADO`, correo/notificación enviada al cliente y stock descontado.
    - *Caso CN-1.2 (Despacho / Facturación SUNAT):* Entrada: Emitir comprobante electrónico $\to$ Salida: XML UBL 2.1 firmado y enviado al cliente y departamento de facturación.
-   - *Caso CN-2.1 (Valor Límite Inferior — Stock Suficiente):* Entrada: Solicitud de compra por cantidad inferior o igual al stock disponible ($Q \le \text{Stock}$) $\to$ Salida: Pedido registrado con estatus `APROBADO / CONFIRMADO` (HTTP 201).
-   - *Caso CN-2.2 (Valor Límite Superior — Exceso de Stock / Límite):* Entrada: Solicitud de compra por monto/cantidad superior al límite disponible ($Q > \text{Stock}$) $\to$ Salida: Transacción bloqueada preventivamente con estado `HTTP 409 Conflict` (`INSUFFICIENT_STOCK`), evitando sobreventa.
+   - *Caso CN-2.1 (Valor Límite Inferior - Stock Suficiente):* Entrada: Solicitud de compra por cantidad inferior o igual al stock disponible ($Q \le \text{Stock}$) $\to$ Salida: Pedido registrado con estatus `APROBADO / CONFIRMADO` (HTTP 201).
+   - *Caso CN-2.2 (Valor Límite Superior - Exceso de Stock / Límite):* Entrada: Solicitud de compra por monto/cantidad superior al límite disponible ($Q > \text{Stock}$) $\to$ Salida: Transacción bloqueada preventivamente con estado `HTTP 409 Conflict` (`INSUFFICIENT_STOCK`), evitando sobreventa.
 3. **Pruebas de Caja Blanca (Prueba de la Ruta Básica y Grafo de Flujo de Control):**
    - Inspecciona las funciones internas representando las **instrucciones procedurales como Nodos (círculos)** y los **enlaces de decisión como Aristas (flechas)**, garantizando que cada sentencia y rama se ejecute al menos una vez.
    - En la función crítica `verifySignature()` de `paymentWebhook.controller.ts` (Nodos 1 al 8):
-     - *Ruta 1 (Ruta más corta — Secreto ausente):* `Nodo 1 (Inicio) -> Nodo 2 (Falta Secret) -> Nodo 8 (Throw Error)` [3 nodos].
+     - *Ruta 1 (Ruta más corta - Secreto ausente):* `Nodo 1 (Inicio) -> Nodo 2 (Falta Secret) -> Nodo 8 (Throw Error)` [3 nodos].
      - *Ruta 2 (Firma malformada no-hexadecimal):* `1 -> 2 -> 3 (Regex 64-hex falla) -> 8 (HTTP 401 INVALID_SIGNATURE)` [4 nodos].
-     - *Ruta 3 (Ataque Replay — Timestamp expirado > 5 min):* `1 -> 2 -> 3 -> 4 -> 5 (Ventana > 300s) -> 8 (HTTP 401 SIGNATURE_EXPIRED)` [6 nodos].
-     - *Ruta 4 (Ruta más larga — Flujo Criptográfico Exitoso):* `1 -> 2 -> 3 -> 4 -> 5 -> 6 (Cálculo HMAC-SHA256) -> 7 (crypto.timingSafeEqual OK) -> 8 (Retorno exitoso)` [8 nodos].
+     - *Ruta 3 (Ataque Replay - Timestamp expirado > 5 min):* `1 -> 2 -> 3 -> 4 -> 5 (Ventana > 300s) -> 8 (HTTP 401 SIGNATURE_EXPIRED)` [6 nodos].
+     - *Ruta 4 (Ruta más larga - Flujo Criptográfico Exitoso):* `1 -> 2 -> 3 -> 4 -> 5 -> 6 (Cálculo HMAC-SHA256) -> 7 (crypto.timingSafeEqual OK) -> 8 (Retorno exitoso)` [8 nodos].
    - Todas las rutas independientes ($V(G) = 4 \le 4$) están cubiertas al 100% en `paymentWebhook.hardening.test.ts` y `security.test.ts`.
 
 #### 5.3.5 Tabla Síntesis de Mantenibilidad
@@ -890,13 +890,13 @@ Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (2016). *Site reliability engi
 
 Grafana Labs. (2024). *k6 documentation: Modern load testing for engineering teams*. https://grafana.com/docs/k6/latest/
 
-International Organization for Standardization. (2001). *Software engineering — Product quality (Part 1: Quality model; Part 2: External metrics; Part 3: Internal metrics; Part 4: Quality in use metrics)* (ISO/IEC Standard No. 9126).
+International Organization for Standardization. (2001). *Software engineering - Product quality (Part 1: Quality model; Part 2: External metrics; Part 3: Internal metrics; Part 4: Quality in use metrics)* (ISO/IEC Standard No. 9126).
 
-International Organization for Standardization. (2015). *Sistemas de gestión de la calidad — Requisitos & ISO 9000-3 Directrices para la aplicación de ISO 9001 al desarrollo, suministro y mantenimiento de software* (ISO Standard No. 9001:2015).
+International Organization for Standardization. (2015). *Sistemas de gestión de la calidad - Requisitos & ISO 9000-3 Directrices para la aplicación de ISO 9001 al desarrollo, suministro y mantenimiento de software* (ISO Standard No. 9001:2015).
 
-International Organization for Standardization. (2021). *Software and systems engineering — Software testing (Parts 1-4)* (ISO/IEC/IEEE Standard No. 29119).
+International Organization for Standardization. (2021). *Software and systems engineering - Software testing (Parts 1-4)* (ISO/IEC/IEEE Standard No. 29119).
 
-International Organization for Standardization. (2023). *Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — Product quality model* (ISO/IEC Standard No. 25010:2023).
+International Organization for Standardization. (2023). *Systems and software engineering (Systems and software Quality Requirements and Evaluation (SQuaRE)) Product quality model* (ISO/IEC Standard No. 25010:2023).
 
 Lafuente, J. (2000). *Tiempos de respuesta y límites internacionales de espera en aplicaciones web (5s / 10s / 30s)*. Ediciones de Ingeniería Web.
 
@@ -912,7 +912,7 @@ PostgreSQL Global Development Group. (2024). *PostgreSQL 16.4 documentation: Con
 
 Rescorla, E. (2018). *The Transport Layer Security (TLS) Protocol Version 1.3* (RFC 8446). Internet Engineering Task Force (IETF). https://doi.org/10.17487/RFC8446
 
-Superintendencia Nacional de Aduanas y de Administración Tributaria. (2024). *Manual del Sistema de Emisión Electrónica CPE — Estándar UBL 2.1*. SUNAT.
+Superintendencia Nacional de Aduanas y de Administración Tributaria. (2024). *Manual del Sistema de Emisión Electrónica CPE - Estándar UBL 2.1*. SUNAT.
 
 Wiggins, A. (2017). *The Twelve-Factor App*. https://12factor.net/
 
@@ -984,7 +984,7 @@ try:
     from apa7_formatter import format_docx_apa7
     np, nt = format_docx_apa7(
         OUT_DOCX,
-        running_head="CONTINUACIÓN SEMANAS 14 Y 15: CALIDAD ISO/IEC 25010 — LEOFIT",
+        running_head="CONTINUACIÓN SEMANAS 14 Y 15: CALIDAD ISO/IEC 25010 - LEOFIT",
         rebuild_cover=True,
         title="INFORME ACUMULATIVO DEL PROYECTO INTEGRADOR: CONTINUACIÓN SEMANAS 14 Y 15",
         subtitle="Evaluación Cuantitativa de Rendimiento, Flexibilidad y Mantenibilidad bajo ISO/IEC 25010:2023 para el Sistema Multicanal LeoFit",

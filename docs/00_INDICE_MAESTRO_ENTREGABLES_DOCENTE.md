@@ -1,5 +1,5 @@
 # GUÍA Y MAPA DE ENTREGABLES ACADÉMICOS PARA EL DOCENTE EVALUADOR
-## Curso Integrador II: Software (100000S12F) — Ciclo 2026-I
+## Curso Integrador II: Software (100000S12F) - Ciclo 2026-I
 **Docente Asesor:** **Ing. Enrique Lee Huamani Uriarte**  
 **Equipo de Ingeniería (Grupo 01):** Lady Loayza, Víctor Cárdenas, Harley Roman, Jim Dávila, Daniel Rojas  
 **Organización y Repositorio:** [`Leofit-Solutions-Grupo01/leofit-pedidos-sistema`](https://github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema)  

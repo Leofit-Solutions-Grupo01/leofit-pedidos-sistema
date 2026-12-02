@@ -111,7 +111,7 @@ def generate_chart_01_radar():
     )
     fig.text(
         0.5, 0.935,
-        "Perfil consolidado de las 9 características de calidad de producto — LeoFit Solutions (Grupo 01)",
+        "Perfil consolidado de las 9 características de calidad de producto - LeoFit Solutions (Grupo 01)",
         ha='center', fontsize=10, color=SLATE
     )
 
@@ -204,7 +204,7 @@ def generate_chart_02_percentiles():
 
 
 # ==============================================================================
-# GRÁFICO 3: LATENCY BAND CHART (Soak Test 60 min — Ausencia de Memory Leaks)
+# GRÁFICO 3: LATENCY BAND CHART (Soak Test 60 min - Ausencia de Memory Leaks)
 # ==============================================================================
 def generate_chart_03_latency_band():
     np.random.seed(42)
@@ -239,7 +239,7 @@ def generate_chart_03_latency_band():
 
     ax.set_title(
         "SERIE TEMPORAL DE LATENCIA (BANDAS p50 / p95 / p99) · PRUEBA DE RESISTENCIA (SOAK TEST)\n"
-        "Ejecución Continua de 60 Minutos a Carga Nominal (10 VU) — Estabilidad Temporal y Memoria",
+        "Ejecución Continua de 60 Minutos a Carga Nominal (10 VU) - Estabilidad Temporal y Memoria",
         fontsize=11.2, weight='bold', color=NAVY, pad=40
     )
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, 1.13), ncol=3, frameon=True,
@@ -300,7 +300,7 @@ def generate_chart_04_saturation():
 
 
 # ==============================================================================
-# GRÁFICO 5: MANTENIBILIDAD — COMPLEJIDAD CICLOMÁTICA McCABE (Sin colisiones)
+# GRÁFICO 5: MANTENIBILIDAD - COMPLEJIDAD CICLOMÁTICA McCABE (Sin colisiones)
 # ==============================================================================
 def generate_chart_05_cyclomatic_complexity():
     modules = [
@@ -346,7 +346,7 @@ def generate_chart_05_cyclomatic_complexity():
 
     ax.set_title(
         "EVALUACIÓN DE MANTENIBILIDAD · COMPLEJIDAD CICLOMÁTICA DE McCABE\n"
-        "Auditoría Estática por Módulo Backend (Clean Architecture — Umbral Crítico M ≤ 10)",
+        "Auditoría Estática por Módulo Backend (Clean Architecture - Umbral Crítico M ≤ 10)",
         fontsize=11.3, weight='bold', color=NAVY, pad=36
     )
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, 1.11), ncol=3, frameon=True,
@@ -415,7 +415,7 @@ def generate_chart_06_coverage_layers():
 
 
 # ==============================================================================
-# GRÁFICO 7 (NUEVO — SEMANA 16): MONITOREO 24H DISPONIBILIDAD (DIS-01: 99.93%)
+# GRÁFICO 7 (NUEVO - SEMANA 16): MONITOREO 24H DISPONIBILIDAD (DIS-01: 99.93%)
 # ==============================================================================
 def generate_chart_07_disponibilidad_s16():
     np.random.seed(16)
@@ -471,7 +471,7 @@ def generate_chart_07_disponibilidad_s16():
     ax2.set_xlim(0, 24)
     ax2.set_xticks(np.arange(0, 25, 2))
     ax2.set_xticklabels([f"{h:02d}:00" for h in range(0, 25, 2)], fontsize=9, color=NAVY)
-    ax2.set_xlabel('Ventana de Monitoreo Continuo 24 Horas (UTC-5, Lima, Perú — 1 sonda/min = 1,440 sondas)',
+    ax2.set_xlabel('Ventana de Monitoreo Continuo 24 Horas (UTC-5, Lima, Perú - 1 sonda/min = 1,440 sondas)',
                    fontsize=9.8, weight='bold', color=NAVY, labelpad=8)
     ax2.grid(axis='x', linestyle=':', alpha=0.6)
     ax2.spines['top'].set_visible(False)
@@ -491,7 +491,7 @@ def generate_chart_07_disponibilidad_s16():
 
 
 # ==============================================================================
-# GRÁFICO 8 (NUEVO — SEMANA 16): TOLERANCIA A FALLOS (FAL-01 Y FAL-02)
+# GRÁFICO 8 (NUEVO - SEMANA 16): TOLERANCIA A FALLOS (FAL-01 Y FAL-02)
 # ==============================================================================
 def generate_chart_08_tolerancia_fallos_s16():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.6), facecolor='#FFFFFF')
@@ -565,7 +565,7 @@ def generate_chart_08_tolerancia_fallos_s16():
 
 
 # ==============================================================================
-# GRÁFICO 9 (NUEVO — SEMANA 16): SIMULACRO DRP REC-01 (RTO 3.2s/12s y RPO 0s)
+# GRÁFICO 9 (NUEVO - SEMANA 16): SIMULACRO DRP REC-01 (RTO 3.2s/12s y RPO 0s)
 # ==============================================================================
 def generate_chart_09_drp_rto_rpo():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 5.4), facecolor='#FFFFFF')
@@ -630,7 +630,7 @@ def generate_chart_09_drp_rto_rpo():
 
 
 # ==============================================================================
-# GRÁFICO 10 (NUEVO — SEMANAS 17–18): VALIDACIÓN ANTES VS DESPUÉS (RELEASE v2.4.0)
+# GRÁFICO 10 (NUEVO - SEMANAS 17–18): VALIDACIÓN ANTES VS DESPUÉS (RELEASE v2.4.0)
 # ==============================================================================
 def generate_chart_10_mejoras_v240():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 5.4), facecolor='#FFFFFF')

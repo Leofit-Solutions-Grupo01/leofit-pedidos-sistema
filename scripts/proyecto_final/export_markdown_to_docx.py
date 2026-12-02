@@ -218,7 +218,7 @@ DOCUMENTS = [
     {
         "id": "DOC-COMP-001",
         "title": "Compendio General de Anexos Técnicos y Arquitectura Oficial",
-        "subtitle": "Índice Maestro de Especificaciones de Ingeniería — Proyecto LeoFit",
+        "subtitle": "Índice Maestro de Especificaciones de Ingeniería - Proyecto LeoFit",
         "src": os.path.join(PROYECTO_FINAL_DIR, "01_ANEXOS_TECNICOS", "README.md"),
         "html_dest": os.path.join(HTML_DIR, "COMPENDIO_ANEXOS_TECNICOS_LEOFIT.html"),
         "docx_dest": os.path.join(DOCX_DIR, "COMPENDIO_ANEXOS_TECNICOS_LEOFIT.docx"),
@@ -532,7 +532,7 @@ def insert_apa7_title_page(doc, doc_info):
     r_c2.font.size = Pt(8.5)
     r_c2.font.bold = True
     r_c2.font.color.rgb = RGBColor(71, 85, 105)
-    r_c3 = p01.add_run("Sección 35374 — Ciclo 2026-I")
+    r_c3 = p01.add_run("Sección 35374 - Ciclo 2026-I")
     r_c3.font.name = "Calibri"
     r_c3.font.size = Pt(8)
     r_c3.font.color.rgb = RGBColor(100, 116, 139)
@@ -594,7 +594,7 @@ def insert_apa7_title_page(doc, doc_info):
     p_sp2.paragraph_format.space_after = Pt(0)
 
     # --- 5. OVERTITLE (NOMBRE DEL PROYECTO) ---
-    p_over = p_first.insert_paragraph_before("SISTEMA DE GESTIÓN DE PEDIDOS MULTICANAL — LEOFIT SOLUTIONS")
+    p_over = p_first.insert_paragraph_before("SISTEMA DE GESTIÓN DE PEDIDOS MULTICANAL - LEOFIT SOLUTIONS")
     p_over.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_over.paragraph_format.space_before = Pt(0)
     p_over.paragraph_format.space_after = Pt(6)
@@ -655,20 +655,20 @@ def insert_apa7_title_page(doc, doc_info):
         (
             [("AUTORES / GRUPO 01", True, 7.5, RGBColor(100, 116, 139)),
              ("Equipo de Ingeniería de Software", True, 9, RGBColor(15, 23, 42)),
-             ("Facultad de Ingeniería — UTP", False, 8, RGBColor(100, 116, 139))],
+             ("Facultad de Ingeniería - UTP", False, 8, RGBColor(100, 116, 139))],
             [("INTEGRANTES Y ROLES ASIGNADOS:", True, 7.5, RGBColor(100, 116, 139)),
-             ("• Lady Luz Loayza Rodríguez — Scrum Master & DevSecOps Lead\n"
-              "• Víctor Leandro Cárdenas Fernández — Product Owner & DBA Lead\n"
-              "• Harley Anthony Roman Delgado — Frontend Lead & UI/UX Specialist\n"
-              "• Jim Alessandro Dávila Morales — QA Lead & Backend Developer\n"
-              "• Daniel Enrique Rojas Sánchez — Business Analyst & Cloud DevOps", False, 8.5, RGBColor(30, 41, 59))]
+             ("• Lady Luz Loayza Rodríguez - Scrum Master & DevSecOps Lead\n"
+              "• Víctor Leandro Cárdenas Fernández - Product Owner & DBA Lead\n"
+              "• Harley Anthony Roman Delgado - Frontend Lead & UI/UX Specialist\n"
+              "• Jim Alessandro Dávila Morales - QA Lead & Backend Developer\n"
+              "• Daniel Enrique Rojas Sánchez - Business Analyst & Cloud DevOps", False, 8.5, RGBColor(30, 41, 59))]
         ),
         (
             [("DOCENTE ASESOR EVALUADOR", True, 7.5, RGBColor(100, 116, 139)),
              ("Ing. Enrique Lee Huamani Uriarte", True, 9, RGBColor(15, 23, 42)),
              ("Docente Titular del Curso", False, 8, RGBColor(100, 116, 139))],
             [("INFORMACIÓN ACADÉMICA Y TÉCNICA:", True, 7.5, RGBColor(100, 116, 139)),
-             (f"• Asignatura: Curso Integrador II — Sistemas de Información (100000S12F)\n"
+             (f"• Asignatura: Curso Integrador II - Sistemas de Información (100000S12F)\n"
               f"• Código Documental: {doc_info['id']} | Versión Evaluada: {doc_info['version']}\n"
               f"• Tipo de Documento: {doc_info.get('doc_type', 'Especificación Técnica')}", False, 8.5, RGBColor(30, 41, 59))]
         ),
@@ -719,7 +719,7 @@ def insert_apa7_title_page(doc, doc_info):
     p_sp4.paragraph_format.space_after = Pt(0)
 
     # --- 12. FECHA Y CIUDAD ---
-    p_city = p_first.insert_paragraph_before("Lima, Perú  —  Noviembre de 2026")
+    p_city = p_first.insert_paragraph_before("Lima, Perú - Noviembre de 2026")
     p_city.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p_city.paragraph_format.space_before = Pt(0)
     p_city.paragraph_format.space_after = Pt(2)
@@ -1148,7 +1148,7 @@ def polish_apa7_document_elements(doc, doc_info):
 
 def main():
     print("======================================================================")
-    print("COMPILADOR MAESTRO APA 7ma EDICIÓN — ENTREGABLES OFICIALES UTP")
+    print("COMPILADOR MAESTRO APA 7ma EDICIÓN - ENTREGABLES OFICIALES UTP")
     print("======================================================================")
     print(f"Directorio HTML: {HTML_DIR}")
     print(f"Directorio DOCX: {DOCX_DIR}")

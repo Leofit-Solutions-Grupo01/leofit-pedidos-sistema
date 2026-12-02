@@ -1,7 +1,7 @@
 # HOJA OFICIAL DE ENTREGA ACADÉMICA Y ENLACES DEL PROYECTO FINAL (SEMANA 18)
-## Universidad Tecnológica del Perú (UTP) — Ciclo 2026-I
-### Curso Integrador II: Software (100000S12F) — Sección 35374 (Turno Noche)
-**Evaluación:** PROYECTO FINAL (PROY) — Sustentación y Auditoría Técnica de Arquitectura (Sesión Lunes — Semana 18)  
+## Universidad Tecnológica del Perú (UTP) - Ciclo 2026-I
+### Curso Integrador II: Software (100000S12F) - Sección 35374 (Turno Noche)
+**Evaluación:** PROYECTO FINAL (PROY) (Sustentación y Auditoría Técnica de Arquitectura (Sesión Lunes) Semana 18) 
 **Docente Asesor:** **Ing. Enrique Lee Huamani Uriarte**  
 
 ---
@@ -18,7 +18,7 @@
 
 * **Empresa Beneficiaria:** **LeoFit Confecciones y Diseños Deportivos S.A.C.** (RUC: **`20608912345`**)  
 * **Ubicación Comercial:** Jr. Gamarra 1230, Galería El Rey de Gamarra, Stand 304, La Victoria, Lima, Perú.  
-* **Versión Oficial Evaluada:** Release `v2.4.0` (Rama `main` en GitHub — Cierre de Unidad 4 y Sustentación Final).  
+* **Versión Oficial Evaluada:** Release `v2.4.0` (Rama `main` en GitHub - Cierre de Unidad 4 y Sustentación Final). 
 
 ---
 

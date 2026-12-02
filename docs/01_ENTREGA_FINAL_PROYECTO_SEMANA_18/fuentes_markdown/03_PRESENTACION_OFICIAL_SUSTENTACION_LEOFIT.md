@@ -1,4 +1,4 @@
-# LeoFit Solutions — Presentación Oficial de Sustentación Final de Ingeniería
+# LeoFit Solutions - Presentación Oficial de Sustentación Final de Ingeniería
 ## Sistema de Gestión de Pedidos y Control de Inventario Multicanal (Ciclo 2026-I)
 **Asignatura:** Curso Integrador II: Software (100000S12F) · **Docente Asesor:** Ing. Enrique Lee Huamani Uriarte  
 **Equipo de Ingeniería:** Grupo 01 (Lady Loayza, Victor Cardenas, Harley Roman, Jim Davila, Daniel Rojas)  
