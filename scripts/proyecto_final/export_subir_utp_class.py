@@ -7,7 +7,7 @@
              2. 02_INFORME_CONTINUACION_S14_S15_LEOFIT_GRUPO01.docx (Plantilla Editable Estudiantes APF1+APF2+APF3+U4)
              3. 03_INFORME_FINAL_SEMANA16_CIERRE_UNIDAD4_LEOFIT_GRUPO01.docx (Plantilla Acumulativa S16 y Cierre U4)
              4. 04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT_GRUPO01.xlsx (Dashboard Auditoria y Trazabilidad)
-             5. 05_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT_GRUPO01.pptx (Presentacion Sustentacion 25 Slides)
+             5. 05_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT_GRUPO01.pptx (Presentacion Visual-First 24 Slides)
 @project LeoFit Pedidos Sistema (UTP - Curso Integrador II)
 @author Grupo 01 - UTP
 """
@@ -34,7 +34,7 @@ exports = [
     ("02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx", "02_INFORME_CONTINUACION_S14_S15_LEOFIT_GRUPO01.docx", "WORD PLANTILLA S14-S15"),
     ("02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx", "03_INFORME_FINAL_SEMANA16_CIERRE_UNIDAD4_LEOFIT_GRUPO01.docx", "WORD PLANTILLA S16 CIERRE U4"),
     ("04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT.xlsx", "04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT_GRUPO01.xlsx", "EXCEL AUDITORIA Y TRAZABILIDAD"),
-    ("03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.pptx", "05_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT_GRUPO01.pptx", "PPTX SUSTENTACION 25 SLIDES"),
+    ("03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.pptx", "05_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT_GRUPO01.pptx", "PPTX VISUAL-FIRST 24 SLIDES"),
 ]
 
 for idx, (src_name, dst_name, label) in enumerate(exports, 1):
@@ -87,11 +87,12 @@ para subir a la plataforma UTP+ Class / Canvas (sin duplicados de PDF):
 
 [04] 04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT_GRUPO01.xlsx  (Excel)
      * Libro maestro de auditoria con 7 pestanas actualizado a 206 pruebas
-       automatizadas (125 Jest + 69 Vitest), Release v2.4.0 y resultados S16.
+       automatizadas (126 Jest + 80 Vitest/axe-core), Release v2.4.0 y resultados S16.
 
 [05] 05_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT_GRUPO01.pptx  (PowerPoint)
-     * Presentacion ejecutiva de 25 diapositivas widescreen 16:9 con notas de
-       orador completas, 206 pruebas y resultados reales de Semana 16 (Slide 19).
+     * Presentacion ejecutiva Visual-First de 24 diapositivas widescreen 16:9
+       (21 laminas con diagramas/graficos 300 DPI y capturas reales en vivo),
+       notas de orador 24/24, flujos E2E de las 6 secciones y Release v2.4.0.
 
 --------------------------------------------------------------------------------
 2. PRIORIDAD DE SUBIDA SEGUN CASILLAS HABILITADAS EN UTP+ CLASS:
