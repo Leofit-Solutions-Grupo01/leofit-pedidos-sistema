@@ -24,14 +24,14 @@ EQUIPO DE INGENIERIA (GRUPO 01):
 METRICAS Y PARAMETROS DEL PROYECTO:  
 - Empresa Beneficiaria: LeoFit Confecciones S.A.C.
 - Docente Asesor: Ing. Enrique Lee Huamani Uriarte
-- Bateria QA: 194 Pruebas Automatizadas (125 BE + 69 FE, 100% OK)
+- Bateria QA: 206 Pruebas Automatizadas (126 BE + 80 FE, 100% OK)
 - Base de Datos: PostgreSQL 16 (BCNF / ACID / Lima)
 - Despliegue: Render Docker API + GitHub Pages CDN
 - ISO 25010: Rendimiento (p95 280ms), Mantenibilidad y HA
 
 > **Notas del Orador:**  
 > NOTAS DEL ORADOR (SLIDE 1 - PORTADA):  
-> Buenas noches estimado docente asesor Ing. Enrique Lee Huamani y miembros del jurado evaluador. Hoy el Grupo 01 tiene el agrado de presentar la sustentacion final del proyecto LeoFit Solutions, un sistema de gestion de pedidos, facturacion electronica y despacho multicanal desarrollado para la empresa LeoFit Confecciones y Diseños Deportivos S.A.C. Esta presentacion sintetiza el rigor de ingenieria, las decisiones de arquitectura (ADRs), el cumplimiento normativo SUNAT, la integracion criptografica con pasarelas de pago y las 194 pruebas automatizadas que certifican la calidad del software.  
+> Buenas noches estimado docente asesor Ing. Enrique Lee Huamani y miembros del jurado evaluador. Hoy el Grupo 01 tiene el agrado de presentar la sustentacion final del proyecto LeoFit Solutions, un sistema de gestion de pedidos, facturacion electronica y despacho multicanal desarrollado para la empresa LeoFit Confecciones y Diseños Deportivos S.A.C. Esta presentacion sintetiza el rigor de ingenieria, las decisiones de arquitectura (ADRs), el cumplimiento normativo SUNAT, la integracion criptografica con pasarelas de pago y las 206 pruebas automatizadas que certifican la calidad del software.  
 
 ---
 
@@ -458,7 +458,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 - Estructura Cuatripartita de la Norma ISO 9126:
   * ISO 9126-1: Modelo de calidad (interna, externa y en uso).  
   * ISO 9126-2 (Metricas Externas - Runtime): Cobertura 100%, Tiempo analisis 8.5m, Exito causas 100%, Confiabilidad 100% (p95=480ms, 0% fallas k6).  
-  * ISO 9126-3 (Metricas Internas - Estatico): Completitud 100%, Suficiencia de pruebas 129% (194 tests), UI evidente 100%, McCabe 1-3, Trazabilidad 100%.  
+  * ISO 9126-3 (Metricas Internas - Estatico): Completitud 100%, Suficiencia de pruebas 129% (206 tests), UI evidente 100%, McCabe 1-3, Trazabilidad 100%.  
   * ISO 9126-4 (Calidad en Uso): Efectividad 100%, Productividad 8.2x (38.2s vs 310s), Dano Economico S/ 0.00, SUS 88.5/100.  
   
 - Formulacion Matematica de Clase:
@@ -467,7 +467,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
     (A = 0 funciones deficientes | B = 10 funciones requeridas)  
   * Madurez de Fiabilidad (Diapo 19):  
     X = A / B = 194 / 194 = 1.0 (100% de madurez)  
-    (A = 194 pruebas aprobadas | B = 194 pruebas requeridas)  
+    (A = 206 pruebas aprobadas | B = 206 pruebas requeridas)  
 
 ### Las 6 Caracteristicas ISO 9126 vs ISO 25010:2023
 
@@ -487,7 +487,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 > **Notas del Orador:**  
 > NOTAS DEL ORADOR (SLIDE 14 - MARCO DE CALIDAD ISO 9126):  
-> Iniciamos el bloque de calidad fundamentando la evolucion teorica desde la norma ISO/IEC 9126. El docente explico en clase que la ISO 9126 se divide en 4 partes fundamentales: la parte 1 con el modelo conceptual de 6 caracteristicas maestras y 27 subcaracteristicas; la parte 2 de metricas externas en ejecucion, cuyos 3 objetivos son validar cumplimiento externo, predecir calidad en uso y describir respuesta ante requisitos, logrando 100% de cobertura y 8.5 minutos en diagnostico; la parte 3 de metricas internas estaticas de codigo sin ejecucion, midiendo completitud (100%), suficiencia de pruebas (129% con 194 tests) y complejidad McCabe de 1 a 3; y la parte 4 para calidad en uso en produccion, abarcando efectividad, productividad, seguridad física y económica con S/ 0.00 de daño, y satisfaccion SUS. En LeoFit aplicamos rigurosamente las formulas de la clase: en adecuacion de la diapositiva 17, X = 1 - (A/B) alcanza 1.0 (100%) al cumplir los 10 requisitos funcionales; y en madurez de la diapositiva 19, X = A/B logra 194 pruebas aprobadas sobre 194 requeridas sin defectos abiertos. Mostramos ademas la genealogia hacia la ISO/IEC 25010:2023 vigente con sus 9 caracteristicas.  
+> Iniciamos el bloque de calidad fundamentando la evolucion teorica desde la norma ISO/IEC 9126. El docente explico en clase que la ISO 9126 se divide en 4 partes fundamentales: la parte 1 con el modelo conceptual de 6 caracteristicas maestras y 27 subcaracteristicas; la parte 2 de metricas externas en ejecucion, cuyos 3 objetivos son validar cumplimiento externo, predecir calidad en uso y describir respuesta ante requisitos, logrando 100% de cobertura y 8.5 minutos en diagnostico; la parte 3 de metricas internas estaticas de codigo sin ejecucion, midiendo completitud (100%), suficiencia de pruebas (129% con 206 tests) y complejidad McCabe de 1 a 3; y la parte 4 para calidad en uso en produccion, abarcando efectividad, productividad, seguridad física y económica con S/ 0.00 de daño, y satisfaccion SUS. En LeoFit aplicamos rigurosamente las formulas de la clase: en adecuacion de la diapositiva 17, X = 1 - (A/B) alcanza 1.0 (100%) al cumplir los 10 requisitos funcionales; y en madurez de la diapositiva 19, X = A/B logra 206 pruebas aprobadas sobre 194 requeridas sin defectos abiertos. Mostramos ademas la genealogia hacia la ISO/IEC 25010:2023 vigente con sus 9 caracteristicas.  
 
 ---
 
@@ -680,13 +680,13 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 ## Diapositiva 20
 ### 11. TESTING Y CALIDAD (QA)
 
-### Testing ISO/IEC/IEEE 29119: Caja Negra, Ruta Basica y 194 Pruebas
+### Testing ISO/IEC/IEEE 29119: Caja Negra, Ruta Basica y 206 Pruebas
 
 ### LeoFit Solutions - Grupo 01 | UTP Curso Integrador II
 
 ### Sustentacion Semana 18
 
-### 194 TESTS APROBADOS (100% OK)
+### 206 TESTS APROBADOS (100% OK)
 
 ### ISO 29119 (4 PARTES / 3 CAPAS / 12 PLANTILLAS) - CERO FALLOS
 
@@ -699,7 +699,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 > **Notas del Orador:**  
 > NOTAS DEL ORADOR (SLIDE 20 - TESTING ISO 29119, METRICAS S28 Y CAJA NEGRA/BLANCA S29):  
-> Nuestro proceso de testing aplica integralmente las Sesiones 27, 28 y 29 del curso. Bajo el estandar ISO/IEC/IEEE 29119 estructuramos las 4 partes, el modelo de 3 capas y las 12 plantillas oficiales. En metricas de la Sesion 28, validamos las 8 caracteristicas IEEE 830 en requerimientos, obtuvimos 10 sobre 10 en pesos de exito de implementacion, y superamos los limites internacionales de espera web de Lafuente (2000): contenido visible en 0.42 segundos frente al limite de 5 segundos, y legible en 0.85 segundos frente al limite de 10 segundos. Finalmente, ejecutamos las 6 etapas bottom-top de la Sesion 29 combinando pruebas de Caja Negra sobre limites de aprobacion y stock con pruebas de Caja Blanca mediante el metodo de la Ruta Basica, logrando 194 pruebas automatizadas con 100% de exito.  
+> Nuestro proceso de testing aplica integralmente las Sesiones 27, 28 y 29 del curso. Bajo el estandar ISO/IEC/IEEE 29119 estructuramos las 4 partes, el modelo de 3 capas y las 12 plantillas oficiales. En metricas de la Sesion 28, validamos las 8 caracteristicas IEEE 830 en requerimientos, obtuvimos 10 sobre 10 en pesos de exito de implementacion, y superamos los limites internacionales de espera web de Lafuente (2000): contenido visible en 0.42 segundos frente al limite de 5 segundos, y legible en 0.85 segundos frente al limite de 10 segundos. Finalmente, ejecutamos las 6 etapas bottom-top de la Sesion 29 combinando pruebas de Caja Negra sobre limites de aprobacion y stock con pruebas de Caja Blanca mediante el metodo de la Ruta Basica, logrando 206 pruebas automatizadas con 100% de exito.  
 
 ---
 
@@ -788,7 +788,7 @@ PREGUNTA DEL JURADO              | DOCUMENTO TECNICO | EVIDENCIA EN CODIGO (`rut
 2. Maquetacion 100% AWS?         | Anexo ADR-002     | culqi.ts:57 / nubefact.service.ts:1   | LISTO  
 3. Cumplimiento Normativo SUNAT? | Anexo DOC-SUNAT   | nubefact.service.ts:171 / 008_inv.ts  | LISTO  
 4. Pagos reales o simulados?     | Anexo DOC-PAY     | culqi.ts:85 / paymentWebhook.ts:61    | LISTO  
-5. Arquitectura del Repositorio? | Anexo DOC-ARCH    | backend/src/ / 194 tests unitarios    | LISTO  
+5. Arquitectura del Repositorio? | Anexo DOC-ARCH    | backend/src/ / 206 tests unitarios    | LISTO  
   
 SINTESIS DEFENSIBLE:  
 - Cada afirmacion técnica del equipo está respaldada por una linea verificable en el repositorio.
@@ -821,7 +821,7 @@ SINTESIS DEFENSIBLE:
 ### Aportes Formativos de Ingenieria de Software
 
 - Aplicacion Rigurosa de Estandares: Clean Architecture, ISO/IEC 25010, C4 Model y MADR para ADRs.
-- Cultura DevSecOps: 194 pruebas automatizadas en CI/CD, sanitizacion PII y escaneo de vulnerabilidades.
+- Cultura DevSecOps: 206 pruebas automatizadas en CI/CD, sanitizacion PII y escaneo de vulnerabilidades.
 - Enfoque Financiero Real: Demostracion de eficiencia de costos antes de sobre-arquitecturar en la nube.
 - Documentacion Defendible: Manuales tecnicos, diagramas compilados y matrices de trazabilidad auditables.
 

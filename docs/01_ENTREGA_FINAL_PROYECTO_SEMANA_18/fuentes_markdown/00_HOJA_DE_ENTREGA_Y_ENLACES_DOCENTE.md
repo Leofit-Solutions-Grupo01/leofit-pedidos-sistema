@@ -13,7 +13,7 @@
 | **1** | **Lady Luz Loayza Rodríguez** | **`U22221489`** | Scrum Master / DevSecOps Lead | Arquitectura Clean Architecture, CI/CD, Seguridad OWASP, TLS 1.3 y Criptografía AES-256-GCM |
 | **2** | **Víctor Leandro Cárdenas Fernández** | **`U19217414`** | Product Owner / DBA | Modelado relacional PostgreSQL 16 (BCNF), ACID y Bloqueo Pesimista anti-sobreventa |
 | **3** | **Harley Anthony Roman Delgado** | **`U21313032`** | Frontend Lead / UI-UX | PWA React 19 / Vite 6, Service Workers, WCAG 2.1 AA y Facturación Electrónica SUNAT |
-| **4** | **Jim Alessandro Dávila Morales** | **`U18206081`** | QA Engineer Lead / Backend | Automatización 194 pruebas (125 Jest + 69 Vitest), API REST y Validación de Esquemas Zod |
+| **4** | **Jim Alessandro Dávila Morales** | **`U18206081`** | QA Engineer Lead / Backend | Automatización 206 pruebas (126 Jest + 80 Vitest), API REST y Validación de Esquemas Zod |
 | **5** | **Daniel Enrique Rojas Sánchez** | **`U21214627`** | Business Analyst / Cloud DevOps | Despliegue Cloud en Render / GitHub Pages, Métricas k6 Percentiles y Simulación DRP |
 
 * **Empresa Beneficiaria:** **LeoFit Confecciones y Diseños Deportivos S.A.C.** (RUC: **`20608912345`**)  
@@ -26,7 +26,7 @@
 
 | Recurso Oficial | URL de Acceso Directo | Observación / Credenciales de Prueba |
 | :--- | :--- | :--- |
-| **Repositorio GitHub (Oficial)** | [**`github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema`**](https://github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema) | Código fuente íntegro, historial Git, 194 pruebas automáticas, scripts y documentación técnica. |
+| **Repositorio GitHub (Oficial)** | [**`github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema`**](https://github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema) | Código fuente íntegro, historial Git, 206 pruebas automáticas, scripts y documentación técnica. |
 | **Frontend Web PWA (Cloud Staging)** | [**`leofit-solutions-grupo01.github.io/leofit-pedidos-sistema/`**](https://leofit-solutions-grupo01.github.io/leofit-pedidos-sistema/) | Desplegado en **GitHub Pages Edge CDN** con soporte PWA Offline y Responsive Mobile. |
 | **Backend API REST (Render Cloud)** | [**`leofit-backend-api.onrender.com/api/health`**](https://leofit-backend-api.onrender.com/api/health) | API en **Render Cloud Platform** con conexión SSL a PostgreSQL 16 Cloud y TLS 1.3. |
 | **Documentación OpenAPI / Swagger** | [**`leofit-backend-api.onrender.com/api/docs`**](https://leofit-backend-api.onrender.com/api/docs) | Catálogo interactivo de endpoints REST con validación de esquemas Zod. |
@@ -44,7 +44,7 @@ Todos los documentos requeridos para la calificación de la entrega final y sust
 | N° | Entregable Oficial | Formato | Archivo en Repositorio | Descripción y Métricas Clave |
 | :-: | :--- | :---: | :--- | :--- |
 | **00** | **Hoja de Entrega y Enlaces** | DOCX / MD | [`00_HOJA_DE_ENTREGA_Y_ENLACES_DOCENTE.docx`](../00_HOJA_DE_ENTREGA_Y_ENLACES_DOCENTE.docx) | Hoja formal de presentación académica, credenciales, enlaces cloud y matriz de integrantes. |
-| **01** | **Informe General Final del Proyecto** | DOCX / PDF | [`01_INFORME_FINAL_LEOFIT.docx`](../01_INFORME_FINAL_LEOFIT.docx)<br>[`01_INFORME_FINAL_LEOFIT.pdf`](../versiones_pdf/01_INFORME_FINAL_LEOFIT.pdf) | Informe técnico acumulativo completo en APA 7ma Edición (19 capítulos, 6 gráficos 300 DPI). Consolida APF1+APF2+APF3, ISO 25010 S10-11 y toda la Unidad 4: S14 Rendimiento k6 (`p95=480 ms`) y Flexibilidad, S15 Mantenibilidad (`McCabe 1-3`, 194 tests, ISO 29119), S16 Confiabilidad (`SLI 99.93%`, Circuit Breaker `420 ms`, DRP `RTO 3.2 s / RPO 0 s`) y S17-S18 (`Release v2.4.0`). |
+| **01** | **Informe General Final del Proyecto** | DOCX / PDF | [`01_INFORME_FINAL_LEOFIT.docx`](../01_INFORME_FINAL_LEOFIT.docx)<br>[`01_INFORME_FINAL_LEOFIT.pdf`](../versiones_pdf/01_INFORME_FINAL_LEOFIT.pdf) | Informe técnico acumulativo completo en APA 7ma Edición (19 capítulos, 6 gráficos 300 DPI). Consolida APF1+APF2+APF3, ISO 25010 S10-11 y toda la Unidad 4: S14 Rendimiento k6 (`p95=480 ms`) y Flexibilidad, S15 Mantenibilidad (`McCabe 1-3`, 206 tests, ISO 29119), S16 Confiabilidad (`SLI 99.93%`, Circuit Breaker `420 ms`, DRP `RTO 3.2 s / RPO 0 s`) y S17-S18 (`Release v2.4.0`). |
 | **02** | **Informe Continuación Semanas 14-15** | DOCX / PDF / MD | [`02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx`](../02_INFORME_CONTINUACION_S14_S15_LEOFIT.docx)<br>[`02_INFORME_CONTINUACION_S14_S15_LEOFIT.pdf`](../versiones_pdf/02_INFORME_CONTINUACION_S14_S15_LEOFIT.pdf) | Plantilla editable para estudiantes (`APF1 + APF2 + APF3 + Unidad 4`) en APA 7: evaluación detallada de Rendimiento k6, Flexibilidad y Mantenibilidad (Semanas 14 y 15). |
 | **02B** | **Informe Final Semana 16 y Cierre Unidad 4** | DOCX / PDF / MD | [`02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx`](../02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx)<br>[`02_INFORME_CONTINUACION_S14_S16_LEOFIT.pdf`](../versiones_pdf/02_INFORME_CONTINUACION_S14_S16_LEOFIT.pdf) | Plantilla acumulativa oficial Semana 16 y cierre de Unidad 4 en APA 7: Confiabilidad `SLI 99.93%`, Tolerancia a Fallos (`FAL-01`/`FAL-02`), DRP (`REC-01` RTO 3.2 s / RPO 0 s), Incidentes (`INC-01`/`INC-02`) y Cierre `v2.4.0`. |
 | **03** | **Presentación Oficial Sustentación** | PPTX / HTML | [`03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.pptx`](../03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.pptx)<br>[`03_VISOR_WEB_PRESENTACION_SUSTENTACION.html`](../03_VISOR_WEB_PRESENTACION_SUSTENTACION.html) | Presentación ejecutiva de **25 diapositivas** en formato widescreen 16:9, diseño corporativo Navy/Cobalt/Terracotta WCAG AAA, gráficos científicos de 300 DPI y notas de orador integradas. |
@@ -71,7 +71,7 @@ Ubicados en [`anexos_tecnicos/`](../anexos_tecnicos/):
 
 ### 5. Resumen de Verificación y Calidad
 
-* **Pruebas Automatizadas:** 194 pruebas pasando al 100% (125 Backend Jest + 69 Frontend Vitest, cobertura global 94.8%).
+* **Pruebas Automatizadas:** 206 pruebas pasando al 100% (125 Backend Jest + 69 Frontend Vitest, cobertura global 94.8%).
 * **Confiabilidad y Continuidad DRP (Semana 16):** Disponibilidad empírica `SLI = 99.93%` (`1,439/1,440` sondas), Circuit Breaker `420 ms`, `RTO = 3.2 s` (`12 s` total) y `RPO = 0 s` (Neon PITR WAL).
 * **Auditoría Criptográfica:** 5/5 pruebas de seguridad aprobadas en `tests/security.test.ts` (TLS 1.3, AES-256-GCM, ECDHE X25519, mitigación BEAST/CRIME/POODLE/FREAK).
 * **Compilación de Código:** Cero errores y cero warnings TypeScript en backend y frontend.

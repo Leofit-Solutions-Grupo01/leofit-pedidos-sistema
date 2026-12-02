@@ -68,7 +68,7 @@ para subir a la plataforma UTP+ Class / Canvas (sin duplicados de PDF):
        toda la informacion de ambas plantillas de Unidad 4:
        - Semana 14: Rendimiento Grafana k6 (p95=480 ms < 700 ms, 45.6 TPS) y
          Flexibilidad (Adaptabilidad Twelve-Factor y Escalabilidad).
-       - Semana 15: Mantenibilidad (Clean Arch, McCabe 1-3, 194 tests, ISO 29119).
+       - Semana 15: Mantenibilidad (Clean Arch, McCabe 1-3, 206 tests, ISO 29119).
        - Semana 16: Confiabilidad (SLI 99.93%), Tolerancia a Fallos (Circuit
          Breaker 420 ms, PWA offline), DRP (RTO 3.2 s, RPO 0 s PITR WAL),
          Incidentes INC-01 / INC-02 y Cierre OBS-01..03 (Release v2.4.0).
@@ -86,12 +86,12 @@ para subir a la plataforma UTP+ Class / Canvas (sin duplicados de PDF):
        checklist final de entrega verificado.
 
 [04] 04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT_GRUPO01.xlsx  (Excel)
-     * Libro maestro de auditoria con 7 pestanas actualizado a 194 pruebas
+     * Libro maestro de auditoria con 7 pestanas actualizado a 206 pruebas
        automatizadas (125 Jest + 69 Vitest), Release v2.4.0 y resultados S16.
 
 [05] 05_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT_GRUPO01.pptx  (PowerPoint)
      * Presentacion ejecutiva de 25 diapositivas widescreen 16:9 con notas de
-       orador completas, 194 pruebas y resultados reales de Semana 16 (Slide 19).
+       orador completas, 206 pruebas y resultados reales de Semana 16 (Slide 19).
 
 --------------------------------------------------------------------------------
 2. PRIORIDAD DE SUBIDA SEGUN CASILLAS HABILITADAS EN UTP+ CLASS:

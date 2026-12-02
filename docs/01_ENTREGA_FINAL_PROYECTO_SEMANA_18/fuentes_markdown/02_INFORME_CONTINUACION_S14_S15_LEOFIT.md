@@ -48,7 +48,7 @@ El presente informe técnico acumulativo documenta la evaluación formal de cali
 
 En la **Semana 14**, se evaluó cuantitativamente la **Eficiencia de Desempeño (Performance Efficiency)** sobre la operación crítica `POST /api/orders` utilizando **Grafana k6** bajo las **Cuatro Señales Doradas de Google SRE** (Latencia, Tráfico, Errores y Saturación). Superando el uso de promedios simples, se midieron percentiles: mediana $p50$ de **120 ms**, percentil 95 ($p95$) de **280 ms** en línea base (1 VU) y **480 ms** en carga nominal (10 VU) con **0.0% de errores**, cumpliendo holgadamente el umbral contractual de SLA ($p95 < 700\text{ ms}$). En pruebas de estrés y spike (30 VU), se detectó latencia en la cola larga ($p99 = 1,820\text{ ms}$) causada por el RTT hacia la base de datos Neon (EE. UU.), lo que motivó la optimización de índices B-Tree en PostgreSQL (-64.2% costo `EXPLAIN ANALYZE`) y la justificación de migración a AWS RDS Multi-AZ (ADR-002). En **Flexibilidad (ISO/IEC 25010:2023 — Flexibility)**, se sustentaron formalmente la **Adaptabilidad** multi-entorno (Clean Architecture, Twelve-Factor App) y la **Escalabilidad** elástica con patrones de resiliencia avanzada: **Circuit Breaker**, **Bulkhead**, **Retry con Exponential Backoff y Jitter**, **Rate Limiting / Load Shedding** y **Observabilidad**.
 
-En la **Semana 15**, se auditó la **Mantenibilidad (Maintainability)** bajo métricas objetivas: **Modularidad** con arquitectura limpia y dirección estricta de dependencias (Dominio <- Aplicación <- Infraestructura); **Reusabilidad** mediante middlewares transversales (RBAC `requireRole`, Idempotencia RFC 8785 y generador de PDF); **Modificabilidad** comprobada mediante el cambio real de regla de negocio CHG-01 en `order.service.ts` con un **radio de impacto (blast radius) mínimo** (2 archivos tocados, 0 en controladores, 0 en BD); y **Testabilidad** orientada a TDD con **complejidad ciclomática baja (1 a 3 por método)** y una batería automatizada de **194 pruebas (125 Backend y 69 Frontend)** con 100% de éxito en CI/CD. El documento concluye con la proyección hacia la **Semana 16 (Confiabilidad y Alta Disponibilidad HA 24/7 vs HPC, Tolerancia a Fallos PWA y DRP RTO 3.2s / RPO 0s)** y la preparación para la sustentación final de la **Semana 18**.
+En la **Semana 15**, se auditó la **Mantenibilidad (Maintainability)** bajo métricas objetivas: **Modularidad** con arquitectura limpia y dirección estricta de dependencias (Dominio <- Aplicación <- Infraestructura); **Reusabilidad** mediante middlewares transversales (RBAC `requireRole`, Idempotencia RFC 8785 y generador de PDF); **Modificabilidad** comprobada mediante el cambio real de regla de negocio CHG-01 en `order.service.ts` con un **radio de impacto (blast radius) mínimo** (2 archivos tocados, 0 en controladores, 0 en BD); y **Testabilidad** orientada a TDD con **complejidad ciclomática baja (1 a 3 por método)** y una batería automatizada de **206 pruebas (126 Backend Jest y 80 Frontend Vitest)** con 100% de éxito en CI/CD. El documento concluye con la proyección hacia la **Semana 16 (Confiabilidad y Alta Disponibilidad HA 24/7 vs HPC, Tolerancia a Fallos PWA y DRP RTO 3.2s / RPO 0s)** y la preparación para la sustentación final de la **Semana 18**.
 
 ---
 
@@ -65,7 +65,7 @@ Evaluar y evidenciar cuantitativamente la calidad de software del sistema de ges
 ### Objetivos Específicos
 1. **Medir con rigor cuantitativo el rendimiento mediante percentiles y señales SRE:** Evaluar la latencia ($p50$, $p95$, $p99$), el tráfico (RPS), la tasa de fallos y la saturación de recursos (CPU, RAM, conexiones) en la operación crítica `POST /api/orders` bajo ensayos de ramp-up, steady-state, spike y soak.
 2. **Sustentar la flexibilidad y resiliencia arquitectónica (ISO/IEC 25010:2023 — Flexibility):** Demostrar la adaptabilidad multi-entorno (Local Docker, Render Staging, AWS ECS) y la escalabilidad elástica aplicando patrones formales de resiliencia: Circuit Breaker, Bulkhead, Retry con Jitter, Rate Limiting y Auto-Scaling.
-3. **Auditar la mantenibilidad mediante métricas objetivas y dirección de dependencias:** Evidenciar la modularidad desacoplada en Clean Architecture (Dominio <- Aplicación <- Infraestructura), la reusabilidad transversal, la baja complejidad ciclomática (1 a 4) y la testabilidad automatizada con TDD (194 tests en CI/CD).
+3. **Auditar la mantenibilidad mediante métricas objetivas y dirección de dependencias:** Evidenciar la modularidad desacoplada en Clean Architecture (Dominio <- Aplicación <- Infraestructura), la reusabilidad transversal, la baja complejidad ciclomática (1 a 4) y la testabilidad automatizada con TDD (206 tests en CI/CD).
 4. **Consolidar la trazabilidad acumulativa hacia la sustentación final (Semanas 16–18):** Fundamentar la confiabilidad operativa (Alta Disponibilidad HA 24/7 con SLA 99.9% vs supercómputo HPC), la tolerancia a fallos offline PWA y los protocolos de recuperación ante desastres DRP.
 
 ---
@@ -185,7 +185,7 @@ Se evaluó la interoperabilidad del sistema mediante integración con servicios 
 Se aplicó el instrumento estandarizado **SUS** a 5 usuarios reales en el stand comercial de LeoFit en Gamarra. El puntaje promedio obtenido fue de **88.5 / 100** (Grado A - Excelente, Percentil 96%), logrando reducir el tiempo total de procesamiento de pedido de 310 segundos a **38.2 segundos** (reducción del 87.6%).
 
 ### 4.4 Despliegue a Producción V2
-El despliegue V2 (`Release v2.0.0` evolucionado a `v2.4.0`) se ejecutó mediante integración y despliegue continuo en GitHub Actions (`deploy.yml` para la PWA en GitHub Pages Edge CDN y `backend-ci-cd.yml` para la API en Render Cloud Platform conectada a Neon Serverless PostgreSQL 16). Controles verificados: compilación TypeScript con 0 errores, ejecución obligatoria de 194 pruebas automatizadas (125 Backend Jest + 69 Frontend Vitest), auditoría estática `security-scan.yml` sin secretos filtrados y smoke test automatizado sobre `/api/health` (HTTP 200 en 115 ms). En la retrospectiva de APF3 se priorizó optimizar las consultas históricas mediante índices B-Tree compuestos y reforzar la idempotencia con `RFC 8785`, acciones completadas en Unidad 4.
+El despliegue V2 (`Release v2.0.0` evolucionado a `v2.4.0`) se ejecutó mediante integración y despliegue continuo en GitHub Actions (`deploy.yml` para la PWA en GitHub Pages Edge CDN y `backend-ci-cd.yml` para la API en Render Cloud Platform conectada a Neon Serverless PostgreSQL 16). Controles verificados: compilación TypeScript con 0 errores, ejecución obligatoria de 206 pruebas automatizadas (126 Backend Jest + 80 Frontend Vitest), auditoría estática `security-scan.yml` sin secretos filtrados y smoke test automatizado sobre `/api/health` (HTTP 200 en 115 ms). En la retrospectiva de APF3 se priorizó optimizar las consultas históricas mediante índices B-Tree compuestos y reforzar la idempotencia con `RFC 8785`, acciones completadas en Unidad 4.
 
 ---
 
@@ -335,7 +335,7 @@ Las métricas internas miden los atributos intrínsecos del software analizando 
 | Métrica de Clase | Definición y Fórmula Operativa | Valor Obtenido en LeoFit | Estado y Criterio de Calidad |
 | :--- | :--- | :--- | :--- |
 | **% Completitud de la implementación funcional** | $\frac{\text{Requisitos Funcionales Implementados en Código}}{\text{Total de Requisitos Funcionales Especificados}} \times 100\%$ | $\frac{10}{10} \times 100\% = \mathbf{100.0\%}$ | **CUMPLE:** 10 de 10 RF implementados en controladores, servicios y repositorios. |
-| **% Suficiencia de las pruebas** | $\frac{\text{Casos de Prueba Unitarios e Integración Codificados}}{\text{Casos de Prueba Mínimos Planificados}} \times 100\%$ | $\frac{194}{150} \times 100\% = \mathbf{129.3\%}$ | **SOBRESALIENTE:** 194 pruebas automatizadas (125 Backend + 69 Frontend) superan el plan base. |
+| **% Suficiencia de las pruebas** | $\frac{\text{Casos de Prueba Unitarios e Integración Codificados}}{\text{Casos de Prueba Mínimos Planificados}} \times 100\%$ | $\frac{194}{150} \times 100\% = \mathbf{129.3\%}$ | **SOBRESALIENTE:** 206 pruebas automatizadas (125 Backend + 69 Frontend) superan el plan base. |
 | **% Funcionalidades evidentes para el usuario** | $\frac{\text{Componentes UI con Affordances Claros e Iconografía}}{\text{Total de Pantallas y Formularios del Sistema}} \times 100\%$ | $\frac{18}{18} \times 100\% = \mathbf{100.0\%}$ | **CUMPLE:** Diseño PWA mobile-first intuitivo con contraste validado WCAG 2.1 AA/AAA. |
 | **% Tiempo de respuesta promedio estimado / Complejidad** | Complejidad Ciclomática de McCabe ($V(G)$) por método comercial; correlaciona la ruta lógica con la latencia algorítmica. | $V(G) = \mathbf{1\text{ a }3}$ (Límite óptimo $\le 4$) | **CUMPLE:** Cero funciones complejas ($V(G) > 5$). Métodos puros con tiempo computacional $O(1)$. |
 | **% Trazabilidad de cambios** | $\frac{\text{Commits Semánticos Vinculados a Requisitos/Sprints}}{\text{Total de Commits en Repositorio GitHub}} \times 100\%$ | $\frac{245}{245} \times 100\% = \mathbf{100.0\%}$ | **CUMPLE:** Adopción estricta de Conventional Commits y Pull Requests protegidos con Quality Gates. |
@@ -465,7 +465,7 @@ Para que la calidad del *producto* (ISO 9126 / ISO 25010) sea sostenible, debe e
    - **Pensamiento Basado en Riesgo:** Evaluado cuantitativamente como $\text{Riesgo} = \text{Probabilidad} \times \text{Severidad}$, mitigando riesgos críticos de sobreventa, caída de base de datos y ataques MITM.
    - **Mapa de Procesos de Desarrollo de Software (Nivel 0 y 1):**
      - *Procesos Estratégicos (Piso Superior):* Planeación Estratégica y Gestión de Calidad.
-     - *Procesos Operativos (Piso Central — Áreas DS Desarrollo, GS-HD Help Desk, QA Calidad y AU Auditoría):* Ejecutados a través de las **4 Fases del Método RUP (*Rational Unified Process*)**: **1. Inicio** (objetivos y alcance APF1) $\to$ **2. Elaboración** (arquitectura C4, BCNF y ADRs) $\to$ **3. Construcción** (culminación del 100% de la funcionalidad y 194 tests) $\to$ **4. Transición** (pruebas k6, depuración y despliegue cloud).
+     - *Procesos Operativos (Piso Central — Áreas DS Desarrollo, GS-HD Help Desk, QA Calidad y AU Auditoría):* Ejecutados a través de las **4 Fases del Método RUP (*Rational Unified Process*)**: **1. Inicio** (objetivos y alcance APF1) $\to$ **2. Elaboración** (arquitectura C4, BCNF y ADRs) $\to$ **3. Construcción** (culminación del 100% de la funcionalidad y 206 tests) $\to$ **4. Transición** (pruebas k6, depuración y despliegue cloud).
      - *Procesos de Apoyo (Piso Inferior):* Gestión de Capital Humano, Gestión de Adquisiciones y Gestión Financiera.
 4. **Gobierno mediante Parámetros KmKey Quality & KmKey Project (Sesión 26):**
    - El proyecto controla los **14 parámetros del SGC** (*KmKey Quality*: gestión y organización documental, acciones preventivas, correctivas, de mejora y no conformidades, auditorías, objetivos, indicadores, revisiones, satisfacción, reclamaciones, riesgos y proveedores) junto con los **4 Ejes Específicos de Gestión de Proyectos** (*KmKey Project*: **1. Tiempo**, **2. Esfuerzo**, **3. Información** y **4. Economía**).
@@ -717,7 +717,7 @@ Siguiendo las directrices de pruebas eficientes, la estrategia de aseguramiento 
 - **Base (Pruebas Unitarias Rápidas):** 140 pruebas unitarias en Jest y Vitest que ejecutan en menos de 15 segundos mediante inyección de dependencias y mocks en memoria.
 - **Centro (Pruebas de Integración):** 44 pruebas sobre controladores y base de datos con Supertest.
 - **Cúspide (Pruebas End-to-End y de Contrato):** 10 pruebas sobre flujos de checkout completos.
-- **Total:** **194 pruebas automatizadas** (125 Backend y 69 Frontend) con **100% de aprobación**.
+- **Total:** **206 pruebas automatizadas** (125 Backend y 69 Frontend) con **100% de aprobación**.
 
 ##### B. Métricas Objetivas de Mantenibilidad
 1. **Complejidad Ciclomática (McCabe):**
@@ -739,7 +739,7 @@ Siguiendo las directrices de pruebas eficientes, la estrategia de aseguramiento 
 
 ![Figura 5.5: Cobertura de Código y Dirección de Dependencias Clean Architecture](../graficos/fig06_cobertura_por_capa.png)
 
-> **Trazabilidad de la Pirámide de Pruebas y Clean Architecture:** Las pruebas no se acumulan arbitrariamente en controladores superficiales, sino que se concentran en las capas de mayor valor: 98.4% de cobertura en la capa de Dominio y 94.2% en Aplicación. Se valida formalmente que la dirección de dependencias apunta estrictamente hacia el dominio (`Infraestructura -> Aplicación -> Dominio`), garantizando cero violaciones arquitectónicas y máxima testabilidad con 194 pruebas automatizadas (125 Backend Jest y 69 Frontend Vitest).
+> **Trazabilidad de la Pirámide de Pruebas y Clean Architecture:** Las pruebas no se acumulan arbitrariamente en controladores superficiales, sino que se concentran en las capas de mayor valor: 98.4% de cobertura en la capa de Dominio y 94.2% en Aplicación. Se valida formalmente que la dirección de dependencias apunta estrictamente hacia el dominio (`Infraestructura -> Aplicación -> Dominio`), garantizando cero violaciones arquitectónicas y máxima testabilidad con 206 pruebas automatizadas (125 Backend Jest y 69 Frontend Vitest).
 
 **Tabla 5.8.** *Resumen consolidado de calidad de mantenibilidad*
 
@@ -799,7 +799,7 @@ El aseguramiento de pruebas de LeoFit Solutions se rige por las **4 partes ofici
 | **Modularidad** | Árbol Clean Architecture en 4 capas (`routes`, `controllers`, `services`, `repositories`), 0 violaciones de dependencia | Separación estricta que aísla reglas textiles de la infraestructura HTTP y SQL | **CUMPLE** |
 | **Reusabilidad** | `role.middleware.ts` (14 endpoints), `idempotency.middleware.ts` (RFC 8785), `pdfGenerator.ts`; duplicación 1.4% | Elimina código repetitivo y garantiza políticas homogéneas de seguridad y auditoría | **CUMPLE** |
 | **Modificabilidad** | Cambio real `CHG-01` (descuento por volumen): solo 2 archivos tocados (`order.service.ts` + test), 0 regresión | Radio de impacto mínimo (*blast radius*) y complejidad ciclomática de McCabe entre 1.5 y 2.8 | **CUMPLE** |
-| **Testabilidad** | 194 pruebas automatizadas (125 Jest + 69 Vitest), cobertura 94.8% y ruta básica $V(G) \le 4$ en CI/CD | Permite detectar regresiones en segundos antes de cada fusión a `main` | **CUMPLE** |
+| **Testabilidad** | 206 pruebas automatizadas (125 Jest + 69 Vitest), cobertura 94.8% y ruta básica $V(G) \le 4$ en CI/CD | Permite detectar regresiones en segundos antes de cada fusión a `main` | **CUMPLE** |
 
 ---
 
@@ -816,7 +816,7 @@ El aseguramiento de pruebas de LeoFit Solutions se rige por las **4 partes ofici
 | **RNF-03** | **Security** (Confidencialidad) | Cero contraseñas en plano; tokens HS256 | Auditoría de BD y hashing Bcrypt (10 salt) | **Cifrado verificado en 11 tablas** | **CUMPLE** |
 | **RNF-04** | **Interaction Capability** | Puntaje SUS > 80; contraste WCAG AA | Evaluación SUS a 5 operadores comerciales | **Puntaje 88.5/100 (Grado A)** | **CUMPLE** |
 | **RNF-05** | **Flexibility** (Adaptabilidad) | Arquitectura desacoplada multi-entorno | Pruebas en Local, Render y AWS ECS | **Clean Architecture verificada** | **CUMPLE** |
-| **RNF-06** | **Maintainability** (Testabilidad) | Suite de pruebas automatizada en CI/CD | Pipeline de GitHub Actions en cada PR | **194 pruebas 100% aprobadas** | **CUMPLE** |
+| **RNF-06** | **Maintainability** (Testabilidad) | Suite de pruebas automatizada en CI/CD | Pipeline de GitHub Actions en cada PR | **206 pruebas 100% aprobadas** | **CUMPLE** |
 
 #### 5.4.2 Proyección a Semana 16: Confiabilidad y Alta Disponibilidad (HA vs HPC)
 En concordancia con las directivas pedagógicas del docente en la sesión de clase:
@@ -846,7 +846,7 @@ En concordancia con las directivas pedagógicas del docente en la sesión de cla
 1. **Conformidad con ISO/IEC 25010:2023:** La evaluación formal demostró que el software cumple con altos estándares de calidad en sus características críticas: Rendimiento con $p95 = 480\text{ ms}$ en carga nominal (`PER-02`, $< 700\text{ ms}$ SLA), Flexibilidad con adaptabilidad verificada en tres entornos cloud, y Mantenibilidad con desacoplamiento total en Clean Architecture.
 2. **Superioridad del Análisis por Percentiles:** Las pruebas de rendimiento ratificaron que el promedio aritmético oculta anomalías graves en la cola larga. La medición de $p50$, $p95$ y $p99$ junto con las Señales Doradas SRE permitió diagnosticar y subsanar cuellos de botella reales de base de datos mediante índices B-Tree compuestos (-64.2% de costo).
 3. **Resiliencia Operativa Frente a la Saturación:** La implementación combinada de Circuit Breaker, Bulkhead, Rate Limiting y autoescalado elástico asegura que el sistema degrade ordenadamente sus funciones accesorias sin interrumpir el proceso de venta presencial y electrónico.
-4. **Mantenibilidad Respaldada por Métricas:** La baja complejidad ciclomática (1.5 a 2.8) y la cobertura de pruebas (94.8% global sobre 194 tests en CI/CD) permiten efectuar modificaciones de reglas de negocio (`CHG-01`) con un radio de impacto mínimo.
+4. **Mantenibilidad Respaldada por Métricas:** La baja complejidad ciclomática (1.5 a 2.8) y la cobertura de pruebas (94.8% global sobre 206 tests en CI/CD) permiten efectuar modificaciones de reglas de negocio (`CHG-01`) con un radio de impacto mínimo.
 
 ### 6.2 Limitaciones y Riesgos
 1. **Limitación de Infraestructura Cloud (Tier Base):** En Render Free/Starter la instancia puede experimentar arranque en frío tras 15 minutos sin tráfico y satura cerca de los 33–35 VU concurrentes; se mitiga con sondas de salud cada 60 s y plan de migración a AWS ECS Fargate Multi-AZ (`ADR-002`).
@@ -911,8 +911,8 @@ Wiggins, A. (2017). *The Twelve-Factor App*. https://12factor.net/
 | **EV-03** | `backend/src/services/order.service.ts` | Reglas comerciales puras desacopladas (Clean Architecture) | Sección 5.3.1 / 5.3.3 |
 | **EV-04** | `backend/src/middlewares/role.middleware.ts` | Middleware RBAC reutilizado en 14 endpoints | Sección 5.3.2 |
 | **EV-05** | `backend/src/middlewares/idempotency.middleware.ts` | Idempotencia transaccional RFC 8785 reutilizada | Sección 5.3.2 |
-| **EV-06** | `backend/tests/` (15 suites con 125 tests en Jest) | Batería de pruebas automatizadas Backend y auditoría SSL/TLS | Sección 5.3.4 |
-| **EV-07** | `frontend/src/__tests__/` (10 suites con 69 tests en Vitest) | Batería de pruebas automatizadas Frontend en Vitest | Sección 5.3.4 |
+| **EV-06** | `backend/tests/` (16 suites activas con 126 tests en Jest) | Batería de pruebas automatizadas Backend y auditoría SSL/TLS | Sección 5.3.4 |
+| **EV-07** | `frontend/src/__tests__/` (11 suites con 80 tests en Vitest + axe-core) | Batería de pruebas automatizadas Frontend en Vitest | Sección 5.3.4 |
 | **EV-08** | `docs/adr/ADR-001_ELECCION_RENDER_NEON_VS_AWS.md` | Decisión de arquitectura Render vs AWS y análisis de costos | Sección 5.2.1 |
 | **EV-09** | `docs/adr/ADR-002_ARQUITECTURA_OBJETIVO_AWS.md` | Arquitectura objetivo AWS VPC Multi-AZ y servicios complementarios | Sección 5.2.2 |
 | **EV-10** | `docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT.xlsx` | Libro Excel de auditoría, trazabilidad y Gap Analysis SUNAT | Sección 5.4.1 |
@@ -927,7 +927,7 @@ Wiggins, A. (2017). *The Twelve-Factor App*. https://12factor.net/
 - `[X]` El sistema evaluado tiene URL, versión/commit (`Release v2.4.0`) y ambiente claramente identificados.
 - `[X]` Las métricas de S14 proceden de ejecuciones reales y su origen está documentado (`PER-01` a `PER-04`).
 - `[X]` Se diferencia adaptabilidad de escalabilidad, con resultados y límites explícitos.
-- `[X]` Las cuatro subcaracterísticas de S15 incluyen evidencias de código, commits y 194 pruebas automatizadas.
+- `[X]` Las cuatro subcaracterísticas de S15 incluyen evidencias de código, commits y 206 pruebas automatizadas.
 - `[X]` Cada figura tiene título, fuente y explicación; cada tabla se interpreta.
 - `[X]` La conclusión indica qué criterio se cumple y qué limitaciones/ajustes corresponden a S16–S18.
 - `[X]` No hay datos personales, claves, tokens ni bases de datos sensibles en anexos.

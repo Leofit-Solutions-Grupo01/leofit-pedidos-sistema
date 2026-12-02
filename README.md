@@ -10,7 +10,7 @@
 [![Sustentación Final](https://img.shields.io/badge/Sustentaci%C3%B3n%20Final%20S18-25%20Slides%20Ejecutivas-0F172A.svg)](docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.pptx)
 [![Informe Final Proyecto](https://img.shields.io/badge/Informe%20Final-Proyecto%20LeoFit%20General-1665D8.svg)](docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/01_INFORME_FINAL_LEOFIT.docx)
 [![Informe Continuacion S14-S16](https://img.shields.io/badge/Continuaci%C3%B3n%20S14--S16-Plantilla%20UTP%20ISO%2025010-15803D.svg)](docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx)
-[![Pruebas Automatizadas](https://img.shields.io/badge/Tests%20Automatizados-194%20Passing%20%28125%20BE%20%2B%2069%20FE%29-1E3A8A.svg)](docs/03_ARQUITECTURA_Y_DIAGRAMAS/README.md)
+[![Pruebas Automatizadas](https://img.shields.io/badge/Tests%20Automatizados-206%20Passing%20%28126%20BE%20%2B%2080%20FE%29-1E3A8A.svg)](docs/03_ARQUITECTURA_Y_DIAGRAMAS/README.md)
 [![Arquitectura](https://img.shields.io/badge/Architecture-Clean%20Architecture%20%2B%203FN%2FBCNF-0F172A.svg)](docs/adr/ADR-001_ELECCION_RENDER_NEON_VS_AWS.md)
 [![Seguridad](https://img.shields.io/badge/Security-OWASP%20%7C%20TLS%201.3%20%7C%20AES--256--GCM-C2410C.svg)](SECURITY.md)
 [![Demo PWA](https://img.shields.io/badge/Demo%20Live-PWA%20Online-15803D.svg)](https://leofit-solutions-grupo01.github.io/leofit-pedidos-sistema/)
@@ -125,7 +125,7 @@ flowchart LR
 - **Cuatro Señales Doradas de Google SRE:** Latencia ($p95 \le 480\text{ ms}$ en operación nominal), Tráfico ($45\text{ RPS}$ sostenidos), Errores ($0.00\%$, margen $< 0.1\%$) y Saturación (CPU $24\%$, RAM $36\%$, dentro del límite seguro $< 70\%$).
 - **Tipología de Pruebas de Carga k6:** *Ramp-up* (búsqueda de punto de quiebre), *Steady-state* (30 min a carga nominal), *Spike* (pico súbito de 35 VU) y *Soak* (4 horas para descartar fugas de memoria).
 - **Patrones de Resiliencia Cloud (Flexibilidad):** *Circuit Breaker* (fail-fast), *Bulkhead* (aislamiento de conexiones de BD), *Retry con Exponential Backoff y Jitter* (anti-thundering herd), *Rate Limiting / Load Shedding* (100 req/min, descarte selectivo si CPU $> 75\%$) y *Observabilidad* (OpenTelemetry, Prometheus, Winston).
-- **Mantenibilidad Comprobada (Métricas Internas ISO 9126-3):** Arquitectura Hexagonal / Clean Architecture, Complejidad Ciclomática McCabe de **1 a 3** (rango óptimo $\le 4$), Cobertura de pruebas unitarias/integración del **100% en 194 pruebas automatizadas** y Radio de Impacto (*Blast Radius*) mínimo (CHG-01 modificó solo 2 archivos).
+- **Mantenibilidad Comprobada (Métricas Internas ISO 9126-3):** Arquitectura Hexagonal / Clean Architecture, Complejidad Ciclomática McCabe de **1 a 3** (rango óptimo $\le 4$), Cobertura de pruebas unitarias/integración del **100% en 206 pruebas automatizadas** y Radio de Impacto (*Blast Radius*) mínimo (CHG-01 modificó solo 2 archivos).
 - **Calidad en Uso (ISO 9126-4):** Evaluación SUS con 5 participantes obteniendo **88.5 / 100** (Grado A, Percentil 96%) y reducción del tiempo de registro en un **87.6%** (de 310s a 38.2s).
 
 ---
@@ -137,7 +137,7 @@ flowchart LR
 | **Loayza R., Lady L.**       |      `U22****89`      | **Scrum Master**     | DevSecOps, Seguridad JWT/HMAC, Auditoría ISO 25000 y Calidad                 |
 | **Cárdenas F., Víctor L.** |      `U19****14`      | **Product Owner**    | Arquitecto de Base de Datos (DBA), BCNF, Concurrencia ACID y Replicación     |
 | **Roman D., Harley A.**      |      `U21****32`      | **Frontend Lead**    | Especialista PWA React 19, Accesibilidad WCAG 2.1 AA/AAA y Usabilidad SUS     |
-| **Dávila M., Jim A.**       |      `U18****81`      | **QA Engineer Lead** | Desarrollador Backend Node.js/TS, Suites de Pruebas Automatizadas (194 tests) |
+| **Dávila M., Jim A.**       |      `U18****81`      | **QA Engineer Lead** | Desarrollador Backend Node.js/TS, Suites de Pruebas Automatizadas (206 tests) |
 | **Rojas S., Daniel E.**      |      `U21****27`      | **Business Analyst** | Modelado BPMN AS-IS/TO-BE, Gestión de Riesgos PMI y Despliegue Cloud         |
 
 ---

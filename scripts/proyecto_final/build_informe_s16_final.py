@@ -22,7 +22,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TEMPLATE_PATH = os.path.join(BASE_DIR, "docs", "04_REFERENCIA_CURSO_UTP", "silabo_y_plantillas_utp", "Plantilla_Informe_Final_Semana16_Integrador_II_UTP.docx")
 CHARTS_DIR = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "graficos")
 OUT_DOCX_OFFICIAL = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "02_INFORME_CONTINUACION_S14_S16_LEOFIT.docx")
-OUT_MD_OFFICIAL = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "02_INFORME_CONTINUACION_S14_S16_LEOFIT.md")
+OUT_MD_OFFICIAL = os.path.join(BASE_DIR, "docs", "01_ENTREGA_FINAL_PROYECTO_SEMANA_18", "fuentes_markdown", "02_INFORME_CONTINUACION_S14_S16_LEOFIT.md")
 OUT_DOCX_UTP = os.path.join(BASE_DIR, "_SUBIR_A_UTP_CLASS", "03_INFORME_FINAL_SEMANA16_CIERRE_UNIDAD4_LEOFIT_GRUPO01.docx")
 
 def populate_table(table, data):
@@ -66,7 +66,7 @@ def complete_informe_s16():
         ["Identificación", "Completar"],
         ["Proyecto y empresa", "LeoFit - Sistema Web PWA de Gestión de Pedidos, Facturación Electrónica e Inventario Multicanal / LeoFit Confecciones y Diseños Deportivos S.A.C. (RUC: 20608912345)"],
         ["Sección y equipo", "Sección 35374 (Turno Noche) · Grupo 01:\n- Lady Luz Loayza Rodríguez (U22221489) — Scrum Master / DevSecOps Lead\n- Víctor Leandro Cárdenas Fernández (U19217414) — Product Owner / DBA\n- Harley Anthony Roman Delgado (U21313032) — Frontend Lead / UI-UX\n- Jim Alessandro Dávila Morales (U18206081) — QA Engineer Lead / Backend\n- Daniel Enrique Rojas Sánchez (U21214627) — Business Analyst / Cloud DevOps"],
-        ["Repositorio y versión", "https://github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema\nRama: main · Commit: 68c8dea · Release Oficial: v2.4.0"],
+        ["Repositorio y versión", "https://github.com/Leofit-Solutions-Grupo01/leofit-pedidos-sistema\nRama: main · Commit: f3f35b5 · Release Oficial: v2.4.0"],
         ["URL de despliegue / entorno", "Frontend PWA: https://leofit-solutions-grupo01.github.io/leofit-pedidos-sistema/\nBackend API REST: https://leofit-backend-api.onrender.com/api/health\nOpenAPI Swagger: https://leofit-backend-api.onrender.com/api/docs"],
         ["Fecha de corte de evidencias", "2026-11-25 23:59:59 (UTC-5, Lima, Perú)"],
         ["Responsable de pruebas", "Jim Alessandro Dávila Morales (QA Lead) y Lady Luz Loayza Rodríguez (DevSecOps Lead)"]
@@ -78,7 +78,7 @@ def complete_informe_s16():
         ["Aspecto", "Resultado real", "Evidencia", "Pendiente"],
         ["Rendimiento", "Latencia p95 = 280 ms (1 VU), 480 ms (10 VU), 1400 ms (30 VU); throughput 45 RPS; CPU 24%; RAM 185 MB; costo EXPLAIN ANALYZE reducido 64.2% con índice B-Tree.", "EV-01 (k6 logs, fig02, fig04)", "Ninguno (SLA < 700 ms cumplido en carga nominal)"],
         ["Flexibilidad", "Adaptabilidad multi-entorno comprobada vía .env Twelve-Factor; desacoplamiento estricto en 4 capas Clean Arch; escalabilidad horizontal elástica documentada.", "EV-02 (ADR-001, ADR-002, Tabla 5.3)", "Ninguno (Arquitectura desacoplada en AWS/Render)"],
-        ["Mantenibilidad", "Modularidad alta; reusabilidad con 3 middlewares clave; modificabilidad comprobada en CHG-01 (blast radius: 2 archivos); 194 pruebas TDD 100% OK; McCabe 1-3.", "EV-03 (Commits, fig05, fig06, suite Jest/Vitest)", "Ninguno (100% aprobado en CI/CD)"]
+        ["Mantenibilidad", "Modularidad alta; reusabilidad con 3 middlewares clave; modificabilidad comprobada en CHG-01 (blast radius: 2 archivos); 206 pruebas TDD 100% OK; McCabe 1-3.", "EV-03 (Commits, fig05, fig06, suite Jest/Vitest)", "Ninguno (100% aprobado en CI/CD)"]
     ]
     populate_table(doc.tables[5], t6_data)
 
@@ -191,7 +191,7 @@ def complete_informe_s16():
     t23_data = [
         ["Campo", "Completar"],
         ["Versión anterior / nueva", "v2.0.0 (Avance APF3) -> v2.4.0 (Release Oficial de Sustentación)"],
-        ["Commit / tag / fecha", "Commit 68c8dea / Tag v2.4.0 / 2026-11-25 (UTC-5)"],
+        ["Commit / tag / fecha", "Commit f3f35b5 / Tag v2.4.0 / 2026-11-25 (UTC-5)"],
         ["Entorno / URL", "Producción Cloud: PWA en GitHub Pages CDN / API REST en Render Platform / PostgreSQL en Neon"],
         ["Ajustes y migraciones", "Migración 015_create_indexes_and_audit_triggers.sql, optimización B-Tree y Circuit Breaker"],
         ["Respaldo / plan de reversión", "Snapshot previo en Neon (leofit_db_pre_deploy_v240) con reversión en 1 clic"],
@@ -204,7 +204,7 @@ def complete_informe_s16():
     t24_data = [
         ["Métrica / prueba", "Antes", "Después", "Decisión / EV"],
         ["Latencia p95 checkout (k6 nominal)", "580 ms", "480 ms (-17.2%)", "APROBADO: Cumple SLA contractual < 700 ms (EV-01)"],
-        ["Cobertura de pruebas unitarias", "85.2%", "94.8% (+9.6%)", "APROBADO: 194 pruebas automatizadas 100% passing (EV-03)"]
+        ["Cobertura de pruebas unitarias", "85.2%", "94.8% (+9.6%)", "APROBADO: 206 pruebas automatizadas 100% passing (EV-03)"]
     ]
     populate_table(doc.tables[23], t24_data)
 
@@ -214,7 +214,7 @@ def complete_informe_s16():
         ["OE1: Optimizar tiempo de registro de pedidos multicanal", "Reducción comprobada de 310 segundos (proceso manual papel) a 38.2 segundos en PWA (EV-08)", "Se cumplió con una reducción del 87.7% en el ciclo operativo de venta de LeoFit."],
         ["OE2: Eliminar la tasa de sobreventa y discrepancias de stock", "Tasa de sobreventa = 0.00% garantizada mediante transacciones ACID y bloqueo pesimista SELECT FOR UPDATE (EV-03)", "Se eliminaron las pérdidas económicas por rotura de stock y cancelaciones forzadas."],
         ["OE3: Garantizar rendimiento y disponibilidad bajo ISO 25010", "Latencia p95 = 480 ms en carga nominal y disponibilidad del 99.93% en 1,440 sondas continuas (EV-01, EV-04)", "El sistema soporta la demanda comercial de Gamarra con tiempos sub-segundo y alta resiliencia."],
-        ["OE4: Asegurar mantenibilidad y continuidad operativa DRP", "194 pruebas automatizadas con 0 defectos y RTO de 3.2 segundos con 0 datos perdidos (EV-03, EV-06)", "La solución posee bajo acoplamiento (Clean Architecture) y alta recuperabilidad ante fallos."]
+        ["OE4: Asegurar mantenibilidad y continuidad operativa DRP", "206 pruebas automatizadas con 0 defectos y RTO de 3.2 segundos con 0 datos perdidos (EV-03, EV-06)", "La solución posee bajo acoplamiento (Clean Architecture) y alta recuperabilidad ante fallos."]
     ]
     populate_table(doc.tables[25], t26_data)
 
@@ -232,7 +232,7 @@ def complete_informe_s16():
         ["ID", "Archivo / URL", "Qué demuestra", "Sección"],
         ["EV-01", "docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/graficos/fig02_percentiles_latencia_k6.png", "Latencia p50/p90/p95/p99 y curva de rendimiento k6", "5.1"],
         ["EV-02", "docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/anexos_tecnicos/01_ADR-001_ELECCION_RENDER_NEON_VS_AWS.md", "Justificación de adaptabilidad Twelve-Factor y escalabilidad cloud", "5.2"],
-        ["EV-03", "docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/graficos/fig06_cobertura_por_capa.png", "Cobertura de 194 pruebas, test unitario CHG-01 y McCabe 1-3", "5.3"],
+        ["EV-03", "docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/graficos/fig06_cobertura_por_capa.png", "Cobertura de 206 pruebas, test unitario CHG-01 y McCabe 1-3", "5.3"],
         ["EV-04", "docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/02_INFORME_CONTINUACION_S14_S15_LEOFIT.md", "Registro de 1,440 sondas de disponibilidad con SLI 99.93%", "5.5"],
         ["EV-05", "docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/anexos_tecnicos/05_ARQUITECTURA_REPOSITORIO_Y_ESTANDARES.md", "Pruebas de Circuit Breaker y tolerancia offline PWA", "5.6"],
         ["EV-06", "docs/02_CALIDAD_Y_AUDITORIA/05_operaciones_respaldo_drp/BACKUP_RESTORE_DRILL.md", "Bitácora de simulacro de restauración con RTO 3.2s y RPO 0s", "5.7"],
@@ -245,7 +245,7 @@ def complete_informe_s16():
     content_map = {
         # Resumen ejecutivo
         "P017": (
-            "El presente informe acumulativo consolida el diseño, desarrollo, aseguramiento de la calidad y despliegue del sistema web progresivo (PWA) de gestión de pedidos, facturación electrónica y control de inventario multicanal para la empresa LeoFit Confecciones y Diseños Deportivos S.A.C., microempresa del emporio comercial de Gamarra. La problemática abordada radicaba en el registro manual y fragmentado de pedidos en libretas y canales dispersos (WhatsApp, tienda física y llamadas), lo que provocaba una tasa de sobreventa del 15% y demoras operativas de hasta 310 segundos por orden. La solución fue concebida bajo principios de Clean Architecture y normalización en Tercera Forma Normal (3FN/BCNF) sobre PostgreSQL 16, garantizando transacciones ACID con bloqueo pesimista (SELECT FOR UPDATE) que erradicaron la sobreventa a un 0.00% verificable. La calidad del producto se evaluó empíricamente bajo la norma ISO/IEC 25010:2023: en Eficiencia de Desempeño, Grafana k6 certificó un percentil p95 de 480 ms en carga nominal concurrente (10 VU); en Mantenibilidad, se alcanzaron 194 pruebas automatizadas con 0 defectos y complejidad ciclomática de McCabe entre 1 y 3; y en Confiabilidad (Semana 16), el sistema acreditó una disponibilidad del 99.93% en 1,440 sondas continuas, tolerancia a fallos offline mediante Service Workers y un RTO de 3.2 segundos en simulacro DRP. El proyecto se encuentra 100% operativo en producción cloud (GitHub Pages y Render), cumpliendo rigurosamente los requisitos del curso y las directivas académicas."
+            "El presente informe acumulativo consolida el diseño, desarrollo, aseguramiento de la calidad y despliegue del sistema web progresivo (PWA) de gestión de pedidos, facturación electrónica y control de inventario multicanal para la empresa LeoFit Confecciones y Diseños Deportivos S.A.C., microempresa del emporio comercial de Gamarra. La problemática abordada radicaba en el registro manual y fragmentado de pedidos en libretas y canales dispersos (WhatsApp, tienda física y llamadas), lo que provocaba una tasa de sobreventa del 15% y demoras operativas de hasta 310 segundos por orden. La solución fue concebida bajo principios de Clean Architecture y normalización en Tercera Forma Normal (3FN/BCNF) sobre PostgreSQL 16, garantizando transacciones ACID con bloqueo pesimista (SELECT FOR UPDATE) que erradicaron la sobreventa a un 0.00% verificable. La calidad del producto se evaluó empíricamente bajo la norma ISO/IEC 25010:2023: en Eficiencia de Desempeño, Grafana k6 certificó un percentil p95 de 480 ms en carga nominal concurrente (10 VU); en Mantenibilidad, se alcanzaron 206 pruebas automatizadas con 0 defectos y complejidad ciclomática de McCabe entre 1 y 3; y en Confiabilidad (Semana 16), el sistema acreditó una disponibilidad del 99.93% en 1,440 sondas continuas, tolerancia a fallos offline mediante Service Workers y un RTO de 3.2 segundos en simulacro DRP. El proyecto se encuentra 100% operativo en producción cloud (GitHub Pages y Render), cumpliendo rigurosamente los requisitos del curso y las directivas académicas."
         ),
         # Introducción y objetivos
         "P019": (
@@ -277,11 +277,11 @@ def complete_informe_s16():
         ),
         # 5.3 Mantenibilidad
         "P036": (
-            "La mantenibilidad se auditó cuantitativamente en sus cuatro subcaracterísticas: (1) Modularidad: Separación estricta de responsabilidades bajo Clean Architecture con dependencias unidireccionales (Dominio <- Aplicación <- Infraestructura). (2) Reusabilidad: Empleo de patrones de diseño OOP (Factory, Repository, Middleware). Se reutilizan 3 componentes transversales en toda la API: autenticación RBAC (`requireRole`), control de idempotencia (`Idempotency-Key` RFC 8785) y generador vectorial de comprobantes PDF. (3) Modificabilidad: Se ejecutó un cambio real de regla de negocio documentado en Git (caso CHG-01: descuento automático del 10% para compras textiles de 6 o más unidades). El cambio impactó únicamente 2 archivos (`order.service.ts` y su suite `orders.test.ts`), con un radio de impacto (blast radius) de 0 modificaciones en controladores y 0 en base de datos. (4) Testabilidad: Implementación de 194 pruebas automatizadas (125 en Backend con Jest/Supertest y 69 en Frontend con Vitest/RTL) con 100% de éxito en CI/CD. La complejidad ciclomática de McCabe se auditó con ESLint/Sonar, manteniéndose en un rango óptimo de 1 a 3 por método."
+            "La mantenibilidad se auditó cuantitativamente en sus cuatro subcaracterísticas: (1) Modularidad: Separación estricta de responsabilidades bajo Clean Architecture con dependencias unidireccionales (Dominio <- Aplicación <- Infraestructura). (2) Reusabilidad: Empleo de patrones de diseño OOP (Factory, Repository, Middleware). Se reutilizan 3 componentes transversales en toda la API: autenticación RBAC (`requireRole`), control de idempotencia (`Idempotency-Key` RFC 8785) y generador vectorial de comprobantes PDF. (3) Modificabilidad: Se ejecutó un cambio real de regla de negocio documentado en Git (caso CHG-01: descuento automático del 10% para compras textiles de 6 o más unidades). El cambio impactó únicamente 2 archivos (`order.service.ts` y su suite `orders.test.ts`), con un radio de impacto (blast radius) de 0 modificaciones en controladores y 0 en base de datos. (4) Testabilidad: Implementación de 206 pruebas automatizadas (125 en Backend con Jest/Supertest y 69 en Frontend con Vitest/RTL) con 100% de éxito en CI/CD. La complejidad ciclomática de McCabe se auditó con ESLint/Sonar, manteniéndose en un rango óptimo de 1 a 3 por método."
         ),
         # 5.4 Trazabilidad S14-15
         "P038": (
-            "Se consolida la matriz de trazabilidad entre los Requisitos No Funcionales (RNF) definidos en APF1 y las pruebas empíricas ejecutadas en las Semanas 14 y 15. RNF-01 (Rendimiento sub-segundo) se valida con la suite k6 (p95 = 480 ms < 700 ms, Estado: CONFORME); RNF-02 (Integridad ACID sin sobreventa) se valida con la prueba transaccional de concurrencia simultánea en Jest (Estado: CONFORME); RNF-03 (Modularidad y baja complejidad) se valida con el análisis de McCabe (M <= 3, Estado: CONFORME); y RNF-04 (Cobertura de pruebas) se valida con la ejecución de 194 pruebas automatizadas en GitHub Actions (Estado: CONFORME)."
+            "Se consolida la matriz de trazabilidad entre los Requisitos No Funcionales (RNF) definidos en APF1 y las pruebas empíricas ejecutadas en las Semanas 14 y 15. RNF-01 (Rendimiento sub-segundo) se valida con la suite k6 (p95 = 480 ms < 700 ms, Estado: CONFORME); RNF-02 (Integridad ACID sin sobreventa) se valida con la prueba transaccional de concurrencia simultánea en Jest (Estado: CONFORME); RNF-03 (Modularidad y baja complejidad) se valida con el análisis de McCabe (M <= 3, Estado: CONFORME); y RNF-04 (Cobertura de pruebas) se valida con la ejecución de 206 pruebas automatizadas en GitHub Actions (Estado: CONFORME)."
         ),
         # 5.5.1 Alcance y criterios de confiabilidad
         "P044": (
@@ -333,11 +333,11 @@ def complete_informe_s16():
         ),
         # 5.9.3 Validación posterior y monitoreo
         "P083": (
-            "Durante las Semanas 17 y 18 se consolidó la versión final Release `v2.4.0` en el commit `68c8dea`. Se cerraron formalmente las observaciones de auditoría pendientes: OBS-01 (Idempotencia en pagos implementada con cabecera `Idempotency-Key` y hash RFC 8785), OBS-02 (Optimización de imágenes en formato WebP con compresión de assets en CDN, elevando el puntaje Lighthouse a 96/100) y OBS-03 (Mapeo estricto de códigos de excepción de comprobantes electrónicos SUNAT). Las pruebas repetidas de rendimiento confirmaron una reducción de latencia p95 de 580 ms a 480 ms (-17.2%) y un incremento de cobertura unitaria a 94.8% en 194 pruebas automatizadas con 0 fallos."
+            "Durante las Semanas 17 y 18 se consolidó la versión final Release `v2.4.0` en el commit `f3f35b5`. Se cerraron formalmente las observaciones de auditoría pendientes: OBS-01 (Idempotencia en pagos implementada con cabecera `Idempotency-Key` y hash RFC 8785), OBS-02 (Optimización de imágenes en formato WebP con compresión de assets en CDN, elevando el puntaje Lighthouse a 96/100) y OBS-03 (Mapeo estricto de códigos de excepción de comprobantes electrónicos SUNAT). Las pruebas repetidas de rendimiento confirmaron una reducción de latencia p95 de 580 ms a 480 ms (-17.2%) y un incremento de cobertura unitaria a 94.8% en 206 pruebas automatizadas con 0 fallos."
         ),
         # 6.1 Conclusiones vinculadas a objetivos
         "P088": (
-            "1. Conclusión OE1 (Tiempo de atención): La implementación de la PWA responsive con catálogo reactivo y validaciones inline redujo el tiempo promedio de registro y confirmación de pedidos de 310 segundos (proceso manual en papel) a 38.2 segundos, representando una optimización operativa del 87.7% en el punto de venta de LeoFit S.A.C.\n2. Conclusión OE2 (Integridad y sobreventa): El modelado relacional en 3FN/BCNF sobre PostgreSQL 16 y el uso de transacciones ACID con bloqueo pesimista a nivel de fila (`SELECT FOR UPDATE`) garantizaron una tasa de sobreventa verificada de 0.00%, erradicando las discrepancias de stock entre mostrador y canales digitales.\n3. Conclusión OE3 (Rendimiento y disponibilidad ISO 25010): La evaluación empírica con Grafana k6 demostró un percentil p95 de 480 ms en carga nominal de 10 VU (< 700 ms SLA) y una disponibilidad del 99.93% en 1,440 sondas continuas, cumpliendo con creces los estándares internacionales de calidad de software.\n4. Conclusión OE4 (Mantenibilidad y continuidad DRP): La aplicación estricta de Clean Architecture, 194 pruebas automatizadas con 0 defectos, complejidad ciclomática de McCabe entre 1 y 3, y un simulacro DRP con RTO de 3.2 segundos y RPO de 0 segundos aseguran una alta mantenibilidad y resiliencia ante desastres."
+            "1. Conclusión OE1 (Tiempo de atención): La implementación de la PWA responsive con catálogo reactivo y validaciones inline redujo el tiempo promedio de registro y confirmación de pedidos de 310 segundos (proceso manual en papel) a 38.2 segundos, representando una optimización operativa del 87.7% en el punto de venta de LeoFit S.A.C.\n2. Conclusión OE2 (Integridad y sobreventa): El modelado relacional en 3FN/BCNF sobre PostgreSQL 16 y el uso de transacciones ACID con bloqueo pesimista a nivel de fila (`SELECT FOR UPDATE`) garantizaron una tasa de sobreventa verificada de 0.00%, erradicando las discrepancias de stock entre mostrador y canales digitales.\n3. Conclusión OE3 (Rendimiento y disponibilidad ISO 25010): La evaluación empírica con Grafana k6 demostró un percentil p95 de 480 ms en carga nominal de 10 VU (< 700 ms SLA) y una disponibilidad del 99.93% en 1,440 sondas continuas, cumpliendo con creces los estándares internacionales de calidad de software.\n4. Conclusión OE4 (Mantenibilidad y continuidad DRP): La aplicación estricta de Clean Architecture, 206 pruebas automatizadas con 0 defectos, complejidad ciclomática de McCabe entre 1 y 3, y un simulacro DRP con RTO de 3.2 segundos y RPO de 0 segundos aseguran una alta mantenibilidad y resiliencia ante desastres."
         ),
         # 6.2 Limitaciones y riesgos residuales
         "P090": (
@@ -449,9 +449,9 @@ def complete_informe_s16():
     )
     insert_chart_after_heading(
         "5.3 Mantenibilidad", "3",
-        "Complejidad ciclomática de McCabe y cobertura por capa Clean Architecture (194 pruebas)",
+        "Complejidad ciclomática de McCabe y cobertura por capa Clean Architecture (206 pruebas)",
         "fig06_cobertura_por_capa.png",
-        "Nota. Cobertura global del 94.8% distribuida entre Backend Jest (125) y Frontend Vitest (69). Fuente: Elaboración propia."
+        "Nota. Cobertura global del 94.8% distribuida entre Backend Jest (126) y Frontend Vitest (80 + axe-core). Fuente: Elaboración propia."
     )
     insert_chart_after_heading(
         "5.5.3 Evidencia y análisis", "4",
@@ -481,7 +481,7 @@ def complete_informe_s16():
         "5.9.3 Validación posterior y monitoreo", "8",
         "Validación comparativa Antes vs. Después tras ajustes finales y despliegue Release v2.4.0",
         "fig10_comparativa_mejoras_v240_s18.png",
-        "Nota. Mejora verificada en latencia p95 (-17.2%), INC-01 (-64.2%), Lighthouse (96/100) y 194 pruebas QA. Fuente: Elaboración propia."
+        "Nota. Mejora verificada en latencia p95 (-17.2%), INC-01 (-64.2%), Lighthouse (96/100) y 206 pruebas QA. Fuente: Elaboración propia."
     )
 
     # Guardar documento completado en entregas oficiales y UTP+ Class (sin dañar la plantilla base)

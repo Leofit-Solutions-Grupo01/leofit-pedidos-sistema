@@ -100,7 +100,7 @@ for s in slides_data:
     md_lines.append("")
 
 # Markdown informativo opcional en docs/
-out_md = os.path.join(OFFICIAL_FINAL_DIR, "03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.md")
+out_md = os.path.join(OFFICIAL_FINAL_DIR, "fuentes_markdown", "03_PRESENTACION_OFICIAL_SUSTENTACION_LEOFIT.md")
 with open(out_md, "w", encoding="utf-8") as f:
     f.write("\n".join(md_lines))
 print(f"Markdown Oficial escrito en {out_md}")

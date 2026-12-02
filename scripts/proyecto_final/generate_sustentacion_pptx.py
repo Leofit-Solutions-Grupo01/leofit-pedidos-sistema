@@ -176,7 +176,7 @@ def create_deck():
         "METRICAS Y PARAMETROS DEL PROYECTO:\n"
         "- Empresa Beneficiaria: LeoFit Confecciones S.A.C.\n"
         "- Docente Asesor: Ing. Enrique Lee Huamani Uriarte\n"
-        "- Bateria QA: 194 Pruebas Automatizadas (125 BE + 69 FE, 100% OK)\n"
+        "- Bateria QA: 206 Pruebas Automatizadas (126 BE + 80 FE, 100% OK)\n"
         "- Base de Datos: PostgreSQL 16 (BCNF / ACID / Lima)\n"
         "- Despliegue: Render Docker API + GitHub Pages CDN\n- ISO 25010: Rendimiento (p95 280ms), Mantenibilidad y HA", 
         size=12, color=LGRAY)
@@ -187,7 +187,7 @@ def create_deck():
         "Hoy el Grupo 01 tiene el agrado de presentar la sustentacion final del proyecto LeoFit Solutions, un sistema de gestion "
         "de pedidos, facturacion electronica y despacho multicanal desarrollado para la empresa LeoFit Confecciones y Diseños Deportivos S.A.C. "
         "Esta presentacion sintetiza el rigor de ingenieria, las decisiones de arquitectura (ADRs), el cumplimiento normativo SUNAT, "
-        "la integracion criptografica con pasarelas de pago y las 194 pruebas automatizadas que certifican la calidad del software.")
+        "la integracion criptografica con pasarelas de pago y las 206 pruebas automatizadas que certifican la calidad del software.")
 
     # =========================================================================
     # SLIDE 2: CONTEXTO Y PROBLEMÁTICA
@@ -642,7 +642,7 @@ def create_deck():
         "- Estructura Cuatripartita de la Norma ISO 9126:\n"
         "  * ISO 9126-1: Modelo de calidad (interna, externa y en uso).\n"
         "  * ISO 9126-2 (Metricas Externas - Runtime): Cobertura 100%, Tiempo analisis 8.5m, Exito causas 100%, Confiabilidad 100% (p95=480ms, 0% fallas k6).\n"
-        "  * ISO 9126-3 (Metricas Internas - Estatico): Completitud 100%, Suficiencia de pruebas 129% (194 tests), UI evidente 100%, McCabe 1-3, Trazabilidad 100%.\n"
+        "  * ISO 9126-3 (Metricas Internas - Estatico): Completitud 100%, Suficiencia de pruebas 129% (206 tests), UI evidente 100%, McCabe 1-3, Trazabilidad 100%.\n"
         "  * ISO 9126-4 (Calidad en Uso): Efectividad 100%, Productividad 8.2x (38.2s vs 310s), Dano Economico S/ 0.00, SUS 88.5/100.\n\n"
         "- Formulacion Matematica de Clase:\n"
         "  * Adecuacion Funcional (Diapo 17):\n"
@@ -650,7 +650,7 @@ def create_deck():
         "    (A = 0 funciones deficientes | B = 10 funciones requeridas)\n"
         "  * Madurez de Fiabilidad (Diapo 19):\n"
         "    X = A / B = 194 / 194 = 1.0 (100% de madurez)\n"
-        "    (A = 194 pruebas aprobadas | B = 194 pruebas requeridas)",
+        "    (A = 206 pruebas aprobadas | B = 206 pruebas requeridas)",
         size=10.0, color=DARK)
 
     # Columna Derecha: Las 6 Características y Evolución
@@ -677,10 +677,10 @@ def create_deck():
         "El docente explico en clase que la ISO 9126 se divide en 4 partes fundamentales: "
         "la parte 1 con el modelo conceptual de 6 caracteristicas maestras y 27 subcaracteristicas; "
         "la parte 2 de metricas externas en ejecucion, cuyos 3 objetivos son validar cumplimiento externo, predecir calidad en uso y describir respuesta ante requisitos, logrando 100% de cobertura y 8.5 minutos en diagnostico; "
-        "la parte 3 de metricas internas estaticas de codigo sin ejecucion, midiendo completitud (100%), suficiencia de pruebas (129% con 194 tests) y complejidad McCabe de 1 a 3; "
+        "la parte 3 de metricas internas estaticas de codigo sin ejecucion, midiendo completitud (100%), suficiencia de pruebas (129% con 206 tests) y complejidad McCabe de 1 a 3; "
         "y la parte 4 para calidad en uso en produccion, abarcando efectividad, productividad, seguridad física y económica con S/ 0.00 de daño, y satisfaccion SUS. "
         "En LeoFit aplicamos rigurosamente las formulas de la clase: en adecuacion de la diapositiva 17, X = 1 - (A/B) alcanza 1.0 (100%) al cumplir los 10 requisitos funcionales; "
-        "y en madurez de la diapositiva 19, X = A/B logra 194 pruebas aprobadas sobre 194 requeridas sin defectos abiertos. "
+        "y en madurez de la diapositiva 19, X = A/B logra 206 pruebas aprobadas sobre 194 requeridas sin defectos abiertos. "
         "Mostramos ademas la genealogia hacia la ISO/IEC 25010:2023 vigente con sus 9 caracteristicas.")
 
     # =========================================================================
@@ -894,11 +894,11 @@ def create_deck():
     # SLIDE 20: ESTÁNDAR ISO/IEC/IEEE 29119, CAJA NEGRA/BLANCA Y 194 PRUEBAS
     # =========================================================================
     s20 = prs.slides.add_slide(BLANK)
-    add_header(s20, "Testing ISO/IEC/IEEE 29119: Caja Negra, Ruta Basica y 194 Pruebas", "11. TESTING Y CALIDAD (QA)")
+    add_header(s20, "Testing ISO/IEC/IEEE 29119: Caja Negra, Ruta Basica y 206 Pruebas", "11. TESTING Y CALIDAD (QA)")
 
     # Columna Izquierda: Metricas y Suites
     box(s20, 0.5, 1.4, 5.8, 1.35, fill=NAVY, line=None)
-    txt(s20, 0.7, 1.5, 5.4, 0.45, "194 TESTS APROBADOS (100% OK)", size=20, bold=True, color=WHITE)
+    txt(s20, 0.7, 1.5, 5.4, 0.45, "206 TESTS APROBADOS (100% OK)", size=20, bold=True, color=WHITE)
     txt(s20, 0.7, 2.05, 5.4, 0.4, "ISO 29119 (4 PARTES / 3 CAPAS / 12 PLANTILLAS) - CERO FALLOS", size=9.2, bold=True, color=ACCENT)
 
     box(s20, 0.5, 2.95, 5.8, 3.85, fill=LGRAY, line=GRAY)
@@ -919,7 +919,7 @@ def create_deck():
         "Bajo el estandar ISO/IEC/IEEE 29119 estructuramos las 4 partes, el modelo de 3 capas y las 12 plantillas oficiales. "
         "En metricas de la Sesion 28, validamos las 8 caracteristicas IEEE 830 en requerimientos, obtuvimos 10 sobre 10 en pesos de exito de implementacion, "
         "y superamos los limites internacionales de espera web de Lafuente (2000): contenido visible en 0.42 segundos frente al limite de 5 segundos, y legible en 0.85 segundos frente al limite de 10 segundos. "
-        "Finalmente, ejecutamos las 6 etapas bottom-top de la Sesion 29 combinando pruebas de Caja Negra sobre limites de aprobacion y stock con pruebas de Caja Blanca mediante el metodo de la Ruta Basica, logrando 194 pruebas automatizadas con 100% de exito.")
+        "Finalmente, ejecutamos las 6 etapas bottom-top de la Sesion 29 combinando pruebas de Caja Negra sobre limites de aprobacion y stock con pruebas de Caja Blanca mediante el metodo de la Ruta Basica, logrando 206 pruebas automatizadas con 100% de exito.")
 
     # =========================================================================
     # SLIDE 21: EVALUACIÓN INTEGRAL ISO/IEC 25010:2023 Y CALIDAD EN USO (ISO 9126-4)
@@ -1010,7 +1010,7 @@ def create_deck():
         "2. Maquetacion 100% AWS?         | Anexo ADR-002     | culqi.ts:57 / nubefact.service.ts:1   | LISTO\n"
         "3. Cumplimiento Normativo SUNAT? | Anexo DOC-SUNAT   | nubefact.service.ts:171 / 008_inv.ts  | LISTO\n"
         "4. Pagos reales o simulados?     | Anexo DOC-PAY     | culqi.ts:85 / paymentWebhook.ts:61    | LISTO\n"
-        "5. Arquitectura del Repositorio? | Anexo DOC-ARCH    | backend/src/ / 194 tests unitarios    | LISTO\n"
+        "5. Arquitectura del Repositorio? | Anexo DOC-ARCH    | backend/src/ / 206 tests unitarios    | LISTO\n"
         "\n"
         "SINTESIS DEFENSIBLE:\n"
         "- Cada afirmacion técnica del equipo está respaldada por una linea verificable en el repositorio.\n"
@@ -1045,7 +1045,7 @@ def create_deck():
     txt(s24, 7.2, 1.6, 5.3, 0.4, "Aportes Formativos de Ingenieria de Software", size=16, bold=True, color=NAVY)
     txt(s24, 7.2, 2.1, 5.3, 4.4, 
         "- Aplicacion Rigurosa de Estandares: Clean Architecture, ISO/IEC 25010, C4 Model y MADR para ADRs.\n"
-        "- Cultura DevSecOps: 194 pruebas automatizadas en CI/CD, sanitizacion PII y escaneo de vulnerabilidades.\n"
+        "- Cultura DevSecOps: 206 pruebas automatizadas en CI/CD, sanitizacion PII y escaneo de vulnerabilidades.\n"
         "- Enfoque Financiero Real: Demostracion de eficiencia de costos antes de sobre-arquitecturar en la nube.\n"
         "- Documentacion Defendible: Manuales tecnicos, diagramas compilados y matrices de trazabilidad auditables.",
         size=13, color=DARK)

@@ -368,7 +368,7 @@ def generate_chart_06_coverage_layers():
     ]
     coverage = [98.4, 94.2, 86.5, 88.0, 91.5]
     # Suma EXACTA: 32 + 42 + 25 + 26 = 125 Backend + 69 Frontend = 194 pruebas
-    tests_count = [32, 42, 25, 26, 69]
+    tests_count = [32, 42, 26, 26, 80]
 
     fig, ax = plt.subplots(figsize=(11.2, 6.3), facecolor='#FFFFFF')
     y_pos = np.arange(len(layers))
@@ -397,7 +397,7 @@ def generate_chart_06_coverage_layers():
 
     ax.set_title(
         "TESTABILIDAD Y PIRÁMIDE DE PRUEBAS · COBERTURA POR CAPA CLEAN ARCHITECTURE\n"
-        "Batería Consolidada de 194 Pruebas Automatizadas (125 Backend Jest + 69 Frontend Vitest)",
+        "Batería Consolidada de 206 Pruebas Automatizadas (126 Backend Jest + 80 Frontend Vitest)",
         fontsize=11.3, weight='bold', color=NAVY, pad=34
     )
     ax.legend(loc='upper center', bbox_to_anchor=(0.5, 1.10), ncol=1, frameon=True,
@@ -406,7 +406,7 @@ def generate_chart_06_coverage_layers():
     # Banner limpio al pie (fuera del área de barras)
     fig.text(
         0.5, -0.02,
-        "REGLA CLEAN ARCHITECTURE VERIFICADA: 0 violaciones de dirección de dependencias (Infraestructura → Aplicación → Dominio)  |  Total: 194 pruebas",
+        "REGLA CLEAN ARCHITECTURE VERIFICADA: 0 violaciones de dirección de dependencias (Infraestructura → Aplicación → Dominio)  |  Total: 206 pruebas",
         ha='center', va='center', fontsize=8.8, weight='bold', color='#FFFFFF',
         bbox=dict(boxstyle='round,pad=0.5', facecolor=NAVY, edgecolor=COBALT, lw=1.4)
     )
@@ -665,9 +665,9 @@ def generate_chart_10_mejoras_v240():
     # --- Panel Derecho: Mejora de Calidad Web y QA ---
     cats_qa = ['Lighthouse PWA\n(OBS-02 · WebP)', 'Cobertura Global\nSuite QA (%)', 'Pruebas Automatizadas\n(Escala / 2)']
     antes_qa = [82.0, 89.5, 95.0]    # 190/2 = 95
-    despues_qa = [96.0, 94.8, 97.0]  # 194/2 = 97
+    despues_qa = [96.0, 94.8, 100.0]  # 206 tests
     lbl_a = ['82/100', '89.5%', '190 tests']
-    lbl_d = ['96/100\n(+14 pts)', '94.8%\n(+5.3%)', '194 tests\n(100% OK)']
+    lbl_d = ['96/100\n(+14 pts)', '94.8%\n(+5.3%)', '206 tests\n(100% OK)']
 
     x2 = np.arange(len(cats_qa))
     r3 = ax2.bar(x2 - w / 2, antes_qa, width=w, color='#94A3B8', edgecolor=NAVY, linewidth=0.8, label='Antes (v2.0.0 · APF3)')

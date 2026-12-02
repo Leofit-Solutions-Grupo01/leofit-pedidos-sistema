@@ -5,7 +5,7 @@
              bajo Normas APA 7ma Edición, integrando el 100% de la evidencia acumulativa:
              - APF1, APF2, APF3 e ISO/IEC 25010 Semanas 10-11 (Secciones 11.5 y 11.6).
              - Unidad 4 Semanas 14 y 15: Eficiencia de Desempeño (k6 p50/p95/p99), Flexibilidad
-               (Adaptabilidad y Escalabilidad) y Mantenibilidad (Clean Architecture, McCabe, 194 tests,
+               (Adaptabilidad y Escalabilidad) y Mantenibilidad (Clean Architecture, McCabe, 206 tests,
                ISO/IEC/IEEE 29119) + 6 gráficos científicos de 300 DPI (Secciones 14.3, 14.4, 14.5).
              - Unidad 4 Semanas 16, 17 y 18: Confiabilidad (SLI 99.93%), Tolerancia a Fallos (FAL-01
                Circuit Breaker 420 ms, FAL-02 PWA Offline IndexedDB, HA vs HPC), DRP (REC-01 RTO 3.2 s,
@@ -131,7 +131,7 @@ def main():
                 "30/11/2026",
                 "Cierre Unidad 4 y Sustentación Final (S14–S18)",
                 "Equipo Grupo 01",
-                "Integración completa de Unidad 4 ISO/IEC 25010:2023: S14 Rendimiento k6 (p95=480 ms) y Flexibilidad; S15 Mantenibilidad (Clean Architecture, McCabe 1-3, 194 tests, ISO 29119); S16 Confiabilidad (SLI 99.93%), Tolerancia a Fallos (Circuit Breaker 420 ms, PWA offline), DRP (RTO 3.2 s, RPO 0 s PITR WAL), Incidentes INC-01/INC-02, Cierre OBS-01..03 y Release v2.4.0."
+                "Integración completa de Unidad 4 ISO/IEC 25010:2023: S14 Rendimiento k6 (p95=480 ms) y Flexibilidad; S15 Mantenibilidad (Clean Architecture, McCabe 1-3, 206 tests, ISO 29119); S16 Confiabilidad (SLI 99.93%), Tolerancia a Fallos (Circuit Breaker 420 ms, PWA offline), DRP (RTO 3.2 s, RPO 0 s PITR WAL), Incidentes INC-01/INC-02, Cierre OBS-01..03 y Release v2.4.0."
             ]
             for idx, v in enumerate(vals):
                 row.cells[idx].text = v
@@ -229,7 +229,7 @@ def main():
         insert_p_before(parte5_p, "14.5  Evaluación de Mantenibilidad, Complejidad Ciclomática e ISO/IEC/IEEE 29119 (Semana 15)", style="Heading 3")
         insert_p_before(
             parte5_p,
-            "En la Semana 15 se auditó cuantitativamente la característica Mantenibilidad (Maintainability) en sus cuatro pilares operativos: (1) Modularidad: separación estricta en 4 capas bajo Clean Architecture (routes -> controllers -> services -> repositories) con inversión de dependencias; (2) Reusabilidad: componentes transversales sin duplicación de lógica —middleware RBAC requireRole reutilizado en 14 endpoints, middleware de idempotencia RFC 8785, validador Zod y servicio centralizado de PDF—; (3) Modificabilidad: verificada mediante el cambio real de regla de negocio CHG-01 (descuento progresivo por volumen textil), cuyo radio de impacto (blast radius) se limitó exactamente a 2 archivos (order.service.ts y orders.test.ts), con 0 cambios en controladores, rutas o esquema SQL; y (4) Testabilidad: baja complejidad ciclomática de McCabe (rango de 1 a 3 por función, muy por debajo del umbral crítico de 10) respaldada por una batería automatizada de 194 pruebas (125 Backend Jest + 69 Frontend Vitest) alineada al proceso de pruebas de ISO/IEC/IEEE 29119 (Partes 1–4, pruebas de caja negra con particiones de equivalencia/valores límite y caja blanca con ruta básica)."
+            "En la Semana 15 se auditó cuantitativamente la característica Mantenibilidad (Maintainability) en sus cuatro pilares operativos: (1) Modularidad: separación estricta en 4 capas bajo Clean Architecture (routes -> controllers -> services -> repositories) con inversión de dependencias; (2) Reusabilidad: componentes transversales sin duplicación de lógica —middleware RBAC requireRole reutilizado en 14 endpoints, middleware de idempotencia RFC 8785, validador Zod y servicio centralizado de PDF—; (3) Modificabilidad: verificada mediante el cambio real de regla de negocio CHG-01 (descuento progresivo por volumen textil), cuyo radio de impacto (blast radius) se limitó exactamente a 2 archivos (order.service.ts y orders.test.ts), con 0 cambios en controladores, rutas o esquema SQL; y (4) Testabilidad: baja complejidad ciclomática de McCabe (rango de 1 a 3 por función, muy por debajo del umbral crítico de 10) respaldada por una batería automatizada de 206 pruebas (126 Backend Jest + 80 Frontend Vitest + axe-core) alineada al proceso de pruebas de ISO/IEC/IEEE 29119 (Partes 1–4, pruebas de caja negra con particiones de equivalencia/valores límite y caja blanca con ruta básica)."
         )
         insert_p_before(parte5_p, "Tabla 20C. Matriz síntesis de evaluación cuantitativa de mantenibilidad (Semana 15)")
         insert_tbl_before(doc, parte5_p, [
@@ -238,7 +238,7 @@ def main():
             ["Reusabilidad", "Porcentaje de duplicación de código / Middlewares", "< 5% duplicación", "1.4% duplicación; 14 endpoints con requireRole", "CONFORME"],
             ["Modificabilidad", "Radio de impacto (Blast Radius) en cambio CHG-01", "<= 3 archivos", "2 archivos (service + test), 0 regresión", "CONFORME"],
             ["Analizabilidad", "Complejidad Ciclomática de McCabe (M)", "M <= 10", "M entre 1 y 3 (promedio 2.1)", "CONFORME"],
-            ["Testabilidad", "Batería automatizada CI/CD y cobertura global", ">= 80% / 100% pass", "194/194 tests (125 BE + 69 FE), cobertura 94.8%", "CONFORME"]
+            ["Testabilidad", "Batería automatizada CI/CD y cobertura global", ">= 80% / 100% pass", "206/206 tests (126 BE + 80 FE), cobertura 94.8%", "CONFORME"]
         ])
         insert_p_before(parte5_p, "Nota. Auditoría ejecutada sobre el repositorio oficial GitHub bajo estándares ISO/IEC 25010:2023 e ISO/IEC/IEEE 29119. Fuente: Elaboración propia.")
 
@@ -250,7 +250,7 @@ def main():
         )
         insert_figure_before(
             parte5_p, "Figura 22E",
-            "Cobertura de pruebas unitarias e integración por capa arquitectónica (194 tests)",
+            "Cobertura de pruebas unitarias e integración por capa arquitectónica (206 tests)",
             "fig06_cobertura_por_capa.png",
             "Nota. Distribución de cobertura automatizada en Backend (Jest/Supertest) y Frontend (Vitest/RTL). Fuente: Elaboración propia."
         )
@@ -360,7 +360,7 @@ def main():
         insert_p_before(chap17_p, "16.6  Revisión Final, Despliegue de Release v2.4.0 y Cierre de Observaciones (Semanas 17 y 18)", style="Heading 3")
         insert_p_before(
             chap17_p,
-            "Durante las Semanas 17 y 18 se ejecutó el cierre de observaciones de auditoría, el empaquetado de la versión oficial Release v2.4.0 en la rama main del repositorio y la verificación comparativa Antes vs. Después mediante pruebas de regresión completas (194 pruebas automatizadas al 100% y smoke test de checkout atómico en 180 ms)."
+            "Durante las Semanas 17 y 18 se ejecutó el cierre de observaciones de auditoría, el empaquetado de la versión oficial Release v2.4.0 en la rama main del repositorio y la verificación comparativa Antes vs. Después mediante pruebas de regresión completas (206 pruebas automatizadas al 100% y smoke test de checkout atómico en 180 ms)."
         )
         insert_p_before(chap17_p, "Tabla 22F. Cierre de observaciones de auditoría y comparativa de mejora Antes vs. Después (Release v2.4.0)")
         insert_tbl_before(doc, chap17_p, [
@@ -369,7 +369,7 @@ def main():
             ["OBS-02", "Peso elevado de imágenes del catálogo en red 4G", "Conversión WebP y compresión CDN; Lighthouse 96/100", "CERRADA (EV-07)"],
             ["OBS-03", "Mensajes genéricos ante errores de validación SUNAT", "Mapeo estricto de códigos de excepción UBL 2.1", "CERRADA (EV-07)"],
             ["Latencia p95", "580 ms (pre-optimización B-Tree y pool)", "480 ms (-17.2%, holgura de 220 ms bajo SLO 700 ms)", "MEJORADA (EV-01)"],
-            ["Suite QA CI/CD", "190 pruebas automatizadas (APF3)", "194 pruebas aprobadas (125 Jest + 69 Vitest, 94.8% cov.)", "CERTIFICADA (EV-08)"]
+            ["Suite QA CI/CD", "190 pruebas automatizadas (APF3)", "206 pruebas aprobadas (126 Jest + 80 Vitest + axe-core, 0 criticas SAST/Playwright)", "CERTIFICADA (EV-08)"]
         ])
         insert_p_before(chap17_p, "Nota. Versión desplegada con respaldo previo Neon (leofit_db_pre_deploy_v240) y plan de reversión en 1 clic. Fuente: Elaboración propia.")
 
@@ -377,7 +377,7 @@ def main():
             chap17_p, "Figura 25D",
             "Validación comparativa Antes vs. Después tras cierre de observaciones y despliegue Release v2.4.0",
             "fig10_comparativa_mejoras_v240_s18.png",
-            "Nota. Reducción de latencia p95 (-17.2%) e INC-01 (-64.2%), Lighthouse 96/100 y 194 pruebas aprobadas. Fuente: Elaboración propia."
+            "Nota. Reducción de latencia p95 (-17.2%) e INC-01 (-64.2%), Lighthouse 96/100 y 206 pruebas aprobadas. Fuente: Elaboración propia."
         )
 
         insert_p_before(chap17_p, "Tabla 22G. Catálogo maestro de evidencias técnicas de la Unidad 4 (EV-01 a EV-08)")
@@ -390,7 +390,7 @@ def main():
             ["EV-05", "frontend/public/sw.js + pruebas PWA IndexedDB Offline", "Encolamiento local offline y sincronización sin duplicados", "16.4"],
             ["EV-06", "docs/02_CALIDAD_Y_AUDITORIA/05_operaciones_respaldo_drp/BACKUP_RESTORE_DRILL.md", "Simulacro REC-01 con RTO 3.2 s (12 s total) y RPO 0 s PITR", "16.5"],
             ["EV-07", "docs/01_ENTREGA_FINAL_PROYECTO_SEMANA_18/04_PLAN_AUDITORIA_CALIDAD_Y_TRAZABILIDAD_LEOFIT.xlsx", "Matriz integral de auditoría, cierre OBS-01..03 y trazabilidad", "16.6"],
-            ["EV-08", ".github/workflows/backend-ci-cd.yml + deploy.yml (Release v2.4.0)", "Ejecución 100% exitosa de 194 tests y despliegue continuo", "14.5 / 16.6"]
+            ["EV-08", ".github/workflows/backend-ci-cd.yml + deploy.yml (Release v2.4.0)", "Ejecución 100% exitosa de 206 tests y despliegue continuo", "14.5 / 16.6"]
         ])
         insert_p_before(chap17_p, "Nota. Todas las evidencias están libres de secretos o credenciales privadas y son verificables en GitHub. Fuente: Elaboración propia.")
 
@@ -401,7 +401,7 @@ def main():
         print("Agregando Hito Unidad 4 (Semanas 14-18) en Capítulo 18.1...")
         insert_p_before(
             p_182,
-            "Hito Unidad 4 y Cierre Final (Noviembre 2026 — Semanas 14 a 18, Release v2.4.0): Se culminó la auditoría integral bajo ISO/IEC 25010:2023 e ISO/IEC/IEEE 29119, acreditando rendimiento k6 (p95 = 480 ms < 700 ms, 45.6 TPS), flexibilidad multi-entorno y escalabilidad stateless, mantenibilidad con complejidad ciclomática de McCabe entre 1 y 3 sobre 194 pruebas automatizadas (94.8% cobertura), confiabilidad con disponibilidad empírica SLI de 99.93% (DIS-01), tolerancia a fallos (Circuit Breaker 420 ms y PWA offline), recuperación DRP verificada (REC-01: RTO 3.2 s / RPO 0 s PITR WAL) y cierre de observaciones OBS-01 a OBS-03.",
+            "Hito Unidad 4 y Cierre Final (Noviembre 2026 — Semanas 14 a 18, Release v2.4.0): Se culminó la auditoría integral bajo ISO/IEC 25010:2023 e ISO/IEC/IEEE 29119, acreditando rendimiento k6 (p95 = 480 ms < 700 ms, 45.6 TPS), flexibilidad multi-entorno y escalabilidad stateless, mantenibilidad con complejidad ciclomática de McCabe entre 1 y 3 sobre 206 pruebas automatizadas (94.8% cobertura), confiabilidad con disponibilidad empírica SLI de 99.93% (DIS-01), tolerancia a fallos (Circuit Breaker 420 ms y PWA offline), recuperación DRP verificada (REC-01: RTO 3.2 s / RPO 0 s PITR WAL) y cierre de observaciones OBS-01 a OBS-03.",
             style="List Bullet"
         )
 
