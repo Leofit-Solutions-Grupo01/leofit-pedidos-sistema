@@ -172,7 +172,7 @@ En cumplimiento del **Principio de Kerckhoffs** de la criptografía moderna (don
 ## 4. Calidad de Producto: Funcionalidad, Compatibilidad e Interacción (Síntesis APF3)
 
 ### 4.1 Adecuación Funcional (100% de Cumplimiento)
-Se verificó la idoneidad y completitud de los 10 Requisitos Funcionales mediante 194 casos de prueba automatizados ejecutados en suites de pruebas unitarias y de integración, alcanzando 0 defectos abiertos y una cobertura superior al 80% en módulos de dominio crítico.
+Se verificó la idoneidad y completitud de los 10 Requisitos Funcionales mediante 206 casos de prueba automatizados ejecutados en suites de pruebas unitarias y de integración, alcanzando 0 defectos abiertos y una cobertura superior al 80% en módulos de dominio crítico.
 
 ### 4.2 Compatibilidad e Interoperabilidad
 Se evaluó la interoperabilidad del sistema mediante integración con servicios externos reales:
@@ -215,7 +215,7 @@ La norma ISO/IEC 9126 se estructura de manera sistemática en cuatro partes comp
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **ISO 9126-1** | Modelo Conceptual | Ciclo de vida completo | Taxonomía de Calidad Interna, Externa y en Uso | Matriz de trazabilidad y RNF | 6 características y 27 subcaracterísticas mapeadas |
 | **ISO 9126-2** | Métricas Externas | Software en Ejecución (Runtime) | Rendimiento, latencia, errores y concurrencia | Grafana k6 + Express APM | Mediana $p50 = 120\text{ ms}$, **$p95 = 480\text{ ms}$**, 0.0% errores |
-| **ISO 9126-3** | Métricas Internas | Software sin Ejecución (Estático) | Mantenibilidad, modularidad y complejidad | ESLint, TypeScript Compiler, McCabe | Complejidad McCabe **1 a 3** ($\le 4$), 194 pruebas unitarias |
+| **ISO 9126-3** | Métricas Internas | Software sin Ejecución (Estático) | Mantenibilidad, modularidad y complejidad | ESLint, TypeScript Compiler, McCabe | Complejidad McCabe **1 a 3** ($\le 4$), 206 pruebas unitarias |
 | **ISO 9126-4** | Calidad en Uso | Software en Producción Comercial | Eficacia, satisfacción, productividad y ausencia de daño | System Usability Scale (SUS) + Cronometraje | **Puntaje SUS 88.5 / 100**, tiempo reducido 87.6%, Daño S/ 0.00 |
 
 ---
@@ -246,9 +246,9 @@ Capacidad del software para mantener su nivel de rendimiento bajo condiciones es
   *Métrica Formal de Clase (Diapositiva 19):*
   $$X = \frac{A}{B}$$
   Donde:
-  - $A =$ Número de casos de prueba ejecutados y aprobados satisfactoriamente ($A = 194$ pruebas automatizadas).
-  - $B =$ Número total de casos de prueba planificados y requeridos en el plan de calidad ($B = 194$).
-  $$X = \frac{194}{194} = 1.0 \implies 100\%\text{ de Madurez (Cero Defectos Abiertos)}$$
+  - $A =$ Número de casos de prueba ejecutados y aprobados satisfactoriamente ($A = 206$ pruebas automatizadas).
+  - $B =$ Número total de casos de prueba planificados y requeridos en el plan de calidad ($B = 206$).
+  $$X = \frac{206}{206} = 1.0 \implies 100\%\text{ de Madurez (Cero Defectos Abiertos)}$$
   *En pruebas dinámicas de carga masiva k6:*
   $$\text{Tasa de Solicitudes Fallidas} = \frac{\text{Solicitudes HTTP 5xx Fallidas}}{\text{Total de Solicitudes Procesadas}} = \frac{0}{34,200} = 0.00\%$$
 - **Tolerancia a fallos:** Capacidad de mantener un nivel especificado de prestaciones ante fallos del software o de la infraestructura externa. Si un operador pierde la señal de internet móvil en las galerías de Gamarra, la Progressive Web App (PWA) activa sus Service Workers y caché en IndexedDB para no interrumpir la consulta de stock. En la base de datos, compras concurrentes sobre la última prenda bloquean la fila con `SELECT ... FOR UPDATE` y aplican claves de idempotencia (RFC 8785), impidiendo transacciones dobles o cobros duplicados.
@@ -292,7 +292,7 @@ En estricto cumplimiento del formato estandarizado exigido en la Sesión 21 del 
 | **Propósito** | Determinar qué tan completa está la implementación funcional frente a los requerimientos contratados. | Determinar cuántos de los casos de prueba requeridos están cubiertos y aprobados en el plan de pruebas. |
 | **Método de Aplicación** | Contar las funciones faltantes o deficientes detectadas en la evaluación ($A$) y comparar con el número de funciones descritas en la especificación de requisitos ($B$). | Contar los casos de prueba planificados y ejecutados satisfactoriamente ($A$) y comparar con el número de casos de prueba requeridos para cobertura adecuada ($B$). |
 | **Medición y Fórmula Matemática** | $$X = 1 - \left(\frac{A}{B}\right)$$ Donde $A =$ funciones faltantes; $B =$ funciones especificadas. | $$X = \frac{A}{B}$$ Donde $A =$ pruebas ejecutadas en el plan; $B =$ pruebas requeridas. |
-| **Cálculo Real en LeoFit** | Faltan $A = 0$ funciones de $B = 10$ especificadas:<br>$$X = 1 - \left(\frac{0}{10}\right) = \mathbf{1.00}\ (100\%\text{ de completitud})$$ | Se ejecutaron $A = 194$ pruebas sobre $B = 194$ planificadas (y $150$ mínimas base):<br>$$X = \frac{194}{194} = \mathbf{1.00}\ (100\%\text{ madurez})\ \mid\ \frac{194}{150} = \mathbf{1.293}\ (129.3\%)$$ |
+| **Cálculo Real en LeoFit** | Faltan $A = 0$ funciones de $B = 10$ especificadas:<br>$$X = 1 - \left(\frac{0}{10}\right) = \mathbf{1.00}\ (100\%\text{ de completitud})$$ | Se ejecutaron $A = 206$ pruebas sobre $B = 206$ planificadas (y $150$ mínimas base):<br>$$X = \frac{206}{206} = \mathbf{1.00}\ (100\%\text{ madurez})\ \mid\ \frac{206}{150} = \mathbf{1.373}\ (137.3\%)$$ |
 | **Interpretación** | $0 \le X \le 1$. Cuanto más cercano a $1.0$, más completa es la implementación. | $0 \le X$. Cuanto mayor sea $X$, mayor es la suficiencia probatoria y madurez. |
 | **Tipo de Escala** | **Absoluta** | **Absoluta** |
 | **Tipo de Medida** | `X = count / count` (`A = count`, `B = count`) | `X = count / count` (`A = count`, `B = count`) |
@@ -335,7 +335,7 @@ Las métricas internas miden los atributos intrínsecos del software analizando 
 | Métrica de Clase | Definición y Fórmula Operativa | Valor Obtenido en LeoFit | Estado y Criterio de Calidad |
 | :--- | :--- | :--- | :--- |
 | **% Completitud de la implementación funcional** | $\frac{\text{Requisitos Funcionales Implementados en Código}}{\text{Total de Requisitos Funcionales Especificados}} \times 100\%$ | $\frac{10}{10} \times 100\% = \mathbf{100.0\%}$ | **CUMPLE:** 10 de 10 RF implementados en controladores, servicios y repositorios. |
-| **% Suficiencia de las pruebas** | $\frac{\text{Casos de Prueba Unitarios e Integración Codificados}}{\text{Casos de Prueba Mínimos Planificados}} \times 100\%$ | $\frac{194}{150} \times 100\% = \mathbf{129.3\%}$ | **SOBRESALIENTE:** 206 pruebas automatizadas (125 Backend + 69 Frontend) superan el plan base. |
+| **% Suficiencia de las pruebas** | $\frac{\text{Casos de Prueba Unitarios e Integración Codificados}}{\text{Casos de Prueba Mínimos Planificados}} \times 100\%$ | $\frac{206}{150} \times 100\% = \mathbf{137.3\%}$ | **SOBRESALIENTE:** 206 pruebas automatizadas (126 Backend + 80 Frontend) superan el plan base. |
 | **% Funcionalidades evidentes para el usuario** | $\frac{\text{Componentes UI con Affordances Claros e Iconografía}}{\text{Total de Pantallas y Formularios del Sistema}} \times 100\%$ | $\frac{18}{18} \times 100\% = \mathbf{100.0\%}$ | **CUMPLE:** Diseño PWA mobile-first intuitivo con contraste validado WCAG 2.1 AA/AAA. |
 | **% Tiempo de respuesta promedio estimado / Complejidad** | Complejidad Ciclomática de McCabe ($V(G)$) por método comercial; correlaciona la ruta lógica con la latencia algorítmica. | $V(G) = \mathbf{1\text{ a }3}$ (Límite óptimo $\le 4$) | **CUMPLE:** Cero funciones complejas ($V(G) > 5$). Métodos puros con tiempo computacional $O(1)$. |
 | **% Trazabilidad de cambios** | $\frac{\text{Commits Semánticos Vinculados a Requisitos/Sprints}}{\text{Total de Commits en Repositorio GitHub}} \times 100\%$ | $\frac{245}{245} \times 100\% = \mathbf{100.0\%}$ | **CUMPLE:** Adopción estricta de Conventional Commits y Pull Requests protegidos con Quality Gates. |
@@ -735,7 +735,7 @@ Siguiendo las directrices de pruebas eficientes, la estrategia de aseguramiento 
 | **TST-03** | Envío de solicitud con Idempotency-Key duplicada | Retorno de respuesta en caché sin duplicar cobro ni pedido | Retorno exacto del pedido original sin duplicidad | **APROBADO** | `idempotency.test.ts` (L62) |
 | **TST-04** | Solicitud masiva que supera el límite de velocidad (Rate Limit) | Rechazo automático con código HTTP 429 Too Many Requests | Petición bloqueada con header Retry-After | **APROBADO** | `rateLimit.test.ts` (L34) |
 
-**Figura 5.5.** *Pirámide de Pruebas y Cobertura de Código por Capa Arquitectónica Clean Architecture (194 Pruebas Automatizadas 100% Passing)*
+**Figura 5.5.** *Pirámide de Pruebas y Cobertura de Código por Capa Arquitectónica Clean Architecture (206 Pruebas Automatizadas 100% Passing)*
 
 ![Figura 5.5: Cobertura de Código y Dirección de Dependencias Clean Architecture](../graficos/fig06_cobertura_por_capa.png)
 
@@ -748,7 +748,7 @@ Siguiendo las directrices de pruebas eficientes, la estrategia de aseguramiento 
 | **Modularidad** | Estructura en capas en `src/` (routes, services, repositories) | Separación estricta; componentes altamente cohesivos y desacoplados | **CONFORME** |
 | **Reusabilidad** | Middlewares compartidos y componentes UI reutilizados | Cero duplicación en seguridad, generación de PDFs e idempotencia | **CONFORME** |
 | **Modificabilidad** | Cambio CHG-01 en `order.service.ts` registrado en Git | Blast radius mínimo (2 archivos); 0 alteraciones en BD | **CONFORME** |
-| **Testabilidad** | Batería de 194 pruebas automáticas en Vitest y Jest | Cobertura > 80% en core; complejidad ciclomática de 1 a 3 | **CONFORME** |
+| **Testabilidad** | Batería de 206 pruebas automáticas en Vitest y Jest | Cobertura > 80% en core; complejidad ciclomática de 1 a 3 | **CONFORME** |
 
 ##### C. Estándar Internacional ISO/IEC/IEEE 29119 (Sesión 27): Las 4 Partes, 3 Capas y 12 Plantillas
 El aseguramiento de pruebas de LeoFit Solutions se rige por las **4 partes oficiales** del estándar **ISO/IEC/IEEE 29119**:
@@ -861,7 +861,7 @@ El sílabo prevé confiabilidad (disponibilidad, tolerancia a fallos y capacidad
 | Semana | Próxima Actividad | Responsable | Fecha | Evidencia que se Entregará |
 | :--- | :--- | :--- | :--- | :--- |
 | **16** | Disponibilidad (`DIS-01` SLI 99.93%), tolerancia a fallos (`FAL-01`/`FAL-02`) y recuperación DRP (`REC-01` RTO 3.2 s / RPO 0 s) | Jim Dávila / Daniel Rojas | 25/11/2026 | Informe Semana 16, `fig07`–`fig09` y `BACKUP_RESTORE_DRILL.md` |
-| **17** | Revisión integral, cierre de observaciones (`OBS-01` a `OBS-03`) e incidentes (`INC-01`/`INC-02`) | Lady Loayza / Víctor Cárdenas | 28/11/2026 | Release `v2.4.0`, `fig10` comparativa Antes/Después y 194 tests OK |
+| **17** | Revisión integral, cierre de observaciones (`OBS-01` a `OBS-03`) e incidentes (`INC-01`/`INC-02`) | Lady Loayza / Víctor Cárdenas | 28/11/2026 | Release `v2.4.0`, `fig10` comparativa Antes/Después y 206 tests OK |
 | **18** | Monitoreo final, empaquetado de entregables APA 7 y sustentación ante jurado UTP | Todo el Grupo 01 | 01/12/2026 | Paquete oficial S18 (Word, Excel, PPTX 25 slides) y demo en vivo |
 
 ---
