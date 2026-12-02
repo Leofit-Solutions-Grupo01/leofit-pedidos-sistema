@@ -191,14 +191,14 @@ def create_deck():
         txt(s1, x + 0.1, 3.78, 2.55, 0.42, v, size=15, bold=True, color=fg, align="c")
         txt(s1, x + 0.1, 4.24, 2.55, 0.35, l, size=10.5, color="E2E8F0", align="c")
 
-    txt(s1, 0.85, 5.15, 6.2, 1.8,
+    txt(s1, 0.85, 5.10, 6.45, 1.9,
         "EQUIPO DE INGENIERIA (GRUPO 01):\n"
-        "- Lady Fiorella Loayza Gutierrez (Arquitectura / Lider)\n"
-        "- Victor Arturo Cardenas Fernandez (Backend / Calidad)\n"
-        "- Harley Anthony Roman Delgado (Frontend PWA / UI-UX)\n"
-        "- Jim Alessandro Davila Morales (QA / Seguridad)\n"
-        "- Daniel Enrique Rojas Sanchez (Analisis / Cloud)",
-        size=11.5, color=WHITE)
+        "- Lady Luz Loayza Rodriguez (U22221489) - Scrum Master / DevSecOps\n"
+        "- Victor Leandro Cardenas Fernandez (U19217414) - Product Owner / DBA\n"
+        "- Harley Anthony Roman Delgado (U21313032) - Frontend PWA / UI-UX\n"
+        "- Jim Alessandro Davila Morales (U18206081) - QA Lead / Backend\n"
+        "- Daniel Enrique Rojas Sanchez (U21214627) - Business Analyst / Cloud",
+        size=10.8, color=WHITE)
     txt(s1, 7.4, 5.15, 5.2, 1.8,
         "DATOS ACADEMICOS Y STACK:\n"
         "- Docente Asesor: Ing. Enrique Lee Huamani Uriarte\n"

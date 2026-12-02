@@ -31,11 +31,11 @@ Sustentacion Final - Release v2.4.0  |  Empresa: LeoFit Confecciones S.A.C. (Gam
 ### Neon PITR WAL activo
 
 EQUIPO DE INGENIERIA (GRUPO 01):  
-- Lady Fiorella Loayza Gutierrez (Arquitectura / Lider)
-- Victor Arturo Cardenas Fernandez (Backend / Calidad)
-- Harley Anthony Roman Delgado (Frontend PWA / UI-UX)
-- Jim Alessandro Davila Morales (QA / Seguridad)
-- Daniel Enrique Rojas Sanchez (Analisis / Cloud)
+- Lady Luz Loayza Rodriguez (U22221489) - Scrum Master / DevSecOps
+- Victor Leandro Cardenas Fernandez (U19217414) - Product Owner / DBA
+- Harley Anthony Roman Delgado (U21313032) - Frontend PWA / UI-UX
+- Jim Alessandro Davila Morales (U18206081) - QA Lead / Backend
+- Daniel Enrique Rojas Sanchez (U21214627) - Business Analyst / Cloud
 
 DATOS ACADEMICOS Y STACK:  
 - Docente Asesor: Ing. Enrique Lee Huamani Uriarte
