@@ -468,12 +468,6 @@ export function generarRotuloPDF(pedido: Pedido) {
  * Abre una ventana emergente limpia e independiente formateada para impresión física o Guardar como PDF
  */
 export function abrirVentanaImpresion(pedido: Pedido, vista: "recibo" | "rotulo") {
-  const printWindow = window.open("", "_blank", "width=800,height=900");
-  if (!printWindow) {
-    window.print();
-    return;
-  }
-
   const subtotalPrendas = pedido.items.reduce((acc, i) => acc + i.cantidad * i.precio, 0);
 
   const htmlContent = `
@@ -668,7 +662,13 @@ export function abrirVentanaImpresion(pedido: Pedido, vista: "recibo" | "rotulo"
 </html>
 `;
 
-  printWindow.document.open();
-  printWindow.document.write(htmlContent);
-  printWindow.document.close();
+  const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+  const blobUrl = URL.createObjectURL(blob);
+  const printWindow = window.open(blobUrl, "_blank", "noopener,noreferrer,width=800,height=900");
+  if (!printWindow) {
+    URL.revokeObjectURL(blobUrl);
+    window.print();
+    return;
+  }
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
 }

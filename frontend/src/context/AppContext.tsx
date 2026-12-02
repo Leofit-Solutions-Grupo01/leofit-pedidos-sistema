@@ -59,6 +59,7 @@ const AppContext = createContext<AppContextType | null>(null);
 /** Modo demostración sin backend (datos locales). En producción debe ser false. */
 const USE_MOCK = import.meta.env.VITE_USE_MOCK_AUTH === "true";
 const SESSION_KEY = "leofit_session";
+const SESSION_HINT_KEY = "leofit_has_session";
 const ACCESIBLE_KEY = "leofit_modo_accesible";
 const INACTIVIDAD_MS = 30 * 60 * 1000; // 30 minutos
 
@@ -111,6 +112,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setPaginaActual("login");
     sessionStorage.removeItem(SESSION_KEY);
     sessionStorage.removeItem("leofit_user");
+    try { localStorage.removeItem(SESSION_HINT_KEY); } catch { /* noop */ }
   }, []);
 
   // Restaurar sesión al montar con soporte de refresh token silencioso y cookie HttpOnly
@@ -132,8 +134,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
           }
         }
 
-        // Si no hay token o expiró, intentar recuperar la sesión silenciosamente mediante la cookie HttpOnly
+        // Solo intentar refresh silencioso si hubo sesión previa o token expirado (evita 401 innecesario en visitas anónimas)
+        const hasSessionHint = Boolean(guardado) || localStorage.getItem(SESSION_HINT_KEY) === "1";
+        if (!hasSessionHint) {
+          return;
+        }
         const ok = await apiBootstrap();
+        if (!ok) {
+          try { localStorage.removeItem(SESSION_HINT_KEY); } catch { /* noop */ }
+          return;
+        }
         if (ok && !cancelled) {
           try {
             const meRes = await apiFetch<any>('/api/auth/me');
@@ -310,6 +320,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setAutenticado(true);
           setPaginaActual("dashboard");
           sessionStorage.setItem(SESSION_KEY, data.data.token);
+          try { localStorage.setItem(SESSION_HINT_KEY, "1"); } catch { /* noop */ }
           sessionStorage.setItem("leofit_user", JSON.stringify(usuarioAutenticado));
           sessionStorage.removeItem("leofit_auth_message");
           return true;
