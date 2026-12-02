@@ -100,6 +100,36 @@ Pool nativo 'pg' | Consultas parametrizadas anti SQLi | Zona horaria America/Lim
 ---
 
 ## Diapositiva 04
+### 2. ARQUITECTURA DE SOFTWARE
+
+### Flujos de Comunicacion entre Secciones (End-to-End - v2.4.0)
+
+### LeoFit Solutions - Grupo 01 | UTP Curso Integrador II
+
+### Sustentacion Semana 18
+
+> **Notas del Orador:**  
+> NOTAS DEL ORADOR (COMUNICACION ENTRE SECCIONES END-TO-END):  
+> Esta lamina responde directamente como se comunica cada seccion de LeoFit de extremo a extremo. Las 6 secciones de la PWA (Login/RBAC, Catalogo y Stock, Gestion de Pedidos, Pagos y Webhooks, Facturacion/PDF y Dashboard/Rastreo) consumen un unico cliente centralizado (services/api.ts) que inyecta Bearer JWT, rotacion silenciosa de refresh token e Idempotency-Key RFC 8785. En el backend Express 4, cada peticion atraviesa helmet, rateLimit, verifyJWT, requireRole y validacion Zod antes de llegar a los servicios de dominio y ejecutarse en transacciones ACID sobre Neon PostgreSQL 16 o hacia los conectores externos Culqi y SUNAT OSE.  
+
+---
+
+## Diapositiva 05
+### 2. ARQUITECTURA DE SOFTWARE
+
+### Ciclo Transaccional del Pedido: UML 2.5, RBAC y Efectos ACID
+
+### LeoFit Solutions - Grupo 01 | UTP Curso Integrador II
+
+### Sustentacion Semana 18
+
+> **Notas del Orador:**  
+> NOTAS DEL ORADOR (MAQUINA DE ESTADOS UML 2.5 Y REGLAS DE INTEGRIDAD):  
+> A nivel de maquina de estados determinista, un pedido nace en RECIBIDO mediante POST /api/orders con Idempotency-Key y bloqueo pesimista SELECT FOR UPDATE que descuenta el stock de forma atomica. Las transiciones operativas hacia PREPARACION, EN_CAMINO y ENTREGADO requieren PATCH /:id/status con rol OPERADOR o ADMIN y se auditan en order_status_history. En paralelo, el webhook de pago Culqi autenticado con HMAC-SHA256 actualiza payment_status de manera idempotente. Finalmente, la anulacion hacia CANCELADO esta restringida exclusivamente al rol ADMIN (HTTP 403 para operadores), dispara un trigger de restitucion de stock y queda bloqueada con HTTP 409 una vez alcanzado el estado terminal ENTREGADO.  
+
+---
+
+## Diapositiva 06
 ### 3. DECISIONES DE ARQUITECTURA (ADR)
 
 ### ADR-001: Justificacion de Render + Neon PostgreSQL frente a AWS
@@ -129,7 +159,7 @@ Pool nativo 'pg' | Consultas parametrizadas anti SQLi | Zona horaria America/Lim
 
 ---
 
-## Diapositiva 05
+## Diapositiva 07
 ### 3. DECISIONES DE ARQUITECTURA (ADR)
 
 ### Matriz Comparativa de Criterios y Escenarios de Costo
@@ -161,7 +191,7 @@ ESCENARIOS ECONOMICOS:
 
 ---
 
-## Diapositiva 06
+## Diapositiva 08
 ### 3. DECISIONES DE ARQUITECTURA (ADR)
 
 ### Disparadores Cuantitativos para la Migracion hacia AWS
@@ -199,7 +229,7 @@ ESCENARIOS ECONOMICOS:
 
 ---
 
-## Diapositiva 07
+## Diapositiva 09
 ### 4. ARQUITECTURA OBJETIVO AWS
 
 ### ADR-002: Maquetacion Objetivo 100% Nativa en AWS
@@ -237,7 +267,7 @@ ESCENARIOS ECONOMICOS:
 
 ---
 
-## Diapositiva 08
+## Diapositiva 10
 ### 4. ARQUITECTURA OBJETIVO AWS
 
 ### Topologia de Red VPC y Aislamiento por Zonas de Disponibilidad
@@ -271,7 +301,7 @@ TOPOLOGIA DE RED EN 2 AVAILABILITY ZONES (AZ-a y AZ-b):
 
 ---
 
-## Diapositiva 09
+## Diapositiva 11
 ### 4. ARQUITECTURA OBJETIVO AWS
 
 ### Ecosistema de Complementos: Lo que AWS NO Conviene Construir
@@ -306,7 +336,7 @@ TOPOLOGIA DE RED EN 2 AVAILABILITY ZONES (AZ-a y AZ-b):
 
 ---
 
-## Diapositiva 10
+## Diapositiva 12
 ### 5. INTEGRACION TRIBUTARIA SUNAT
 
 ### Cumplimiento Normativo SUNAT para Comprobantes Electronicos
@@ -334,7 +364,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 11
+## Diapositiva 13
 ### 5. INTEGRACION TRIBUTARIA SUNAT
 
 ### Flujo Tecnico de Emision y Respuestas de Error OSE/SUNAT
@@ -378,7 +408,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 12
+## Diapositiva 14
 ### 6. PASARELA DE PAGOS Y PCI-DSS
 
 ### Pasarela de Pagos: Operacion en Sandbox frente a Produccion
@@ -409,7 +439,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 13
+## Diapositiva 15
 ### 6. SEGURIDAD CRIPTOGRAFICA Y PAGOS
 
 ### Seguridad Criptografica: Blindaje SSL/TLS 1.3, HMAC y PCI-DSS
@@ -444,7 +474,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 14
+## Diapositiva 16
 ### 7. MARCO DE CALIDAD DE SOFTWARE
 
 ### Marco de Calidad: Fundamentos ISO 9126 y Transicion a ISO/IEC 25010:2023
@@ -491,7 +521,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 15
+## Diapositiva 17
 ### 8. CALIDAD DE RENDIMIENTO (SEMANA 14)
 
 ### Calidad de Rendimiento (ISO/IEC 25010): Latencia p50/p95/p99 y SRE
@@ -527,7 +557,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 16
+## Diapositiva 18
 ### 8. CALIDAD DE RENDIMIENTO (SEMANA 14)
 
 ### Curva de Carga k6: Capacidad Maxima y Punto de Saturacion
@@ -560,7 +590,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 17
+## Diapositiva 19
 ### 9. CALIDAD DE MANTENIBILIDAD (SEMANA 15)
 
 ### Calidad de Mantenibilidad (ISO/IEC 25010): Modularidad y Reusabilidad
@@ -618,7 +648,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 18
+## Diapositiva 20
 ### 9. CALIDAD DE MANTENIBILIDAD (SEMANA 15)
 
 ### Calidad de Mantenibilidad: Modificabilidad y Complejidad McCabe
@@ -649,7 +679,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 19
+## Diapositiva 21
 ### 10. CONFIABILIDAD Y CIERRE UNIDAD 4 (SEMANA 16)
 
 ### Confiabilidad (SLI 99.93%), Tolerancia a Fallos y DRP Empirico
@@ -677,7 +707,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 20
+## Diapositiva 22
 ### 11. TESTING Y CALIDAD (QA)
 
 ### Testing ISO/IEC/IEEE 29119: Caja Negra, Ruta Basica y 206 Pruebas
@@ -703,7 +733,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 21
+## Diapositiva 23
 ### 11. TESTING Y CALIDAD (QA)
 
 ### Evaluacion Integral ISO/IEC 25010:2023 y Calidad en Uso (ISO 9126-4)
@@ -735,7 +765,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 22
+## Diapositiva 24
 ### 12. DESPLIEGUE Y OPERACION
 
 ### Validacion y Despliegue en Vivo en la Nube (Cloud Staging)
@@ -771,7 +801,7 @@ Persistencia Tributaria   | Art. 87 Codigo Tribut.   | Tabla 'invoices' registra
 
 ---
 
-## Diapositiva 23
+## Diapositiva 25
 ### 13. DEFENSA ANTE EL JURADO
 
 ### Matriz de Trazabilidad: Respuestas a las 5 Preguntas del Jurado
@@ -801,7 +831,7 @@ SINTESIS DEFENSIBLE:
 
 ---
 
-## Diapositiva 24
+## Diapositiva 26
 ### 14. CONCLUSIONES Y APORTES
 
 ### Conclusiones del Proyecto y Aportes a la Empresa LeoFit
@@ -831,7 +861,7 @@ SINTESIS DEFENSIBLE:
 
 ---
 
-## Diapositiva 25
+## Diapositiva 27
 ### PROYECTO FINAL COMPLETADO SATISFACTORIAMENTE
 
 ### Muchas Gracias por su Atencion

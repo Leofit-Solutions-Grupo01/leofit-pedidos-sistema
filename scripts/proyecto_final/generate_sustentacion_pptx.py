@@ -256,6 +256,38 @@ def create_deck():
         "mientras que la logica de negocio esta aislada de la persistencia relacional en PostgreSQL 16.")
 
     # =========================================================================
+    # SLIDE 3B: MAPA MAESTRO DE COMUNICACION ENTRE SECCIONES (END-TO-END)
+    # =========================================================================
+    s3b = prs.slides.add_slide(BLANK)
+    add_header(s3b, "Flujos de Comunicacion entre Secciones (End-to-End - v2.4.0)", "2. ARQUITECTURA DE SOFTWARE")
+    img_e2e = os.path.join(BASE_DIR, "docs", "03_ARQUITECTURA_Y_DIAGRAMAS", "apf3", "fig_comunicacion_modulos_e2e.png")
+    if os.path.exists(img_e2e):
+        s3b.shapes.add_picture(img_e2e, Inches(0.85), Inches(1.28), height=Inches(5.65))
+    add_notes(s3b,
+        "NOTAS DEL ORADOR (COMUNICACION ENTRE SECCIONES END-TO-END):\n"
+        "Esta lamina responde directamente como se comunica cada seccion de LeoFit de extremo a extremo. "
+        "Las 6 secciones de la PWA (Login/RBAC, Catalogo y Stock, Gestion de Pedidos, Pagos y Webhooks, Facturacion/PDF y Dashboard/Rastreo) "
+        "consumen un unico cliente centralizado (services/api.ts) que inyecta Bearer JWT, rotacion silenciosa de refresh token e Idempotency-Key RFC 8785. "
+        "En el backend Express 4, cada peticion atraviesa helmet, rateLimit, verifyJWT, requireRole y validacion Zod antes de llegar a los servicios de dominio "
+        "y ejecutarse en transacciones ACID sobre Neon PostgreSQL 16 o hacia los conectores externos Culqi y SUNAT OSE.")
+
+    # =========================================================================
+    # SLIDE 3C: MAQUINA DE ESTADOS UML 2.5 DEL PEDIDO (RBAC, GUARDIAS Y ACID)
+    # =========================================================================
+    s3c = prs.slides.add_slide(BLANK)
+    add_header(s3c, "Ciclo Transaccional del Pedido: UML 2.5, RBAC y Efectos ACID", "2. ARQUITECTURA DE SOFTWARE")
+    img_est = os.path.join(BASE_DIR, "docs", "03_ARQUITECTURA_Y_DIAGRAMAS", "apf3", "fig_estados_pedido.png")
+    if os.path.exists(img_est):
+        s3c.shapes.add_picture(img_est, Inches(0.60), Inches(1.28), width=Inches(12.10))
+    add_notes(s3c,
+        "NOTAS DEL ORADOR (MAQUINA DE ESTADOS UML 2.5 Y REGLAS DE INTEGRIDAD):\n"
+        "A nivel de maquina de estados determinista, un pedido nace en RECIBIDO mediante POST /api/orders con Idempotency-Key y bloqueo pesimista SELECT FOR UPDATE "
+        "que descuenta el stock de forma atomica. Las transiciones operativas hacia PREPARACION, EN_CAMINO y ENTREGADO requieren PATCH /:id/status con rol OPERADOR o ADMIN "
+        "y se auditan en order_status_history. En paralelo, el webhook de pago Culqi autenticado con HMAC-SHA256 actualiza payment_status de manera idempotente. "
+        "Finalmente, la anulacion hacia CANCELADO esta restringida exclusivamente al rol ADMIN (HTTP 403 para operadores), dispara un trigger de restitucion de stock "
+        "y queda bloqueada con HTTP 409 una vez alcanzado el estado terminal ENTREGADO.")
+
+    # =========================================================================
     # SLIDE 4: ADR-001 - ELECCIÓN RENDER + NEON VS AWS
     # =========================================================================
     s4 = prs.slides.add_slide(BLANK)
